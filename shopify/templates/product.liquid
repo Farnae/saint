@@ -4,7 +4,7 @@
     <div class="produit-visual">
       {%- comment -%} Casquette Éventail : photos réelles du thème (studio + portées). Autres produits : photos Shopify. {%- endcomment -%}
       {%- if product.handle == 'casquette-saint-eventail' -%}
-        {%- assign gallery = "saint-p-profil.webp|Profil,saint-look-noir.webp|Portée,saint-p-dessus.webp|Vue de dessus,saint-p-dos.webp|Dos et sangle réglable,saint-p-interieur.webp|Intérieur doublé,saint-p-detail.webp|Détail du jacquard,saint-look-story-1.webp|Portée de profil,saint-look-story-3.webp|Portée de face" | split: "," -%}
+        {%- assign gallery = "saint-p-profil.webp|Profil,saint-studio-portrait.webp|Portée,saint-p-dos.webp|Dos et sangle réglable,saint-p-interieur.webp|Intérieur doublé,saint-p-detail.webp|Détail du jacquard,saint-p-sac.webp|Le sac SAINT Origine" | split: "," -%}
         {%- for g in gallery -%}
           {%- assign gp = g | split: "|" -%}
           <div class="produit-photo"><img src="{{ gp[0] | asset_url }}" alt="{{ product.title | escape }} &ndash; {{ gp[1] }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></div>
@@ -46,8 +46,10 @@
           <p class="p-buy-status">{% if product.available %}{{ 'index.feature.preorder' | t }}{% else %}{{ 'index.feature.soldout' | t }}{% endif %}</p>
           {%- if shop.enabled_payment_types.size > 0 -%}
             <div class="p-pay-badges">
-              {%- for type in shop.enabled_payment_types -%}
-                {{ type | payment_type_svg_tag: class: 'pay-icon' }}
+              {%- comment -%} Seulement les moyens de paiement principaux (6 max), dans cet ordre. {%- endcomment -%}
+              {%- assign pay_main = 'visa,master,american_express,apple_pay,google_pay,paypal' | split: ',' -%}
+              {%- for type in pay_main -%}
+                {%- if shop.enabled_payment_types contains type -%}{{ type | payment_type_svg_tag: class: 'pay-icon' }}{%- endif -%}
               {%- endfor -%}
             </div>
           {%- endif -%}

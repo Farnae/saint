@@ -6,7 +6,7 @@
 {% assign product = collections.all.products.first %}
 {% assign buy_variant = product.selected_or_first_available_variant %}
 {% assign product_link = product.url | default: routes.all_products_collection_url | default: '/collections/all' %}
-{% assign cap_images = "saint-look-01.webp,saint-look-noir.webp,saint-look-02.webp,saint-look-mains.webp,saint-look-03.webp,saint-look-profil.webp,saint-look-04.webp" | split: "," %}
+{% assign cap_images = "saint-look-trench.webp,saint-studio-portrait.webp,saint-look-cafe.webp,saint-look-duo.webp,saint-studio-pied.webp,saint-look-col-noir.webp" | split: "," %}
 {% assign product_shots = "saint-p-profil.webp,saint-p-dessus.webp,saint-p-dos.webp,saint-p-interieur.webp" | split: "," %}
 
 <section class="home-banner" aria-label="SAINT Origine">
