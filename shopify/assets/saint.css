@@ -894,3 +894,14 @@ body .signature-head{padding-left:var(--gutter);padding-right:var(--gutter);}
 .maison .ms-mid{max-width:560px;}
 .maison .ms-mid img{aspect-ratio:4/5;object-position:center 30%;}
 @media(max-width:700px){.maison .ms-wide img{aspect-ratio:4/3;height:auto;object-fit:cover;object-position:72% center;}.maison .ms-mid{max-width:none;}}
+/* compte à rebours page d'attente */
+.pw-countdown{display:flex;flex-direction:column;align-items:center;gap:18px;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);width:min(440px,100%);}
+.pw-cd-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--green);padding-left:.3em;}
+.pw-cd-grid{display:flex;align-items:flex-start;justify-content:center;gap:clamp(14px,3vw,26px);}
+.pw-cd-grid[hidden]{display:none;}
+.pw-cd-grid div{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:56px;}
+.pw-cd-grid span{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(38px,6vw,54px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;}
+.pw-cd-grid small{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone);padding-left:.24em;}
+.pw-cd-grid i{width:1px;height:38px;background:var(--line-m);margin-top:6px;}
+.pw-cd-open{font-family:'EB Garamond',serif;font-size:28px;color:var(--ink);}
+@media(max-width:420px){.pw-cd-grid div{min-width:48px;}.pw-cd-grid i{height:30px;}}

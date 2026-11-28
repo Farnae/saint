@@ -42,7 +42,7 @@
   "password": {
     "kicker": "SAINT Éventail cap",
     "title": "Be the first to know.",
-    "sub": "The house's first piece is coming soon. Leave your email to be notified first, on release day.",
+    "sub": "The house's first piece arrives on Sunday 29 November at 6pm (Paris). Leave your email to be notified at opening.",
     "email_placeholder": "Your email address",
     "subscribe": "Join the list",
     "subscribed": "Thank you, you're on the list. We'll let you know on release day.",
@@ -57,7 +57,13 @@
     "email_label": "Email",
     "phone_label": "Phone (optional)",
     "sms_consent": "I agree to receive a text from SAINT ORIGINE about the launch and early access. Unsubscribe anytime.",
-    "phone_invalid": "Invalid phone number."
+    "phone_invalid": "Invalid phone number.",
+    "countdown_label": "Opening · Sunday 29 November · 6pm",
+    "cd_days": "Days",
+    "cd_hours": "Hours",
+    "cd_minutes": "Minutes",
+    "cd_seconds": "Seconds",
+    "cd_open": "The shop is open."
   },
   "index": {
     "hero": {
