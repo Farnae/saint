@@ -29,7 +29,7 @@
       "added": "Ajouté !",
       "max_qty": "Chaque commande est limitée à 5 pièces."
     },
-    "freeship_note": "Livraison offerte sur les premières commandes.",
+    "freeship_note": "Livraison offerte en France.",
     "newsletter": {
       "empty_email": "Merci d'entrer votre adresse email.",
       "invalid_email": "Adresse email non valide. Vérifiez et réessayez.",
@@ -145,7 +145,7 @@
       "in_stock": "En stock",
       "add_to_cart": "Ajouter au panier",
       "details": "Voir les détails",
-      "reassure_ship": "Livraison offerte",
+      "reassure_ship": "Livraison offerte en France",
       "reassure_returns": "Retours sous 14 jours",
       "reassure_pay": "Paiement sécurisé",
       "sticky_aria": "Acheter la casquette"
@@ -252,7 +252,7 @@
     "close_aria": "Fermer le panier",
     "subtotal": "Sous-total",
     "shipping": "Livraison",
-    "shipping_value": "Offerte",
+    "shipping_value": "Offerte en France",
     "shipping_paid": "Calculée à l'étape suivante",
     "total": "Total",
     "checkout": "Passer commande"

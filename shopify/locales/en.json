@@ -29,7 +29,7 @@
       "added": "Added!",
       "max_qty": "Each order is limited to 5 pieces."
     },
-    "freeship_note": "Free shipping on our first orders.",
+    "freeship_note": "Free shipping in France.",
     "newsletter": {
       "empty_email": "Please enter your email address.",
       "invalid_email": "Invalid email address. Please check and try again.",
@@ -145,7 +145,7 @@
       "in_stock": "In stock",
       "add_to_cart": "Add to cart",
       "details": "View details",
-      "reassure_ship": "Free shipping",
+      "reassure_ship": "Free shipping in France",
       "reassure_returns": "14-day returns",
       "reassure_pay": "Secure payment",
       "sticky_aria": "Buy the cap"
@@ -252,7 +252,7 @@
     "close_aria": "Close cart",
     "subtotal": "Subtotal",
     "shipping": "Shipping",
-    "shipping_value": "Free",
+    "shipping_value": "Free in France",
     "shipping_paid": "Calculated at checkout",
     "total": "Total",
     "checkout": "Checkout"

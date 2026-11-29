@@ -46,10 +46,10 @@
           <p class="p-buy-status">{% if product.available %}{{ 'index.feature.preorder' | t }}{% else %}{{ 'index.feature.soldout' | t }}{% endif %}</p>
           {%- if shop.enabled_payment_types.size > 0 -%}
             <div class="p-pay-badges">
-              {%- comment -%} Seulement les moyens de paiement principaux (6 max), dans cet ordre. {%- endcomment -%}
-              {%- assign pay_main = 'visa,master,american_express,apple_pay,google_pay,paypal' | split: ',' -%}
+              {%- comment -%} Moyens de paiement principaux + Klarna (toujours affiché), dans cet ordre. {%- endcomment -%}
+              {%- assign pay_main = 'visa,master,american_express,apple_pay,google_pay,paypal,klarna' | split: ',' -%}
               {%- for type in pay_main -%}
-                {%- if shop.enabled_payment_types contains type -%}{{ type | payment_type_svg_tag: class: 'pay-icon' }}{%- endif -%}
+                {%- if shop.enabled_payment_types contains type or type == 'klarna' -%}{{ type | payment_type_svg_tag: class: 'pay-icon' }}{%- endif -%}
               {%- endfor -%}
             </div>
           {%- endif -%}
