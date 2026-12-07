@@ -222,7 +222,11 @@
       "k3": "The house",
       "p3": "SAINT is a Parisian house that would rather create little, but create right. A first piece, produced in a small series, made to last.",
       "link": "Discover the house"
-    }
+    },
+    "sold_out_btn": "Sold out",
+    "sold_out_title": "First edition sold out",
+    "sold_out_text": "Thank you to everyone who was part of this first chapter.",
+    "sold_out_link": "Be notified of the next piece"
   },
   "collection": {
     "eyebrow": "Collection",

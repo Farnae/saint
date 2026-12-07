@@ -905,3 +905,14 @@ body .signature-head{padding-left:var(--gutter);padding-right:var(--gutter);}
 .pw-cd-grid i{width:1px;height:38px;background:var(--line-m);margin-top:6px;}
 .pw-cd-open{font-family:'EB Garamond',serif;font-size:28px;color:var(--ink);}
 @media(max-width:420px){.pw-cd-grid div{min-width:48px;}.pw-cd-grid i{height:30px;}}
+/* épuisé : sobre, lisible, sans vert */
+.btn-buy-bar.is-soldout,.btn-buy-bar.is-soldout:hover{background:transparent;color:var(--ink);border:1px solid var(--ink);cursor:default;}
+.btn-buy-bar.is-soldout span:first-child{font-size:13px;letter-spacing:.28em;}
+.p-soldout{text-align:center;padding:26px 8px 6px;}
+.p-soldout-title{font-family:'EB Garamond',serif;font-size:28px;line-height:1.2;color:var(--ink);margin-bottom:10px;}
+.p-soldout-text{font-size:14px;line-height:1.7;color:var(--stone);max-width:380px;margin:0 auto 16px;}
+.p-soldout-link{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);border-bottom:1px solid rgba(6,72,41,.35);padding-bottom:3px;}
+.buy-stock--out{font-family:'EB Garamond',serif;font-size:20px;color:var(--ink);letter-spacing:0;}
+.card-visual{position:relative;}
+.card-soldout{position:absolute;top:14px;left:14px;z-index:2;background:var(--bg);color:var(--ink);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;}
+.btn-buy-bar.is-soldout .p-price{color:var(--stone);}

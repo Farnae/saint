@@ -39,12 +39,20 @@
         {% endunless %}
         <input type="hidden" name="quantity" value="1">
         <div class="p-buy-bar">
-          <button type="submit" class="btn-buy-bar" {% unless product.available %}disabled{% endunless %}>
-            <span>{{ 'product.add_to_cart' | t }}</span>
+          <button type="submit" class="btn-buy-bar{% unless product.available %} is-soldout{% endunless %}" {% unless product.available %}disabled{% endunless %}>
+            <span>{% if product.available %}{{ 'product.add_to_cart' | t }}{% else %}{{ 'product.sold_out_btn' | t }}{% endif %}</span>
             <span class="p-price">{{ product.price | money }}</span>
           </button>
-          <p class="p-buy-status">{% if product.available %}{{ 'index.feature.preorder' | t }}{% else %}{{ 'index.feature.soldout' | t }}{% endif %}</p>
-          {%- if shop.enabled_payment_types.size > 0 -%}
+          {%- if product.available -%}
+            <p class="p-buy-status">{{ 'index.feature.preorder' | t }}</p>
+          {%- else -%}
+            <div class="p-soldout">
+              <p class="p-soldout-title">{{ 'product.sold_out_title' | t }}</p>
+              <p class="p-soldout-text">{{ 'product.sold_out_text' | t }}</p>
+              <a class="p-soldout-link" href="{{ routes.root_url }}#newsletter-home">{{ 'product.sold_out_link' | t }}</a>
+            </div>
+          {%- endif -%}
+          {%- if shop.enabled_payment_types.size > 0 and product.available -%}
             <div class="p-pay-badges">
               {%- comment -%} Moyens de paiement principaux + Klarna (toujours affiché), dans cet ordre. {%- endcomment -%}
               {%- assign pay_main = 'visa,master,american_express,apple_pay,google_pay,paypal,klarna' | split: ',' -%}
@@ -56,11 +64,13 @@
         </div>
       {% endform %}
 
+      {%- if product.available -%}
       <div class="p-express">
         <span>{{ 'product.express.secure_payment' | t }}</span>
       </div>
-      <p class="p-delivery">{{ 'product.delivery_estimate' | t }}</p>
-      <p class="p-delivery p-freeship">{{ 'general.freeship_note' | t }}</p>
+      {%- endif -%}
+      {%- if product.available -%}<p class="p-delivery">{{ 'product.delivery_estimate' | t }}</p>{%- endif -%}
+      {%- if product.available -%}<p class="p-delivery p-freeship">{{ 'general.freeship_note' | t }}</p>{%- endif -%}
 
       <div class="p-tabs">
         <div class="p-tabs-nav">

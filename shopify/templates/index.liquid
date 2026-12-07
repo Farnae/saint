@@ -27,7 +27,7 @@
         <span class="buy-name">{{ product.title | default: "Casquette SAINT &Eacute;ventail" }}</span>
         <span class="buy-price">{{ product.price | money }}</span>
       </div>
-      {%- if product.available -%}<p class="buy-stock"><span class="buy-dot" aria-hidden="true"></span>{{ 'index.buy.in_stock' | t }}</p>{%- endif -%}
+      {%- if product.available -%}<p class="buy-stock"><span class="buy-dot" aria-hidden="true"></span>{{ 'index.buy.in_stock' | t }}</p>{%- elsif product -%}<p class="buy-stock buy-stock--out">{{ 'product.sold_out_title' | t }}</p>{%- endif -%}
       <div class="hero-actions">
       {%- if product and product.available -%}
         {% form 'product', product, class: 'buy-form' %}

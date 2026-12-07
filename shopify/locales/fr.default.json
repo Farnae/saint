@@ -222,7 +222,11 @@
       "k3": "La maison",
       "p3": "SAINT est une maison parisienne qui préfère créer peu, mais créer juste. Une première pièce, produite en petite série, pensée pour durer.",
       "link": "Découvrir la maison"
-    }
+    },
+    "sold_out_btn": "Épuisé",
+    "sold_out_title": "Première édition épuisée",
+    "sold_out_text": "Merci à toutes celles et ceux qui ont fait partie de ce premier chapitre.",
+    "sold_out_link": "Être prévenu·e de la prochaine pièce"
   },
   "collection": {
     "eyebrow": "Collection",
