@@ -149,6 +149,19 @@
       "reassure_returns": "14-day returns",
       "reassure_pay": "Secure payment",
       "sticky_aria": "Buy the cap"
+    },
+    "beanie": {
+      "banner_cta": "Discover the beanie",
+      "kicker": "New · SAINT Éventail beanie",
+      "title_l1": "The Éventail motif,",
+      "title_em": "in knit.",
+      "sub": "Uroko motif knitted in, tone on tone, wide ribbed cuff and SAINT metal medallion. The house's second piece.",
+      "label": "The new piece"
+    },
+    "first_piece": {
+      "label": "The first piece",
+      "text": "The Uroko jacquard cap that opened the house. Its first edition sold out in a few days: thank you.",
+      "cta": "View the cap"
     }
   },
   "product": {
@@ -216,7 +229,7 @@
     },
     "story_panel": {
       "k1": "The motif",
-      "p1": "Uroko, the scale, once adorned armour and kimonos: a symbol of protection and renewal. It also echoes the seigaiha wave and the shape of the fan, which gives the cap its name.",
+      "p1": "Uroko, the scale, once adorned armour and kimonos: a symbol of protection and renewal. It also echoes the seigaiha wave and the shape of the fan, which gives the collection its name.",
       "k2": "The jacquard",
       "p2": "The motif is not printed: it is woven. Each thread is controlled one by one so the design appears within the cloth itself, tone on tone. A craft entrusted to a workshop specialised in jacquard weaving, chosen for the precision of its work.",
       "k3": "The house",
@@ -226,7 +239,13 @@
     "sold_out_btn": "Sold out",
     "sold_out_title": "First edition sold out",
     "sold_out_text": "Thank you to everyone who was part of this first chapter.",
-    "sold_out_link": "Be notified of the next piece"
+    "sold_out_link": "Be notified of the next piece",
+    "sub_beanie": "Knit, Uroko motif",
+    "story_beanie": {
+      "k2": "The knit",
+      "p2": "The motif is not printed: it is knitted in, tone on tone, for a subtle relief. A wide ribbed cuff brings comfort and hold, and the SAINT metal medallion signs the piece.",
+      "p3": "SAINT is a Parisian house that would rather create little, but create right. After the cap, the Éventail beanie is the house's second piece."
+    }
   },
   "collection": {
     "eyebrow": "Collection",

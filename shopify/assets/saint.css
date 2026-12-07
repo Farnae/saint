@@ -916,3 +916,14 @@ body .signature-head{padding-left:var(--gutter);padding-right:var(--gutter);}
 .card-visual{position:relative;}
 .card-soldout{position:absolute;top:14px;left:14px;z-index:2;background:var(--bg);color:var(--ink);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;}
 .btn-buy-bar.is-soldout .p-price{color:var(--stone);}
+/* accueil : la première pièce (casquette) */
+.first-piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,7vw,120px);align-items:center;padding-top:40px;padding-bottom:160px;}
+.first-piece-visual{aspect-ratio:4/5;overflow:hidden;background:var(--vitrine);}
+.first-piece-visual img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;}
+.first-piece-copy{max-width:420px;}
+.first-piece-copy .slabel{margin-bottom:18px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);}
+.first-piece-copy h2{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(28px,3vw,40px);margin-bottom:22px;}
+.first-piece-copy .feature-desc{font-size:15px;line-height:1.8;margin-bottom:22px;color:var(--ink-dim);}
+.first-piece-status{font-family:'EB Garamond',serif;font-size:22px;margin-bottom:26px;}
+.first-piece-copy .btn-ghost{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px;}
+@media(max-width:960px){.first-piece{grid-template-columns:1fr;gap:32px;padding-bottom:96px;}}

@@ -13,7 +13,7 @@
 <meta property="og:description" content="{{ page_description | default: shop.description | default: 'Maison parisienne. Casquette SAINT Éventail en jacquard Uroko.' | escape }}">
 <meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
 <meta property="og:url" content="{{ canonical_url }}">
-<meta property="og:image" content="https:{% if template.name == 'product' and product.handle == 'casquette-saint-eventail' %}{{ 'saint-p-profil.webp' | asset_url }}{% else %}{{ 'saint-banner-duo.webp' | asset_url }}{% endif %}">
+<meta property="og:image" content="https:{% if template.name == 'product' and product.handle == 'casquette-saint-eventail' %}{{ 'saint-p-profil.webp' | asset_url }}{% elsif template.name == 'product' and product.handle == 'bonnet-saint-eventail' %}{{ 'saint-b-packshot.webp' | asset_url }}{% else %}{{ 'saint-banner-duo-2.webp' | asset_url }}{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +69,7 @@
 </header>
 
 <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
-  {%- assign nav_product = collections.all.products.first -%}
+  {%- assign nav_product = all_products['bonnet-saint-eventail'] -%}{%- if nav_product == blank or nav_product.id == blank -%}{%- assign nav_product = collections.all.products.first -%}{%- endif -%}
   <nav class="mnav-main"><ul>
     <li><a href="{{ routes.root_url }}" {% if template.name == 'index' %}class="current"{% endif %}><span>{{ 'general.nav.home' | t }}</span></a></li>
     <li><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" {% if template.name == 'collection' or template.name == 'list-collections' %}class="current"{% endif %}><span>{{ 'general.nav.collection' | t }}</span></a></li>
@@ -78,7 +78,7 @@
   </ul></nav>
   {%- if nav_product -%}
     <a class="mnav-product" href="{{ nav_product.url }}">
-      {%- if nav_product.handle == 'casquette-saint-eventail' -%}<img src="{{ 'saint-p-profil.webp' | asset_url }}" alt="" width="120" height="120" loading="lazy">{%- elsif nav_product.featured_image -%}<img src="{{ nav_product.featured_image | image_url: width: 240 }}" alt="" width="120" height="120" loading="lazy">{%- endif -%}
+      {%- if nav_product.handle == 'casquette-saint-eventail' -%}<img src="{{ 'saint-p-profil.webp' | asset_url }}" alt="" width="120" height="120" loading="lazy">{%- elsif nav_product.handle == 'bonnet-saint-eventail' -%}<img src="{{ 'saint-b-packshot.webp' | asset_url }}" alt="" width="120" height="120" loading="lazy">{%- elsif nav_product.featured_image -%}<img src="{{ nav_product.featured_image | image_url: width: 240 }}" alt="" width="120" height="120" loading="lazy">{%- endif -%}
       <span class="mnav-product-txt">
         <span class="mnav-product-kicker">{{ 'general.mobile_nav.shop_title' | t }}</span>
         <span class="mnav-product-name">{{ nav_product.title }}</span>
@@ -183,7 +183,7 @@ window.SAINT_I18N = {
   freeShipThreshold: 0,
   maxQty: 5,
   maxQtyMsg: {{ 'general.cart_js.max_qty' | t | json }},
-  thumbs: { "casquette-saint-eventail": {{ 'saint-p-profil.webp' | asset_url | json }} },
+  thumbs: { "casquette-saint-eventail": {{ 'saint-p-profil.webp' | asset_url | json }}, "bonnet-saint-eventail": {{ 'saint-b-packshot.webp' | asset_url | json }} },
   subtotal: {{ 'cart.subtotal' | t | json }},
   total: {{ 'cart.total' | t | json }},
   checkout: {{ 'cart.checkout' | t | json }},

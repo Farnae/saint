@@ -1,30 +1,44 @@
 {%- comment -%}
-  On prend le premier produit publi&eacute; de la boutique plut&ocirc;t qu'un
-  handle en dur : &ccedil;a survit &agrave; un changement de nom/handle dans
-  l'admin sans casser les liens "D&eacute;couvrir la pi&egrave;ce".
+  Accueil : le bonnet (nouveauté) en avant, la casquette (première pièce) en second.
+  Les produits sont pris par handle ; si le bonnet n'est pas encore publié, on retombe sur la casquette.
 {%- endcomment -%}
-{% assign product = collections.all.products.first %}
+{%- assign beanie = all_products['bonnet-saint-eventail'] -%}
+{%- assign cap = all_products['casquette-saint-eventail'] -%}
+{%- assign product = beanie -%}
+{%- if product == blank or product.id == blank -%}{%- assign product = cap -%}{%- endif -%}
+{%- if product == blank or product.id == blank -%}{%- assign product = collections.all.products.first -%}{%- endif -%}
+{%- assign is_beanie = false -%}{%- if product.handle == 'bonnet-saint-eventail' -%}{%- assign is_beanie = true -%}{%- endif -%}
 {% assign buy_variant = product.selected_or_first_available_variant %}
 {% assign product_link = product.url | default: routes.all_products_collection_url | default: '/collections/all' %}
-{% assign cap_images = "saint-look-cafe.webp,saint-studio-portrait.webp,saint-look-duo.webp,saint-studio-pied.webp,saint-look-col-noir.webp" | split: "," %}
-{% assign product_shots = "saint-p-profil.webp,saint-p-dessus.webp,saint-p-dos.webp,saint-p-interieur.webp" | split: "," %}
+{% assign cap_images = "saint-b-face.webp,saint-look-cafe.webp,saint-b-sac-visage.webp,saint-look-duo.webp,saint-b-trois-quarts.webp,saint-look-col-noir.webp" | split: "," %}
+{%- if is_beanie -%}
+  {% assign product_shots = "saint-b-packshot.webp,saint-b-detail.webp,saint-b-profil.webp,saint-b-face.webp" | split: "," %}
+{%- else -%}
+  {% assign product_shots = "saint-p-profil.webp,saint-p-dessus.webp,saint-p-dos.webp,saint-p-interieur.webp" | split: "," %}
+{%- endif -%}
 
 <section class="home-banner" aria-label="SAINT Origine">
-  <img class="home-banner-img" src="{{ 'saint-banner-duo.webp' | asset_url }}" alt="{{ 'index.editorial.alt' | t }}" width="2560" height="1441" fetchpriority="high">
+  <img class="home-banner-img" src="{{ 'saint-banner-duo-2.webp' | asset_url }}" alt="La casquette et le bonnet SAINT Éventail, portés" width="1672" height="941" fetchpriority="high">
   <div class="home-banner-overlay">
     <img class="home-banner-logo" src="{{ 'saint-logo.svg' | asset_url }}" alt="SAINT Origine" width="3293" height="925">
-    <a class="home-banner-cta" href="{{ product_link }}">{{ 'index.buy.banner_cta' | t }}</a>
+    <a class="home-banner-cta" href="{{ product_link }}">{% if is_beanie %}{{ 'index.beanie.banner_cta' | t }}{% else %}{{ 'index.buy.banner_cta' | t }}{% endif %}</a>
   </div>
 </section>
 
 <section class="hero hero--after-banner" id="piece">
   <div class="hero-copy">
-    <p class="hero-kicker">{{ 'index.hero.kicker' | t }}</p>
-    <h1>{{ 'index.hero.title_l1' | t }}<br><em>{{ 'index.hero.title_em' | t }}</em></h1>
-    <p class="hero-sub">{{ 'index.hero.sub' | t }}</p>
+    {%- if is_beanie -%}
+      <p class="hero-kicker">{{ 'index.beanie.kicker' | t }}</p>
+      <h1>{{ 'index.beanie.title_l1' | t }}<br><em>{{ 'index.beanie.title_em' | t }}</em></h1>
+      <p class="hero-sub">{{ 'index.beanie.sub' | t }}</p>
+    {%- else -%}
+      <p class="hero-kicker">{{ 'index.hero.kicker' | t }}</p>
+      <h1>{{ 'index.hero.title_l1' | t }}<br><em>{{ 'index.hero.title_em' | t }}</em></h1>
+      <p class="hero-sub">{{ 'index.hero.sub' | t }}</p>
+    {%- endif -%}
     <div class="buy-box">
       <div class="buy-line">
-        <span class="buy-name">{{ product.title | default: "Casquette SAINT &Eacute;ventail" }}</span>
+        <span class="buy-name">{{ product.title }}</span>
         <span class="buy-price">{{ product.price | money }}</span>
       </div>
       {%- if product.available -%}<p class="buy-stock"><span class="buy-dot" aria-hidden="true"></span>{{ 'index.buy.in_stock' | t }}</p>{%- elsif product -%}<p class="buy-stock buy-stock--out">{{ 'product.sold_out_title' | t }}</p>{%- endif -%}
@@ -47,25 +61,44 @@
     </div>
   </div>
   <div class="hero-visual">
-    <div class="hpf"><img id="hero-cap" class="cap-hero" src="{{ 'saint-photo-eventail.webp' | asset_url }}" alt="Casquette SAINT &Eacute;ventail et son &eacute;ventail" loading="lazy"></div>
+    <div class="hpf">{% if is_beanie %}<img id="hero-cap" class="cap-hero" src="{{ 'saint-b-sac.webp' | asset_url }}" alt="Le bonnet SAINT Éventail et son sac" loading="lazy" style="object-position:center 30%">{% else %}<img id="hero-cap" class="cap-hero" src="{{ 'saint-photo-eventail.webp' | asset_url }}" alt="Casquette SAINT Éventail et son éventail" loading="lazy">{% endif %}</div>
   </div>
 </section>
 
 <section class="feature feature--grid wrap reveal">
   <div class="feature-grid">
     {%- for image in product_shots -%}
-      <figure class="feature-shot"><img src="{{ image | asset_url }}" alt="{{ 'index.feature.shot_alt' | t }} {{ forloop.index }}" width="1086" height="1448" loading="lazy"></figure>
+      <figure class="feature-shot"><img src="{{ image | asset_url }}" alt="{{ product.title | escape }}, vue {{ forloop.index }}" loading="lazy"></figure>
     {%- endfor -%}
   </div>
   <div class="feature-copy">
-    <p class="slabel">{{ 'index.feature.label' | t }}</p>
-    <h2 data-split>{{ product.title | default: "Casquette SAINT &Eacute;ventail" }}</h2>
+    <p class="slabel">{% if is_beanie %}{{ 'index.beanie.label' | t }}{% else %}{{ 'index.feature.label' | t }}{% endif %}</p>
+    <h2 data-split>{{ product.title }}</h2>
     {%- assign feature_desc = product.description | split: '</h3>' | last | strip_html | strip | truncate: 220 -%}
-    <p class="feature-desc">{{ feature_desc | default: "Toile jacquard motif Uroko, structure souple et d&eacute;structur&eacute;e qui &eacute;pouse naturellement la forme du cr&acirc;ne." }}</p>
+    <p class="feature-desc">{{ feature_desc }}</p>
     <p class="feature-price">{{ product.price | money }}</p>
     <a class="btn-ghost" href="{{ product_link }}">{{ 'index.feature.cta' | t }}</a>
   </div>
 </section>
+
+{%- if is_beanie and cap and cap.id -%}
+<section class="first-piece wrap reveal">
+  <div class="first-piece-visual">
+    <img src="{{ 'saint-studio-portrait.webp' | asset_url }}" alt="La casquette SAINT Éventail, portée" loading="lazy">
+  </div>
+  <div class="first-piece-copy">
+    <p class="slabel">{{ 'index.first_piece.label' | t }}</p>
+    <h2>{{ cap.title }}</h2>
+    <p class="feature-desc">{{ 'index.first_piece.text' | t }}</p>
+    {%- if cap.available -%}
+      <p class="feature-price">{{ cap.price | money }}</p>
+    {%- else -%}
+      <p class="first-piece-status">{{ 'product.sold_out_title' | t }}</p>
+    {%- endif -%}
+    <a class="btn-ghost" href="{{ cap.url }}">{{ 'index.first_piece.cta' | t }}</a>
+  </div>
+</section>
+{%- endif -%}
 
 <div class="lookbook-wrap reveal" aria-label="{{ 'index.lookbook.aria' | t }}">
   <div class="lookbook-track">

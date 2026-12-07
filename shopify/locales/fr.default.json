@@ -149,6 +149,19 @@
       "reassure_returns": "Retours sous 14 jours",
       "reassure_pay": "Paiement sécurisé",
       "sticky_aria": "Acheter la casquette"
+    },
+    "beanie": {
+      "banner_cta": "Découvrir le bonnet",
+      "kicker": "Nouveau · Bonnet SAINT Éventail",
+      "title_l1": "Le motif Éventail,",
+      "title_em": "en maille.",
+      "sub": "Motif Uroko intégré au tricot, ton sur ton, large revers côtelé et médaillon métallique SAINT. La deuxième pièce de la maison.",
+      "label": "La nouvelle pièce"
+    },
+    "first_piece": {
+      "label": "La première pièce",
+      "text": "La casquette en jacquard Uroko qui a ouvert la maison. Sa première édition est partie en quelques jours : merci.",
+      "cta": "Voir la casquette"
     }
   },
   "product": {
@@ -216,7 +229,7 @@
     },
     "story_panel": {
       "k1": "Le motif",
-      "p1": "Uroko, l'écaille, habillait autrefois armures et kimonos : un symbole de protection et de renouveau. On y retrouve aussi la vague seigaiha et la forme de l'éventail, qui donne son nom à la casquette.",
+      "p1": "Uroko, l'écaille, habillait autrefois armures et kimonos : un symbole de protection et de renouveau. On y retrouve aussi la vague seigaiha et la forme de l'éventail, qui donne son nom à la collection.",
       "k2": "Le jacquard",
       "p2": "Le motif n'est pas imprimé : il est tissé. Chaque fil est commandé un à un pour faire apparaître le dessin dans l'épaisseur de la toile, ton sur ton. Un savoir-faire confié à un atelier spécialisé dans le tissage jacquard, choisi pour la précision de son métier.",
       "k3": "La maison",
@@ -226,7 +239,13 @@
     "sold_out_btn": "Épuisé",
     "sold_out_title": "Première édition épuisée",
     "sold_out_text": "Merci à toutes celles et ceux qui ont fait partie de ce premier chapitre.",
-    "sold_out_link": "Être prévenu·e de la prochaine pièce"
+    "sold_out_link": "Être prévenu·e de la prochaine pièce",
+    "sub_beanie": "Maille, motif Uroko",
+    "story_beanie": {
+      "k2": "La maille",
+      "p2": "Le motif n'est pas imprimé : il est intégré au tricot, ton sur ton, pour un relief discret. Une large bordure côtelée apporte confort et maintien, et le médaillon métallique SAINT signe la pièce.",
+      "p3": "SAINT est une maison parisienne qui préfère créer peu, mais créer juste. Après la casquette, le bonnet Éventail est la deuxième pièce de la maison."
+    }
   },
   "collection": {
     "eyebrow": "Collection",

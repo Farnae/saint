@@ -9,6 +9,12 @@
           {%- assign gp = g | split: "|" -%}
           <div class="produit-photo"><img src="{{ gp[0] | asset_url }}" alt="{{ product.title | escape }} &ndash; {{ gp[1] }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></div>
         {%- endfor -%}
+      {%- elsif product.handle == 'bonnet-saint-eventail' -%}
+        {%- assign gallery = "saint-b-packshot.webp|Le bonnet,saint-b-face.webp|Porté,saint-b-detail.webp|Le médaillon SAINT,saint-b-profil.webp|De profil,saint-b-trois-quarts.webp|Le motif Uroko en maille,saint-b-sac.webp|Avec son sac SAINT Origine" | split: "," -%}
+        {%- for g in gallery -%}
+          {%- assign gp = g | split: "|" -%}
+          <div class="produit-photo"><img src="{{ gp[0] | asset_url }}" alt="{{ product.title | escape }} &ndash; {{ gp[1] }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></div>
+        {%- endfor -%}
       {%- else -%}
         {% for image in product.images %}
           <div class="produit-photo"><img src="{{ image | image_url: width: 1400, format: 'webp' }}" alt="{{ product.title | escape }} &ndash; vue {{ forloop.index }}" loading="lazy"></div>
@@ -19,7 +25,7 @@
       <div class="p-head">
         <div>
           <h1 class="p-name">{{ product.title }}</h1>
-          <p class="p-sub">{% if product.type != blank %}{{ product.type }}{% else %}{{ 'product.sub_default' | t }}{% endif %}</p>
+          <p class="p-sub">{% if product.type != blank %}{{ product.type }}{% elsif product.handle == 'bonnet-saint-eventail' %}{{ 'product.sub_beanie' | t }}{% else %}{{ 'product.sub_default' | t }}{% endif %}</p>
         </div>
         <button class="p-wish" type="button" aria-label="{{ 'product.wishlist_aria' | t }}" onclick="this.classList.toggle('active')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7.5-4.6-10-9.3C.5 8 2 4.5 5.5 4c2-.3 3.8.6 5 2.2C11.7 4.6 13.5 3.7 15.5 4c3.5.5 5 4 3.5 7.7-2.5 4.7-10 9.3-10 9.3z"/></svg>
@@ -76,8 +82,10 @@
         <div class="p-tabs-nav">
           <button class="p-tab-btn active" data-tab="desc">{{ 'product.tabs.description' | t }}</button>
           <button class="p-tab-btn" data-tab="story">{{ 'product.tabs.story' | t }}</button>
+          {%- unless product.handle == 'bonnet-saint-eventail' -%}
           <button class="p-tab-btn" data-tab="fit">{{ 'product.tabs.fit' | t }}</button>
           <button class="p-tab-btn" data-tab="care">{{ 'product.tabs.care' | t }}</button>
+          {%- endunless -%}
           <button class="p-tab-btn" data-tab="ship">{{ 'product.tabs.shipping' | t }}</button>
           <button class="p-tab-btn" data-tab="contact">{{ 'product.tabs.contact' | t }}</button>
         </div>
@@ -88,10 +96,17 @@
           <div class="p-story">
             <p class="p-story-kicker">{{ 'product.story_panel.k1' | t }}</p>
             <p>{{ 'product.story_panel.p1' | t }}</p>
+            {%- if product.handle == 'bonnet-saint-eventail' -%}
+            <p class="p-story-kicker">{{ 'product.story_beanie.k2' | t }}</p>
+            <p>{{ 'product.story_beanie.p2' | t }}</p>
+            <p class="p-story-kicker">{{ 'product.story_panel.k3' | t }}</p>
+            <p>{{ 'product.story_beanie.p3' | t }}</p>
+            {%- else -%}
             <p class="p-story-kicker">{{ 'product.story_panel.k2' | t }}</p>
             <p>{{ 'product.story_panel.p2' | t }}</p>
             <p class="p-story-kicker">{{ 'product.story_panel.k3' | t }}</p>
             <p>{{ 'product.story_panel.p3' | t }}</p>
+            {%- endif -%}
             <p><a class="p-return-link" href="/pages/maison">{{ 'product.story_panel.link' | t }} &rarr;</a></p>
           </div>
         </div>
