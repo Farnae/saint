@@ -10,7 +10,7 @@
 {%- assign is_beanie = false -%}{%- if product.handle == 'bonnet-saint-eventail' -%}{%- assign is_beanie = true -%}{%- endif -%}
 {% assign buy_variant = product.selected_or_first_available_variant %}
 {% assign product_link = product.url | default: routes.all_products_collection_url | default: '/collections/all' %}
-{% assign cap_images = "saint-b-face.webp,saint-look-cafe.webp,saint-b-sac-visage.webp,saint-look-duo.webp,saint-b-trois-quarts.webp,saint-look-col-noir.webp" | split: "," %}
+{% assign cap_images = "saint-b-face.webp,saint-b-sac-visage.webp,saint-b-profil.webp,saint-b-trois-quarts.webp,saint-b-sac.webp" | split: "," %}
 {%- if is_beanie -%}
   {% assign product_shots = "saint-b-packshot.webp,saint-b-detail.webp,saint-b-profil.webp,saint-b-face.webp" | split: "," %}
 {%- else -%}
@@ -81,24 +81,7 @@
   </div>
 </section>
 
-{%- if is_beanie and cap and cap.id -%}
-<section class="first-piece wrap reveal">
-  <div class="first-piece-visual">
-    <img src="{{ 'saint-studio-portrait.webp' | asset_url }}" alt="La casquette SAINT Éventail, portée" loading="lazy">
-  </div>
-  <div class="first-piece-copy">
-    <p class="slabel">{{ 'index.first_piece.label' | t }}</p>
-    <h2>{{ cap.title }}</h2>
-    <p class="feature-desc">{{ 'index.first_piece.text' | t }}</p>
-    {%- if cap.available -%}
-      <p class="feature-price">{{ cap.price | money }}</p>
-    {%- else -%}
-      <p class="first-piece-status">{{ 'product.sold_out_title' | t }}</p>
-    {%- endif -%}
-    <a class="btn-ghost" href="{{ cap.url }}">{{ 'index.first_piece.cta' | t }}</a>
-  </div>
-</section>
-{%- endif -%}
+
 
 <div class="lookbook-wrap reveal" aria-label="{{ 'index.lookbook.aria' | t }}">
   <div class="lookbook-track">
@@ -131,7 +114,7 @@
     <p class="mat-intro">{{ 'index.materials.intro' | t }}</p>
   </div>
   <div class="signature-visual">
-    <img src="{{ 'saint-jacquard-pierre.webp' | asset_url }}" alt="{{ 'index.materials.mat1_alt' | t }}" width="1774" height="887" loading="lazy">
+    <img src="{{ 'saint-b-detail.webp' | asset_url }}" alt="{{ 'index.materials.mat1_alt' | t }}" width="1136" height="1384" loading="lazy" style="object-position:center 72%">
   </div>
 </section>
 

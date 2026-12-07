@@ -86,7 +86,7 @@
       "title_l1": "L’Histoire",
       "title_l2": "de SAINT",
       "p1": "SAINT est née d'une intention claire : prendre le temps de concevoir des pièces qui ont du sens, affranchies de l'accélération constante des tendances. Nous envisageons les accessoires non comme des compléments, mais comme des objets d'expression à part entière.",
-      "p2": "Inspirée par les lignes épurées du design contemporain et la rigueur de l'esthétique japonaise, notre approche privilégie le relief de la matière, la précision de la coupe et l'exigence du détail. Du tissage jacquard jusqu'à la sangle de réglage, chaque élément est pensé pour traverser le temps et s'intégrer naturellement au vestiaire quotidien.",
+      "p2": "Inspirée par les lignes épurées du design contemporain et la rigueur de l'esthétique japonaise, notre approche privilégie le relief de la matière, la précision de la coupe et l'exigence du détail. De la maille jusqu'au médaillon, chaque élément est pensé pour traverser le temps.",
       "p3": "Créer avec intention, construire avec patience, donner de l'importance à ce qui dure."
     },
     "editorial": {
@@ -106,8 +106,8 @@
     "uroko": {
       "label": "Le motif",
       "title": "Uroko, l'écaille qui protège",
-      "p1": "Dans le textile japonais traditionnel, le motif Uroko habillait armures et kimonos comme un symbole de protection et de renouveau. SAINT le retranscrit en jacquard tissé, ton sur ton, sur la toile de la casquette, pour qu'il ne se révèle qu'au regard qui s'attarde.",
-      "p2": "Ce motif puise aussi dans le seigaiha, la vague japonaise ancestrale symbole de calme et de bonne fortune, et dans la forme de l'éventail SAINT, qui donne son nom à la casquette."
+      "p1": "Dans le textile japonais traditionnel, le motif Uroko habillait armures et kimonos comme un symbole de protection et de renouveau. SAINT le reprend ton sur ton dans chacune de ses pièces, pour qu'il ne se révèle qu'au regard qui s'attarde.",
+      "p2": "Ce motif puise aussi dans le seigaiha, la vague japonaise ancestrale symbole de calme et de bonne fortune, et dans la forme de l'éventail SAINT, qui donne son nom à la collection."
     },
     "turntable": {
       "label": "Le détail",
@@ -122,10 +122,10 @@
       "l3": "Donner de l'importance à ce qui dure."
     },
     "materials": {
-      "title_l1": "Le jacquard,",
+      "title_l1": "La maille,",
       "title_l2": "notre signature",
-      "intro": "Un tissage ton sur ton, pensé pour révéler le motif Uroko au regard qui s'attarde et pour traverser le temps.",
-      "mat1_alt": "Toile jacquard motif Uroko",
+      "intro": "Un motif intégré au tricot, ton sur ton, pensé pour se révéler au regard qui s'attarde et pour traverser les saisons.",
+      "mat1_alt": "La maille du bonnet SAINT Éventail et son médaillon",
       "mat1_title": "Toile jacquard Uroko",
       "mat1_desc": "Tissée ton sur ton, la toile principale de la casquette Éventail révèle le motif écaille au regard qui s'attarde."
     },
@@ -148,7 +148,7 @@
       "reassure_ship": "Livraison offerte en France",
       "reassure_returns": "Retours sous 14 jours",
       "reassure_pay": "Paiement sécurisé",
-      "sticky_aria": "Acheter la casquette"
+      "sticky_aria": "Acheter le bonnet"
     },
     "beanie": {
       "banner_cta": "Découvrir le bonnet",

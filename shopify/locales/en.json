@@ -106,8 +106,8 @@
     "uroko": {
       "label": "The pattern",
       "title": "Uroko, the scale that protects",
-      "p1": "In traditional Japanese textiles, the Uroko pattern dressed armour and kimonos as a symbol of protection and renewal. SAINT translates it into woven jacquard, tone on tone, straight into the cap's canvas, so it only reveals itself to a lingering eye.",
-      "p2": "The pattern also draws on seigaiha, the ancestral Japanese wave motif symbolising calm and good fortune, and on the shape of the SAINT fan, which gives the cap its name."
+      "p1": "In traditional Japanese textiles, the Uroko pattern dressed armour and kimonos as a symbol of protection and renewal. SAINT carries it tone on tone in each of its pieces, revealed only to the lingering eye.",
+      "p2": "The pattern also draws on seigaiha, the ancestral Japanese wave motif symbolising calm and good fortune, and on the shape of the SAINT fan, which gives the collection its name."
     },
     "turntable": {
       "label": "The detail",
@@ -122,10 +122,10 @@
       "l3": "Give weight to what lasts."
     },
     "materials": {
-      "title_l1": "The jacquard,",
+      "title_l1": "The knit,",
       "title_l2": "our signature",
-      "intro": "A tone-on-tone weave, designed to reveal the Uroko pattern to a lingering eye and to stand the test of time.",
-      "mat1_alt": "Jacquard canvas with the Uroko pattern",
+      "intro": "A motif knitted in, tone on tone, made to reveal itself to the lingering eye and to last through the seasons.",
+      "mat1_alt": "The SAINT Éventail beanie knit and its medallion",
       "mat1_title": "Uroko jacquard canvas",
       "mat1_desc": "Woven tone on tone, the Éventail cap's main canvas reveals the scale pattern to a lingering eye."
     },
@@ -148,7 +148,7 @@
       "reassure_ship": "Free shipping in France",
       "reassure_returns": "14-day returns",
       "reassure_pay": "Secure payment",
-      "sticky_aria": "Buy the cap"
+      "sticky_aria": "Buy the beanie"
     },
     "beanie": {
       "banner_cta": "Discover the beanie",
