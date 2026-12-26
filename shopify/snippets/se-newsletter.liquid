@@ -1,0 +1,25 @@
+{%- capture nl_msgs -%}{"empty":{{ 'general.newsletter.empty_email' | t | json }},"invalid":{{ 'general.newsletter.invalid_email' | t | json }}}{%- endcapture -%}
+<section class="news" id="newsletter">
+  <div>
+    <h2>{{ 'general.newsletter.title' | t }}</h2>
+    <p>{{ 'general.newsletter.text' | t }}</p>
+  </div>
+  <div data-newsletter="{{ nl_msgs | escape }}">
+    {% form 'customer', id: 'newsletter-form' %}
+      {%- assign email_err = '' -%}{%- if form.errors -%}{%- assign email_err = form.errors.messages['email'] | append: '' | downcase -%}{%- endif -%}
+      {%- if form.posted_successfully? -%}
+        <p data-newsletter-state="success">{{ 'general.newsletter.success' | t }}</p>
+      {%- elsif email_err contains 'taken' or email_err contains 'déjà' or email_err contains 'utilis' -%}
+        <p data-newsletter-state="already">{{ 'general.newsletter.already' | t }}</p>
+      {%- else -%}
+        {%- if form.errors -%}<p data-newsletter-state="error">{% if email_err != '' %}{{ 'general.newsletter.rejected_email' | t }}{% else %}{{ 'general.newsletter.error' | t }}{% endif %}</p>{%- endif -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="news-field" data-newsletter-field>
+          <input type="email" id="news-email" name="contact[email]" placeholder="{{ 'general.newsletter.placeholder' | t }}" aria-label="{{ 'general.newsletter.placeholder' | t }}" autocomplete="email" inputmode="email">
+          <button type="submit">{{ 'general.newsletter.submit' | t }}</button>
+        </div>
+        <p class="hint" data-newsletter-hint aria-live="polite"></p>
+      {%- endif -%}
+    {% endform %}
+  </div>
+</section>

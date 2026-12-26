@@ -1,43 +1,195 @@
 {
   "general": {
+    "skip": "Aller au contenu",
     "nav": {
-      "home": "Accueil",
-      "collection": "Collection",
-      "faq": "FAQ",
-      "contact": "Nous contacter",
+      "beanie": "Bonnet",
+      "cap": "Casquette",
+      "collection": "Tout voir",
+      "house": "La maison",
+      "faq": "Questions fréquentes",
+      "contact": "Contact",
       "cart": "Panier",
       "account": "Mon compte",
-      "login": "Connexion",
-      "open_menu": "Ouvrir le menu"
-    },
-    "mobile_nav": {
-      "footer": "Maison parisienne. Édition N°001.",
-      "shop_title": "La pièce",
-      "shop_cta": "Acheter"
+      "menu": "Menu",
+      "close": "Fermer",
+      "language": "Langue"
     },
     "footer": {
-      "brand_desc": "Maison parisienne d'accessoires, façonnés en petites séries à partir de matières sélectionnées avec exigence.",
-      "shop_heading": "Boutique",
-      "house_heading": "Maison",
-      "our_story": "Notre histoire",
-      "contact_heading": "Contact",
-      "copyright": "© {{ year }} SAINT. Tous droits réservés.",
-      "location": "Paris, France",
-      "legal_heading": "Informations légales"
+      "shop": "Boutique",
+      "help": "Aide",
+      "follow": "Suivre",
+      "copyright": "© {{ year }} SAINT Origine",
+      "legal": "Informations légales"
     },
     "cart_js": {
-      "added": "Ajouté !",
-      "max_qty": "Chaque commande est limitée à 5 pièces."
+      "added": "Ajouté",
+      "max_qty": "5 articles maximum par commande.",
+      "error": "L'article n'a pas pu être ajouté. Réessayez."
     },
-    "freeship_note": "Livraison offerte en France.",
     "newsletter": {
-      "empty_email": "Merci d'entrer votre adresse email.",
-      "invalid_email": "Adresse email non valide. Vérifiez et réessayez.",
-      "success": "Merci, vous êtes bien inscrit·e.",
-      "already": "Vous êtes déjà inscrit·e.",
-      "error": "Une erreur est survenue, merci de réessayer.",
-      "rejected_email": "Cette adresse email n'a pas été acceptée. Vérifiez-la et réessayez."
+      "title": "Être prévenu des sorties",
+      "text": "Un e-mail quand une pièce sort ou revient en stock. Rien d’autre.",
+      "placeholder": "Adresse e-mail",
+      "submit": "S'inscrire",
+      "empty_email": "Entrez votre adresse e-mail.",
+      "invalid_email": "Cette adresse e-mail semble incomplète.",
+      "success": "Merci, votre inscription est enregistrée.",
+      "already": "Cette adresse est déjà inscrite.",
+      "error": "L'inscription n'a pas fonctionné. Réessayez.",
+      "rejected_email": "Cette adresse e-mail n'a pas été acceptée. Vérifiez-la."
     }
+  },
+  "seo": {
+    "home_title": "SAINT Origine – Bonnet et casquette en jacquard Éventail",
+    "home_desc": "Bonnet en maille jacquard gris et noir, casquette en toile jacquard beige et brune. Deux pièces au motif Éventail, signées SAINT Origine. Livraison offerte en France.",
+    "collection_title": "Bonnet et casquette jacquard – SAINT Origine",
+    "collection_desc": "Le bonnet et la casquette SAINT Origine au motif Éventail. Livraison offerte en France, retours sous 14 jours.",
+    "house_title": "La maison et le motif Éventail – SAINT Origine",
+    "house_desc": "D'où vient le motif Éventail de SAINT Origine : l'uroko, l'écaille des étoffes japonaises, et la forme d'un éventail ouvert."
+  },
+  "home": {
+    "banner_title": "Le bonnet Éventail",
+    "banner_cta": "Découvrir",
+    "banner_soon": "Être prévenu de la sortie",
+    "banner_alt": "Deux hommes assis devant un mur en bois portent le bonnet jacquard Éventail gris et noir",
+    "beanie_text": "Maille jacquard gris chiné et noir, revers côtelé, éventail en métal sur le côté.",
+    "cap_title": "La casquette Éventail",
+    "cap_text": "Toile jacquard beige et brune, visière brune surpiquée.",
+    "see_beanie": "Voir le bonnet",
+    "see_cap": "Voir la casquette",
+    "pattern_title": "Le motif Éventail",
+    "pattern_text": "Des éventails ouverts, rangés comme des écailles. Le dessin s'inspire de l'uroko, un motif des étoffes japonaises. Sur le bonnet il est tricoté, sur la casquette il est tissé.",
+    "pattern_cta": "Lire son histoire"
+  },
+  "services": {
+    "ship": "Livraison offerte en France",
+    "ship_text": "Livraison possible à l'étranger, tarif affiché à la commande.",
+    "returns": "Retours sous 14 jours",
+    "returns_text": "Dès réception de votre colis.",
+    "help": "Une question ?",
+    "help_text": "Écrivez-nous, nous vous répondons par e-mail."
+  },
+  "alt": {
+    "bonnet-face": "Bonnet jacquard Éventail porté de face, revers noir et éventail en métal",
+    "bonnet-regard": "Bonnet jacquard gris et noir porté, vue de trois quarts",
+    "bonnet-colonne": "Bonnet Éventail posé à plat sur une colonne en marbre",
+    "bonnet-mains": "Deux bonnets Éventail présentés sur une assiette, revers et pièce en métal visibles",
+    "bonnet-profil": "Bonnet Éventail porté, vue de profil",
+    "bonnet-sac": "Bonnet Éventail porté et sac de rangement SAINT Origine",
+    "canne": "Mains posées sur une canne en bois, gilet zippé noir et cravate",
+    "casquette-portrait": "Casquette jacquard Éventail beige et brune portée avec un manteau en laine",
+    "casquette-duo": "Deux hommes portent la casquette jacquard Éventail, tête baissée",
+    "casquette-profil": "Casquette Éventail vue de profil",
+    "casquette-dos": "Dos de la casquette Éventail, sangle réglable et boucle dorée",
+    "casquette-interieur": "Intérieur de la casquette et motif Éventail sous la visière",
+    "casquette-sac": "Sac de rangement en coton SAINT Origine"
+  },
+  "product": {
+    "add": "Ajouter au panier",
+    "sold_out": "Épuisé",
+    "soon": "Bientôt disponible",
+    "notify": "Me prévenir du retour",
+    "variant": "Couleur",
+    "gallery": "Photos du produit",
+    "details": "Détails",
+    "size": "Taille",
+    "care": "Entretien",
+    "shipping": "Livraison et retours",
+    "ship_1": "Livraison offerte en France, 3 à 5 jours après expédition.",
+    "ship_2": "Livraison à l'étranger payante, tarif affiché à la commande.",
+    "ship_3": "Retours sous 14 jours après réception, étiquettes attachées et dans l'emballage d'origine.",
+    "return_link": "Demander un retour",
+    "return_subject": "Retour",
+    "also": "À voir aussi",
+    "home": "Accueil",
+    "bonnet": {
+      "name": "Bonnet Éventail",
+      "sub": "Maille jacquard, gris et noir",
+      "seo_title": "Bonnet jacquard Éventail gris et noir – SAINT Origine",
+      "seo_desc": "Bonnet en maille jacquard gris chiné et noir au motif Éventail, revers côtelé et pièce en métal argenté. Taille unique. Livraison offerte en France.",
+      "p1": "Le motif Éventail passe de la casquette à la maille. Il est tricoté en gris chiné sur fond noir, sans impression : on voit le dessin de loin, et le point de près.",
+      "p2": "Le revers côtelé est noir, uni, assez haut pour couvrir les oreilles. Sur le côté, un petit éventail en métal argenté. Portez-le droit, avec un peu de hauteur, ou laissez le haut retomber.",
+      "d1": "Maille jacquard gris chiné et noir",
+      "d2": "Large revers côtelé noir",
+      "d3": "Éventail en métal argenté sur le revers",
+      "d4": "Sac de rangement SAINT Origine",
+      "size": "Taille unique. La maille est extensible et convient à la plupart des tours de tête, de 54 à 60 cm.",
+      "care": "Lavage à la main, à l'eau froide, avec une lessive douce. Pressez sans tordre, puis séchez à plat, loin d'une source de chaleur. Pas de sèche-linge ni de javel."
+    },
+    "casquette": {
+      "name": "Casquette Éventail",
+      "sub": "Toile jacquard, beige et brun",
+      "seo_title": "Casquette jacquard Éventail beige et brune – SAINT Origine",
+      "seo_desc": "Casquette en toile jacquard beige et brune au motif Éventail tissé, visière surpiquée et sangle réglable à boucle dorée. Livraison offerte en France.",
+      "p1": "La première pièce SAINT. Le motif Éventail est tissé dans la toile, en beige et brun, et se poursuit sous la visière.",
+      "p2": "La calotte est souple et suit la forme de la tête. La visière brune est surpiquée. À l'arrière, une sangle réglable se ferme par une boucle dorée.",
+      "d1": "Toile jacquard beige et brune, motif tissé",
+      "d2": "Visière brune surpiquée",
+      "d3": "Sangle réglable, boucle dorée",
+      "d4": "Sac de rangement en coton SAINT Origine",
+      "size": "Taille unique, 56 cm de tour de tête, ajustable par la sangle arrière.",
+      "care": "Lavage à la main, à l'eau froide ou tiède, avec un savon doux. Séchez sur une forme arrondie, à l'abri du soleil. Pas de machine ni de sèche-linge."
+    }
+  },
+  "collection": {
+    "title": "La collection",
+    "empty": "Aucune pièce disponible pour le moment."
+  },
+  "house": {
+    "title": "Plus qu'un objet, une histoire",
+    "p1": "SAINT Origine est partie d'un éventail. Un objet simple, qu'on plie, qu'on garde sur soi, et qui raconte déjà quelque chose de la personne qui le tient.",
+    "t2": "De l'écaille à l'éventail",
+    "p2": "L'uroko, « l'écaille », est un motif ancien des étoffes japonaises. Il y est associé à la protection. Nous en avons gardé l'idée, celle d'une surface faite d'écailles, et nous avons remplacé chaque écaille par un éventail ouvert.",
+    "t3": "Une casquette, puis un bonnet",
+    "p3": "La casquette est venue la première, en toile tissée beige et brune. Le bonnet reprend le même dessin en maille, en gris et noir. C'est toute la collection."
+  },
+  "contact": {
+    "title": "Nous écrire",
+    "intro": "Pour une commande, un retour ou une question sur une pièce.",
+    "first_name": "Prénom",
+    "last_name": "Nom",
+    "email": "E-mail",
+    "subject": "Objet",
+    "message": "Message",
+    "submit": "Envoyer",
+    "success": "Merci, votre message est envoyé. Nous vous répondons par e-mail.",
+    "error": "Le message n'est pas parti. Vérifiez votre adresse e-mail et réessayez.",
+    "direct": "Par e-mail"
+  },
+  "cart": {
+    "title": "Panier",
+    "empty": "Votre panier est vide.",
+    "view": "Voir la collection",
+    "remove": "Retirer",
+    "shipping": "Livraison en France",
+    "shipping_value": "Offerte",
+    "total": "Total",
+    "checkout": "Passer commande",
+    "less": "Diminuer la quantité",
+    "more": "Augmenter la quantité",
+    "quantity": "Quantité",
+    "abroad": "À l'étranger, les frais de port s'ajoutent à l'étape suivante."
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "q1": "Quels sont les délais de livraison ?",
+    "a1": "Comptez 3 à 5 jours après l’expédition de votre commande.",
+    "q2": "Livrez-vous à l'étranger ?",
+    "a2": "Oui. La livraison est offerte en France et payante à l'étranger. Le tarif s'affiche avant le paiement.",
+    "q3": "Comment retourner un article ?",
+    "a3": "Vous avez 14 jours après réception. L'article doit être intact, étiquettes attachées, dans son emballage d'origine. Écrivez-nous avec votre numéro de commande et nous vous indiquons la marche à suivre.",
+    "q4": "Quelle taille choisir ?",
+    "a4": "Les deux pièces sont en taille unique. Le bonnet est extensible, de 54 à 60 cm. La casquette fait 56 cm et se règle par la sangle arrière.",
+    "q5": "Comment les laver ?",
+    "a5": "À la main, à l'eau froide, avec un savon doux. Le bonnet sèche à plat, la casquette sur une forme arrondie. Pas de machine ni de sèche-linge."
+  },
+  "notfound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou a été déplacée."
+  },
+  "search": {
+    "title": "Recherche",
+    "none": "Aucun résultat."
   },
   "password": {
     "kicker": "Casquette SAINT Éventail",
@@ -64,234 +216,5 @@
     "cd_minutes": "Minutes",
     "cd_seconds": "Secondes",
     "cd_open": "La boutique est ouverte."
-  },
-  "index": {
-    "hero": {
-      "kicker": "Maison parisienne. Pièce inaugurale.",
-      "title_l1": "Le motif",
-      "title_em": "qui dure.",
-      "sub": "Toile jacquard motif Uroko, structure souple qui épouse la forme du crâne. La casquette SAINT ouvre la maison, une pièce à la fois.",
-      "cta_discover": "Découvrir la pièce",
-      "cta_story": "Notre histoire",
-      "edition": "Petite série"
-    },
-    "strip": {
-      "wool": "Toile jacquard",
-      "acrylic": "Motif Uroko tissé",
-      "embroidery": "Broderie fil plat",
-      "medallion": "Sangle ajustable",
-      "finish": "Confection soignée"
-    },
-    "story": {
-      "title_l1": "L’Histoire",
-      "title_l2": "de SAINT",
-      "p1": "SAINT est née d'une intention claire : prendre le temps de concevoir des pièces qui ont du sens, affranchies de l'accélération constante des tendances. Nous envisageons les accessoires non comme des compléments, mais comme des objets d'expression à part entière.",
-      "p2": "Inspirée par les lignes épurées du design contemporain et la rigueur de l'esthétique japonaise, notre approche privilégie le relief de la matière, la précision de la coupe et l'exigence du détail. De la maille jusqu'au médaillon, chaque élément est pensé pour traverser le temps.",
-      "p3": "Créer avec intention, construire avec patience, donner de l'importance à ce qui dure."
-    },
-    "editorial": {
-      "alt": "SAINT Origine, maison parisienne"
-    },
-    "lookbook": {
-      "aria": "Lookbook SAINT",
-      "view": "Vue"
-    },
-    "feature": {
-      "preorder": "Disponible",
-      "soldout": "Rupture de stock",
-      "label": "La pièce",
-      "shot_alt": "Casquette SAINT Éventail, angle",
-      "cta": "Voir la fiche produit"
-    },
-    "uroko": {
-      "label": "Le motif",
-      "title": "Uroko, l'écaille qui protège",
-      "p1": "Dans le textile japonais traditionnel, le motif Uroko habillait armures et kimonos comme un symbole de protection et de renouveau. SAINT le reprend ton sur ton dans chacune de ses pièces, pour qu'il ne se révèle qu'au regard qui s'attarde.",
-      "p2": "Ce motif puise aussi dans le seigaiha, la vague japonaise ancestrale symbole de calme et de bonne fortune, et dans la forme de l'éventail SAINT, qui donne son nom à la collection."
-    },
-    "turntable": {
-      "label": "Le détail",
-      "title_l1": "La signature",
-      "title_l2": "SAINT",
-      "p": "La sangle de réglage arrière, montée à un angle précis pour un maintien net et sans pli, signe chaque casquette Éventail.",
-      "caption": "SAINT — Édition Éventail"
-    },
-    "manifesto": {
-      "l1": "Créer avec intention.",
-      "l2": "Construire avec patience.",
-      "l3": "Donner de l'importance à ce qui dure."
-    },
-    "materials": {
-      "title_l1": "La maille,",
-      "title_l2": "notre signature",
-      "intro": "Un motif intégré au tricot, ton sur ton, pensé pour se révéler au regard qui s'attarde et pour traverser les saisons.",
-      "mat1_alt": "La maille du bonnet SAINT Éventail et son médaillon",
-      "mat1_title": "Toile jacquard Uroko",
-      "mat1_desc": "Tissée ton sur ton, la toile principale de la casquette Éventail révèle le motif écaille au regard qui s'attarde."
-    },
-    "cta": {
-      "title_l1": "Avant chaque sortie,",
-      "title_em_l1": "soyez le premier",
-      "title_em_l2": "informé.",
-      "sub": "Chaque série est pensée comme une édition à part, façonnée avec le temps qu'il faut.",
-      "success": "Merci, vous êtes bien inscrit·e !",
-      "error_default": "Une erreur est survenue, réessayez.",
-      "email_placeholder": "Votre adresse email",
-      "submit": "S'inscrire",
-      "note": "Sans spam. Désabonnement en un clic."
-    },
-    "buy": {
-      "banner_cta": "Acheter",
-      "in_stock": "En stock",
-      "add_to_cart": "Ajouter au panier",
-      "details": "Voir les détails",
-      "reassure_ship": "Livraison offerte en France",
-      "reassure_returns": "Retours sous 14 jours",
-      "reassure_pay": "Paiement sécurisé",
-      "sticky_aria": "Acheter le bonnet"
-    },
-    "beanie": {
-      "banner_cta": "Découvrir le bonnet",
-      "kicker": "Nouveau · Bonnet SAINT Éventail",
-      "title_l1": "Le motif Éventail,",
-      "title_em": "en maille.",
-      "sub": "Motif Uroko intégré au tricot, ton sur ton, large revers côtelé et médaillon métallique SAINT. La deuxième pièce de la maison.",
-      "label": "La nouvelle pièce"
-    },
-    "first_piece": {
-      "label": "La première pièce",
-      "text": "La casquette en jacquard Uroko qui a ouvert la maison. Sa première édition est partie en quelques jours : merci.",
-      "cta": "Voir la casquette"
-    }
-  },
-  "product": {
-    "back_to_collection": "Collection",
-    "sub_default": "Toile jacquard, motif Uroko",
-    "wishlist_aria": "Ajouter aux favoris",
-    "add_to_cart": "Ajouter au panier",
-    "reference_label": "Référence",
-    "express": {
-      "secure_payment": "Paiement sécurisé"
-    },
-    "delivery_estimate": "En stock — livraison sous 3 à 5 jours après l'expédition",
-    "tabs": {
-      "description": "Description",
-      "fit": "Coupe & taille",
-      "care": "Entretien",
-      "shipping": "Livraison & retours",
-      "contact": "Contact",
-      "story": "Histoire"
-    },
-    "spec_tiles": {
-      "tile1_l1": "Jacquard",
-      "tile1_l2": "Uroko",
-      "tile1_label": "Motif",
-      "tile2_l1": "56 cm",
-      "tile2_l2": "Taille unique",
-      "tile2_label": "Tour de tête",
-      "tile3_l1": "Sangle",
-      "tile3_l2": "réglable",
-      "tile3_label": "Fermeture"
-    },
-    "spec_rows": {
-      "pattern_label": "Motif",
-      "pattern_val": "Toile jacquard Uroko, tissée ton sur ton",
-      "size_label": "Taille",
-      "size_val": "Taille unique, référence 56 cm de tour de tête, ajustable par la sangle arrière",
-      "closure_label": "Fermeture",
-      "closure_val": "Sangle de serrage arrière, montée avec un angle étudié pour un maintien net, confortable et sans pli disgracieux",
-      "packaging_label": "Emballage",
-      "packaging_val": "Sac de rangement (dust bag) en coton SAINT Origine"
-    },
-    "fit_panel": {
-      "p1": "Une structure souple et déstructurée : la calotte, non rigide, épouse naturellement la forme du crâne sans effet bombé artificiel.",
-      "p2": "À l'arrière, la sangle de serrage est montée avec un angle spécifique, étudié pour un maintien net et confortable, sans pli disgracieux.",
-      "size_label": "Taille de référence",
-      "size_val": "56 cm de tour de tête, ajustable grâce à la sangle arrière"
-    },
-    "care_panel": {
-      "intro": "Pour préserver la toile jacquard dans le temps :",
-      "item1": "Lavage délicat à la main uniquement, à l'eau tiède ou froide.",
-      "item2": "Savon doux ou naturel, à appliquer délicatement au chiffon doux ou à la brosse à poils souples.",
-      "item3": "Jamais de machine à laver, de sèche-linge, ni d'essorage mécanique.",
-      "item4": "Séchage à plat ou sur une forme arrondie, à l'air libre et à l'abri du soleil direct, pour éviter toute décoloration."
-    },
-    "shipping_panel": {
-      "p1": "Pièce en stock. Une fois votre commande expédiée, comptez 3 à 5 jours de livraison.",
-      "returns_title": "Retours",
-      "returns_p1": "Vous disposez de 14 jours après réception pour essayer votre pièce.",
-      "returns_p2": "Écrivez-nous via le formulaire de contact avec l'objet « Retour » et votre numéro de commande : nous vous répondons avec la marche à suivre.",
-      "returns_p3": "L'article doit nous revenir intact, étiquettes attachées, dans son emballage d'origine.",
-      "return_link": "Demander un retour"
-    },
-    "contact_panel": {
-      "prefix": "Une question sur cette pièce&nbsp;? Écrivez-nous à"
-    },
-    "story_panel": {
-      "k1": "Le motif",
-      "p1": "Uroko, l'écaille, habillait autrefois armures et kimonos : un symbole de protection et de renouveau. On y retrouve aussi la vague seigaiha et la forme de l'éventail, qui donne son nom à la collection.",
-      "k2": "Le jacquard",
-      "p2": "Le motif n'est pas imprimé : il est tissé. Chaque fil est commandé un à un pour faire apparaître le dessin dans l'épaisseur de la toile, ton sur ton. Un savoir-faire confié à un atelier spécialisé dans le tissage jacquard, choisi pour la précision de son métier.",
-      "k3": "La maison",
-      "p3": "SAINT est une maison parisienne qui préfère créer peu, mais créer juste. Une première pièce, produite en petite série, pensée pour durer.",
-      "link": "Découvrir la maison"
-    },
-    "sold_out_btn": "Épuisé",
-    "sold_out_title": "Première édition épuisée",
-    "sold_out_text": "Merci à toutes celles et ceux qui ont fait partie de ce premier chapitre.",
-    "sold_out_link": "Être prévenu·e de la prochaine pièce",
-    "sub_beanie": "Maille, motif Uroko",
-    "story_beanie": {
-      "k2": "La maille",
-      "p2": "Le motif n'est pas imprimé : il est intégré au tricot, ton sur ton, pour un relief discret. Une large bordure côtelée apporte confort et maintien, et le médaillon métallique SAINT signe la pièce.",
-      "p3": "SAINT est une maison parisienne qui préfère créer peu, mais créer juste. Après la casquette, le bonnet Éventail est la deuxième pièce de la maison."
-    }
-  },
-  "collection": {
-    "eyebrow": "Collection",
-    "title": "Toutes les silhouettes",
-    "subtitle": "Peu de pièces sont façonnées à chaque saison."
-  },
-  "contact": {
-    "eyebrow": "Contact",
-    "title": "Nous contacter",
-    "intro": "Une question, une envie particulière ou besoin d'aide sur une commande&nbsp;? Écrivez-nous, nous répondons personnellement à chaque message.",
-    "first_name_label": "Prénom",
-    "last_name_label": "Nom",
-    "email_label": "Email",
-    "subject_label": "Objet",
-    "message_label": "Message",
-    "submit": "Envoyer",
-    "form_success": "Merci, votre message a bien été envoyé. Nous vous répondons au plus vite.",
-    "form_error": "Une erreur est survenue, merci de réessayer.",
-    "instagram_label": "Instagram"
-  },
-  "cart": {
-    "eyebrow": "Panier",
-    "title": "Votre sélection",
-    "empty_text": "Votre panier est vide.",
-    "view_collection": "Voir la collection",
-    "remove": "Retirer",
-    "close_aria": "Fermer le panier",
-    "subtotal": "Sous-total",
-    "shipping": "Livraison",
-    "shipping_value": "Offerte en France",
-    "shipping_paid": "Calculée à l'étape suivante",
-    "total": "Total",
-    "checkout": "Passer commande"
-  },
-  "faq": {
-    "eyebrow": "FAQ",
-    "title": "Questions fréquentes",
-    "q1": "Comment sont fabriquées les pièces SAINT ?",
-    "a1": "Chaque pièce est façonnée avec un soin particulier, en petites séries, à partir de matières sélectionnées pour leur tenue dans le temps.",
-    "q2": "Les éditions sont-elles vraiment limitées ?",
-    "a2": "Oui. Chaque série est produite en quantité volontairement restreinte, pour préserver son caractère d'exception.",
-    "q3": "Quels sont les délais de livraison ?",
-    "a3": "Nos pièces sont en stock. Une fois votre commande expédiée, comptez 3 à 5 jours de livraison.",
-    "q4": "Puis-je retourner un article ?",
-    "a4": "Vous disposez de 14 jours à réception pour retourner un article intact, étiquettes attachées, dans son emballage d'origine. Contactez notre service client pour lancer la procédure.",
-    "q5": "Comment entretenir ma casquette ?",
-    "a5": "Lavage délicat à la main uniquement, à l'eau tiède ou froide, avec un savon doux. Jamais de machine à laver ni de sèche-linge. Séchage à plat ou sur une forme arrondie, à l'abri du soleil direct."
   }
 }

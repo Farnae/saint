@@ -1,0 +1,4 @@
+{%- comment -%} Photo du thème en 2 tailles. name : nom sans « se- ». wide : photo horizontale. {%- endcomment -%}
+{%- assign f1 = 'se-' | append: name | append: '-1x.webp' -%}{%- assign f2 = 'se-' | append: name | append: '-2x.webp' -%}
+{%- assign akey = 'alt.' | append: name -%}
+<img src="{{ f2 | asset_url }}" srcset="{{ f1 | asset_url }} {% if wide %}1200w{% else %}900w{% endif %}, {{ f2 | asset_url }} {% if wide %}2000w{% else %}1333w{% endif %}" sizes="{{ sizes | default: '(min-width:800px) 50vw, 100vw' }}" width="{% if wide %}2000{% else %}1333{% endif %}" height="{% if wide %}1333{% else %}2000{% endif %}" alt="{{ akey | t }}" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>

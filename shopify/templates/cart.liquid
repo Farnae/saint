@@ -1,39 +1,19 @@
-<div class="wrap subhead"><p class="eyebrow">{{ 'cart.eyebrow' | t }}</p><h1>{{ 'cart.title' | t }}</h1></div>
-<div class="wrap" style="padding-bottom:180px;">
-  {% if cart.item_count == 0 %}
-    <div class="empty-cart">{{ 'cart.empty_text' | t }}<br><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}">{{ 'cart.view_collection' | t }}</a></div>
-  {% else %}
-    {% form 'cart', cart %}
-      <div class="panier-list">
-        {% for item in cart.items %}
-          <div class="panier-row">
-            <div class="p-thumb">{%- if item.product.handle == 'casquette-saint-eventail' -%}<img src="{{ 'saint-p-profil.webp' | asset_url }}" alt="{{ item.title | escape }}">{%- elsif item.product.handle == 'bonnet-saint-eventail' -%}<img src="{{ 'saint-b-packshot.webp' | asset_url }}" alt="{{ item.title | escape }}">{%- else -%}<img src="{{ item.image | image_url: width: 320 }}" alt="{{ item.title | escape }}">{%- endif -%}</div>
-            <div>
-              <h4>{{ item.product.title }}</h4>
-              {%- unless item.product.has_only_default_variant -%}<p class="ptsubsub">{{ item.variant.title }}</p>{%- endunless -%}
-              <a href="{{ item.url_to_remove }}" class="p-remove">{{ 'cart.remove' | t }}</a>
-            </div>
-            <div class="stepper cart-line-stepper" data-line-key="{{ item.key }}">
-              <button type="button" data-step="down">&minus;</button>
-              <span class="cart-qty-val">{{ item.quantity }}</span>
-              <button type="button" data-step="up">+</button>
-            </div>
-            <div style="font-family:'Jost',sans-serif;">{{ item.final_line_price | money }}</div>
-          </div>
-        {% endfor %}
+<div class="page-head"><h1>{{ 'cart.title' | t }}</h1></div>
+{%- if cart.item_count == 0 -%}
+  <p class="center">{{ 'cart.empty' | t }}</p><p class="center"><a class="link" href="{{ routes.all_products_collection_url }}">{{ 'cart.view' | t }}</a></p>
+{%- else -%}
+<div class="cart-page">
+  {% form 'cart', cart %}
+    {%- for item in cart.items -%}
+      <div class="line" data-key="{{ item.key }}" data-qty="{{ item.quantity }}">
+        {%- if item.product.handle == 'casquette-saint-eventail' -%}<img src="{{ 'se-casquette-portrait-1x.webp' | asset_url }}" alt="" width="96" height="120">{%- elsif item.product.handle == 'bonnet-saint-eventail' -%}<img src="{{ 'se-bonnet-colonne-1x.webp' | asset_url }}" alt="" width="96" height="120">{%- else -%}<img src="{{ item.image | image_url: width: 300 }}" alt="" width="96" height="120">{%- endif -%}
+        <div><a href="{{ item.url }}">{{ item.product.title }}</a>{%- unless item.product.has_only_default_variant -%}<p>{{ item.variant.title }}</p>{%- endunless -%}
+          <div class="qty"><button type="button" data-step="-1" aria-label="{{ 'cart.less' | t }}">−</button><span>{{ item.quantity }}</span><button type="button" data-step="1" aria-label="{{ 'cart.more' | t }}">+</button></div>
+          <a class="link small" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a></div>
+        <p>{{ item.final_line_price | money_without_trailing_zeros }}</p>
       </div>
-      <div class="panier-summary">
-        <div class="panier-summary-box">
-          {%- comment -%} Lancement : livraison offerte à tous (0). Pour revenir à « offerte dès 150 € », mettre 15000 ici et dans layout/theme.liquid. {%- endcomment -%}{% assign free_ship_threshold = 0 %}
-          <div class="sum-row"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
-          <div class="sum-row"><span>{{ 'cart.shipping' | t }}</span><span>{% if cart.total_price >= free_ship_threshold %}{{ 'cart.shipping_value' | t }}{% else %}{{ 'cart.shipping_paid' | t }}{% endif %}</span></div>
-          {% unless cart.total_price >= free_ship_threshold %}
-            <p class="cart-freeship-note">{{ 'general.freeship_note' | t }}</p>
-          {% endunless %}
-          <div class="sum-row total"><span>{{ 'cart.total' | t }}</span><span>{{ cart.total_price | money }}</span></div>
-          <button type="submit" name="checkout" class="btn-add-cart" style="width:100%;margin-top:24px;text-align:center;"><span>{{ 'cart.checkout' | t }}</span></button>
-        </div>
-      </div>
-    {% endform %}
-  {% endif %}
+    {%- endfor -%}
+    <div class="sum"><p><span>{{ 'cart.shipping' | t }}</span><span>{{ 'cart.shipping_value' | t }}</span></p><p class="total"><span>{{ 'cart.total' | t }}</span><span>{{ cart.total_price | money_without_trailing_zeros }}</span></p><p class="note">{{ 'cart.abroad' | t }}</p><button class="btn" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button></div>
+  {% endform %}
 </div>
+{%- endif -%}

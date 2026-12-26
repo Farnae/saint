@@ -1,0 +1,2 @@
+<div class="page-head"><h1>{{ 'collection.title' | t }}</h1></div>
+<div class="tiles">{%- for product in collections.all.products -%}{% render 'se-tile', product: product %}{%- endfor -%}</div>

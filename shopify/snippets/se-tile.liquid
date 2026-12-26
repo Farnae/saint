@@ -1,0 +1,16 @@
+{%- comment -%} Tuile produit : photo, nom, matière, prix. {%- endcomment -%}
+{%- assign k = '' -%}
+{%- if product.handle == 'bonnet-saint-eventail' -%}{%- assign k = 'bonnet' -%}{%- elsif product.handle == 'casquette-saint-eventail' -%}{%- assign k = 'casquette' -%}{%- endif -%}
+{%- assign kname = 'product.' | append: k | append: '.name' -%}{%- assign ksub = 'product.' | append: k | append: '.sub' -%}
+<a class="tile" href="{{ product.url }}">
+  <span class="tile-img">
+    {%- if k == 'bonnet' -%}{% render 'se-img', name: 'bonnet-colonne' %}
+    {%- elsif k == 'casquette' -%}{% render 'se-img', name: 'casquette-portrait' %}
+    {%- elsif product.featured_image -%}<img src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.title | escape }}" loading="lazy" width="1200" height="1500">{%- endif -%}
+  </span>
+  <span class="tile-txt">
+    <span class="tile-name">{% if k != '' %}{{ kname | t }}{% else %}{{ product.title }}{% endif %}</span>
+    <span class="tile-price">{% if product.available %}{{ product.price | money_without_trailing_zeros }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</span>
+    {%- if k != '' %}<span class="tile-sub">{{ ksub | t }}</span>{% endif -%}
+  </span>
+</a>

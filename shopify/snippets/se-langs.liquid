@@ -1,0 +1,7 @@
+{%- if localization.available_languages.size > 1 -%}
+  {% form 'localization', id: form_id, class: 'langs' %}
+    {%- for language in localization.available_languages -%}
+      <button type="submit" name="locale_code" value="{{ language.iso_code }}" lang="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} aria-current="true"{% endif %}>{{ language.iso_code | upcase }}</button>
+    {%- endfor -%}
+  {% endform %}
+{%- endif -%}

@@ -1,43 +1,195 @@
 {
   "general": {
+    "skip": "Skip to content",
     "nav": {
-      "home": "Home",
-      "collection": "Collection",
+      "beanie": "Beanie",
+      "cap": "Cap",
+      "collection": "View all",
+      "house": "The house",
       "faq": "FAQ",
-      "contact": "Contact us",
-      "cart": "Cart",
-      "account": "My account",
-      "login": "Log in",
-      "open_menu": "Open menu"
-    },
-    "mobile_nav": {
-      "footer": "Parisian house. Edition No.001.",
-      "shop_title": "The piece",
-      "shop_cta": "Shop"
+      "contact": "Contact",
+      "cart": "Bag",
+      "account": "Account",
+      "menu": "Menu",
+      "close": "Close",
+      "language": "Language"
     },
     "footer": {
-      "brand_desc": "A Parisian accessories house, crafted in small batches from materials selected with rigour.",
-      "shop_heading": "Shop",
-      "house_heading": "House",
-      "our_story": "Our story",
-      "contact_heading": "Contact",
-      "copyright": "© {{ year }} SAINT. All rights reserved.",
-      "location": "Paris, France",
-      "legal_heading": "Legal"
+      "shop": "Shop",
+      "help": "Help",
+      "follow": "Follow",
+      "copyright": "© {{ year }} SAINT Origine",
+      "legal": "Legal"
     },
     "cart_js": {
-      "added": "Added!",
-      "max_qty": "Each order is limited to 5 pieces."
+      "added": "Added",
+      "max_qty": "5 items maximum per order.",
+      "error": "The item could not be added. Please try again."
     },
-    "freeship_note": "Free shipping in France.",
     "newsletter": {
+      "title": "Hear about new releases",
+      "text": "One email when a piece is released or back in stock. Nothing else.",
+      "placeholder": "Email address",
+      "submit": "Sign up",
       "empty_email": "Please enter your email address.",
-      "invalid_email": "Invalid email address. Please check and try again.",
-      "success": "Thank you, you're subscribed.",
-      "already": "You're already subscribed.",
-      "error": "Something went wrong, please try again.",
-      "rejected_email": "This email address was not accepted. Please check it and try again."
+      "invalid_email": "This email address looks incomplete.",
+      "success": "Thank you, you are signed up.",
+      "already": "This address is already signed up.",
+      "error": "Sign-up did not work. Please try again.",
+      "rejected_email": "This email address was not accepted. Please check it."
     }
+  },
+  "seo": {
+    "home_title": "SAINT Origine – Éventail jacquard beanie and cap",
+    "home_desc": "Grey and black jacquard knit beanie, beige and brown jacquard canvas cap. Two pieces in the Éventail pattern by SAINT Origine. Free delivery in France.",
+    "collection_title": "Jacquard beanie and cap – SAINT Origine",
+    "collection_desc": "The SAINT Origine beanie and cap in the Éventail pattern. Free delivery in France, 14-day returns.",
+    "house_title": "The house and the Éventail pattern – SAINT Origine",
+    "house_desc": "Where the SAINT Origine Éventail pattern comes from: uroko, the scale of Japanese textiles, and the shape of an open fan."
+  },
+  "home": {
+    "banner_title": "The Éventail beanie",
+    "banner_cta": "Discover",
+    "banner_soon": "Notify me",
+    "banner_alt": "Two men seated against a wooden wall wear the grey and black Éventail jacquard beanie",
+    "beanie_text": "Marled grey and black jacquard knit, ribbed cuff, metal fan on the side.",
+    "cap_title": "The Éventail cap",
+    "cap_text": "Beige and brown jacquard canvas, topstitched brown visor.",
+    "see_beanie": "View the beanie",
+    "see_cap": "View the cap",
+    "pattern_title": "The Éventail pattern",
+    "pattern_text": "Open fans, set like scales. The drawing is inspired by uroko, a pattern found in Japanese textiles. It is knitted into the beanie and woven into the cap.",
+    "pattern_cta": "Read its story"
+  },
+  "services": {
+    "ship": "Free delivery in France",
+    "ship_text": "We also deliver abroad; the rate is shown at checkout.",
+    "returns": "14-day returns",
+    "returns_text": "From the day you receive your parcel.",
+    "help": "Any questions?",
+    "help_text": "Write to us and we will reply by email."
+  },
+  "alt": {
+    "bonnet-face": "Éventail jacquard beanie worn, front view, black cuff and metal fan",
+    "bonnet-regard": "Grey and black jacquard beanie worn, three-quarter view",
+    "bonnet-colonne": "Éventail beanie laid flat on a marble column",
+    "bonnet-mains": "Two Éventail beanies on a plate, cuff and metal fan visible",
+    "bonnet-profil": "Éventail beanie worn, side view",
+    "bonnet-sac": "Éventail beanie worn with the SAINT Origine dust bag",
+    "canne": "Hands resting on a wooden cane, black zipped cardigan and tie",
+    "casquette-portrait": "Beige and brown Éventail jacquard cap worn with a wool coat",
+    "casquette-duo": "Two men wear the Éventail jacquard cap, heads lowered",
+    "casquette-profil": "Éventail cap, side view",
+    "casquette-dos": "Back of the Éventail cap, adjustable strap and gold-tone buckle",
+    "casquette-interieur": "Inside of the cap, with the Éventail pattern under the visor",
+    "casquette-sac": "SAINT Origine cotton dust bag"
+  },
+  "product": {
+    "add": "Add to bag",
+    "sold_out": "Sold out",
+    "soon": "Coming soon",
+    "notify": "Notify me when it returns",
+    "variant": "Colour",
+    "gallery": "Product photos",
+    "details": "Details",
+    "size": "Size",
+    "care": "Care",
+    "shipping": "Delivery and returns",
+    "ship_1": "Free delivery in France, 3 to 5 days after dispatch.",
+    "ship_2": "Delivery abroad is charged; the rate is shown at checkout.",
+    "ship_3": "Returns within 14 days of receipt, tags attached and in the original packaging.",
+    "return_link": "Request a return",
+    "return_subject": "Return",
+    "also": "See also",
+    "home": "Home",
+    "bonnet": {
+      "name": "Éventail beanie",
+      "sub": "Jacquard knit, grey and black",
+      "seo_title": "Éventail jacquard beanie, grey and black – SAINT Origine",
+      "seo_desc": "Marled grey and black jacquard knit beanie in the Éventail pattern, ribbed cuff and silver-tone metal fan. One size. Free delivery in France.",
+      "p1": "The Éventail pattern moves from the cap to knitwear. It is knitted in marled grey on black, never printed: the drawing reads from afar, the stitch up close.",
+      "p2": "The ribbed cuff is plain black and deep enough to cover the ears. On the side, a small silver-tone metal fan. Wear it upright with some height, or let the top fall.",
+      "d1": "Marled grey and black jacquard knit",
+      "d2": "Deep black ribbed cuff",
+      "d3": "Silver-tone metal fan on the cuff",
+      "d4": "SAINT Origine dust bag",
+      "size": "One size. The knit stretches to fit most heads, from 54 to 60 cm.",
+      "care": "Hand wash in cold water with a mild detergent. Press without wringing, then dry flat away from heat. Do not tumble dry or bleach."
+    },
+    "casquette": {
+      "name": "Éventail cap",
+      "sub": "Jacquard canvas, beige and brown",
+      "seo_title": "Éventail jacquard cap, beige and brown – SAINT Origine",
+      "seo_desc": "Beige and brown jacquard canvas cap with woven Éventail pattern, topstitched visor and adjustable strap with gold-tone buckle. Free delivery in France.",
+      "p1": "The first SAINT piece. The Éventail pattern is woven into the canvas in beige and brown, and continues under the visor.",
+      "p2": "The crown is soft and follows the shape of the head. The brown visor is topstitched. At the back, an adjustable strap closes with a gold-tone buckle.",
+      "d1": "Beige and brown jacquard canvas, woven pattern",
+      "d2": "Topstitched brown visor",
+      "d3": "Adjustable strap, gold-tone buckle",
+      "d4": "SAINT Origine cotton dust bag",
+      "size": "One size, 56 cm head circumference, adjustable with the back strap.",
+      "care": "Hand wash in cold or lukewarm water with a mild soap. Dry over a rounded form, out of the sun. Do not machine wash or tumble dry."
+    }
+  },
+  "collection": {
+    "title": "The collection",
+    "empty": "No pieces available at the moment."
+  },
+  "house": {
+    "title": "More than an object, a story",
+    "p1": "SAINT Origine began with a fan. A simple object you fold, keep on you, and which already says something about the person holding it.",
+    "t2": "From scale to fan",
+    "p2": "Uroko, “the scale”, is an old pattern in Japanese textiles, where it is associated with protection. We kept the idea of a surface made of scales, and replaced each scale with an open fan.",
+    "t3": "A cap, then a beanie",
+    "p3": "The cap came first, in beige and brown woven canvas. The beanie takes up the same drawing in knit, in grey and black. That is the whole collection."
+  },
+  "contact": {
+    "title": "Write to us",
+    "intro": "About an order, a return or a question on a piece.",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "submit": "Send",
+    "success": "Thank you, your message has been sent. We will reply by email.",
+    "error": "Your message was not sent. Check your email address and try again.",
+    "direct": "By email"
+  },
+  "cart": {
+    "title": "Bag",
+    "empty": "Your bag is empty.",
+    "view": "View the collection",
+    "remove": "Remove",
+    "shipping": "Delivery in France",
+    "shipping_value": "Free",
+    "total": "Total",
+    "checkout": "Checkout",
+    "less": "Decrease quantity",
+    "more": "Increase quantity",
+    "quantity": "Quantity",
+    "abroad": "Outside France, delivery is added at the next step."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "q1": "How long does delivery take?",
+    "a1": "Allow 3 to 5 days once your order has been dispatched.",
+    "q2": "Do you deliver outside France?",
+    "a2": "Yes. Delivery is free in France and charged abroad. The rate is shown before you pay.",
+    "q3": "How do I return an item?",
+    "a3": "You have 14 days from receipt. The item must be intact, tags attached, in its original packaging. Write to us with your order number and we will explain the next steps.",
+    "q4": "Which size should I choose?",
+    "a4": "Both pieces come in one size. The beanie stretches from 54 to 60 cm. The cap measures 56 cm and adjusts with the back strap.",
+    "q5": "How do I wash them?",
+    "a5": "By hand, in cold water, with a mild soap. Dry the beanie flat and the cap over a rounded form. Do not machine wash or tumble dry."
+  },
+  "notfound": {
+    "title": "Page not found",
+    "text": "This page does not exist or has moved."
+  },
+  "search": {
+    "title": "Search",
+    "none": "No results."
   },
   "password": {
     "kicker": "SAINT Éventail cap",
@@ -64,234 +216,5 @@
     "cd_minutes": "Minutes",
     "cd_seconds": "Seconds",
     "cd_open": "The shop is open."
-  },
-  "index": {
-    "hero": {
-      "kicker": "Parisian house. Inaugural piece.",
-      "title_l1": "The pattern",
-      "title_em": "that lasts.",
-      "sub": "Jacquard canvas with the Uroko pattern, soft structure that follows the shape of the head. The SAINT cap opens the house, one piece at a time.",
-      "cta_discover": "Discover the piece",
-      "cta_story": "Our story",
-      "edition": "Limited run"
-    },
-    "strip": {
-      "wool": "Jacquard canvas",
-      "acrylic": "Woven Uroko pattern",
-      "embroidery": "Flat-stitch embroidery",
-      "medallion": "Adjustable strap",
-      "finish": "Careful craftsmanship"
-    },
-    "story": {
-      "title_l1": "The Story",
-      "title_l2": "of SAINT",
-      "p1": "SAINT was born of a clear intention: to take the time to design pieces that mean something, free from the constant acceleration of trends. We see accessories not as add-ons, but as objects of expression in their own right.",
-      "p2": "Inspired by the clean lines of contemporary design and the rigour of Japanese aesthetics, our approach favours the relief of the material, the precision of the cut and an uncompromising attention to detail. From the jacquard weave to the adjuster strap, every element is designed to stand the test of time and blend naturally into everyday dress.",
-      "p3": "Create with intention, build with patience, give weight to what lasts."
-    },
-    "editorial": {
-      "alt": "SAINT Origine, Parisian house"
-    },
-    "lookbook": {
-      "aria": "SAINT Lookbook",
-      "view": "View"
-    },
-    "feature": {
-      "preorder": "Available",
-      "soldout": "Sold out",
-      "label": "The piece",
-      "shot_alt": "SAINT Éventail cap, angle",
-      "cta": "View product details"
-    },
-    "uroko": {
-      "label": "The pattern",
-      "title": "Uroko, the scale that protects",
-      "p1": "In traditional Japanese textiles, the Uroko pattern dressed armour and kimonos as a symbol of protection and renewal. SAINT carries it tone on tone in each of its pieces, revealed only to the lingering eye.",
-      "p2": "The pattern also draws on seigaiha, the ancestral Japanese wave motif symbolising calm and good fortune, and on the shape of the SAINT fan, which gives the collection its name."
-    },
-    "turntable": {
-      "label": "The detail",
-      "title_l1": "The SAINT",
-      "title_l2": "signature",
-      "p": "The back adjuster strap, mounted at a precise angle for a clean, wrinkle-free fit, signs every Éventail cap.",
-      "caption": "SAINT — Éventail Edition"
-    },
-    "manifesto": {
-      "l1": "Create with intention.",
-      "l2": "Build with patience.",
-      "l3": "Give weight to what lasts."
-    },
-    "materials": {
-      "title_l1": "The knit,",
-      "title_l2": "our signature",
-      "intro": "A motif knitted in, tone on tone, made to reveal itself to the lingering eye and to last through the seasons.",
-      "mat1_alt": "The SAINT Éventail beanie knit and its medallion",
-      "mat1_title": "Uroko jacquard canvas",
-      "mat1_desc": "Woven tone on tone, the Éventail cap's main canvas reveals the scale pattern to a lingering eye."
-    },
-    "cta": {
-      "title_l1": "Before every outing,",
-      "title_em_l1": "be the first",
-      "title_em_l2": "to know.",
-      "sub": "Every series is designed as its own edition, crafted with the time it deserves.",
-      "success": "Thank you, you're now subscribed!",
-      "error_default": "Something went wrong, please try again.",
-      "email_placeholder": "Your email address",
-      "submit": "Subscribe",
-      "note": "No spam. Unsubscribe in one click."
-    },
-    "buy": {
-      "banner_cta": "Shop now",
-      "in_stock": "In stock",
-      "add_to_cart": "Add to cart",
-      "details": "View details",
-      "reassure_ship": "Free shipping in France",
-      "reassure_returns": "14-day returns",
-      "reassure_pay": "Secure payment",
-      "sticky_aria": "Buy the beanie"
-    },
-    "beanie": {
-      "banner_cta": "Discover the beanie",
-      "kicker": "New · SAINT Éventail beanie",
-      "title_l1": "The Éventail motif,",
-      "title_em": "in knit.",
-      "sub": "Uroko motif knitted in, tone on tone, wide ribbed cuff and SAINT metal medallion. The house's second piece.",
-      "label": "The new piece"
-    },
-    "first_piece": {
-      "label": "The first piece",
-      "text": "The Uroko jacquard cap that opened the house. Its first edition sold out in a few days: thank you.",
-      "cta": "View the cap"
-    }
-  },
-  "product": {
-    "back_to_collection": "Collection",
-    "sub_default": "Jacquard canvas, Uroko pattern",
-    "wishlist_aria": "Add to wishlist",
-    "add_to_cart": "Add to cart",
-    "reference_label": "Reference",
-    "express": {
-      "secure_payment": "Secure payment"
-    },
-    "delivery_estimate": "In stock — delivered within 3 to 5 days of shipping",
-    "tabs": {
-      "description": "Description",
-      "fit": "Fit & sizing",
-      "care": "Care",
-      "shipping": "Shipping & returns",
-      "contact": "Contact",
-      "story": "Story"
-    },
-    "spec_tiles": {
-      "tile1_l1": "Jacquard",
-      "tile1_l2": "Uroko",
-      "tile1_label": "Pattern",
-      "tile2_l1": "56 cm",
-      "tile2_l2": "One size",
-      "tile2_label": "Head size",
-      "tile3_l1": "Strap",
-      "tile3_l2": "adjustable",
-      "tile3_label": "Closure"
-    },
-    "spec_rows": {
-      "pattern_label": "Pattern",
-      "pattern_val": "Uroko jacquard canvas, woven tone on tone",
-      "size_label": "Size",
-      "size_val": "One size, 56 cm head-size reference, adjustable via the back strap",
-      "closure_label": "Closure",
-      "closure_val": "Back adjuster strap, mounted at a studied angle for a clean, comfortable, wrinkle-free fit",
-      "packaging_label": "Packaging",
-      "packaging_val": "SAINT Origine cotton dust bag"
-    },
-    "fit_panel": {
-      "p1": "A soft, unstructured build: the non-rigid crown naturally follows the shape of the head, with no artificial domed effect.",
-      "p2": "At the back, the adjuster strap is mounted at a specific angle, designed for a clean, comfortable fit with no unsightly folding.",
-      "size_label": "Reference size",
-      "size_val": "56 cm head circumference, adjustable via the back strap"
-    },
-    "care_panel": {
-      "intro": "To preserve the jacquard canvas over time:",
-      "item1": "Hand wash only, gently, in lukewarm or cold water.",
-      "item2": "Mild or natural soap, applied gently with a soft cloth or a soft-bristle brush.",
-      "item3": "Never machine wash, tumble dry, or wring mechanically.",
-      "item4": "Dry flat or over a rounded form, in open air, away from direct sunlight to avoid any discolouration."
-    },
-    "shipping_panel": {
-      "p1": "This piece is in stock. Once your order has shipped, allow 3 to 5 days for delivery.",
-      "returns_title": "Returns",
-      "returns_p1": "You have 14 days after receipt to try your piece.",
-      "returns_p2": "Write to us through the contact form with the subject “Return” and your order number, and we'll reply with the next steps.",
-      "returns_p3": "The item must come back to us intact, tags attached, in its original packaging.",
-      "return_link": "Request a return"
-    },
-    "contact_panel": {
-      "prefix": "Have a question about this piece? Write to us at"
-    },
-    "story_panel": {
-      "k1": "The motif",
-      "p1": "Uroko, the scale, once adorned armour and kimonos: a symbol of protection and renewal. It also echoes the seigaiha wave and the shape of the fan, which gives the collection its name.",
-      "k2": "The jacquard",
-      "p2": "The motif is not printed: it is woven. Each thread is controlled one by one so the design appears within the cloth itself, tone on tone. A craft entrusted to a workshop specialised in jacquard weaving, chosen for the precision of its work.",
-      "k3": "The house",
-      "p3": "SAINT is a Parisian house that would rather create little, but create right. A first piece, produced in a small series, made to last.",
-      "link": "Discover the house"
-    },
-    "sold_out_btn": "Sold out",
-    "sold_out_title": "First edition sold out",
-    "sold_out_text": "Thank you to everyone who was part of this first chapter.",
-    "sold_out_link": "Be notified of the next piece",
-    "sub_beanie": "Knit, Uroko motif",
-    "story_beanie": {
-      "k2": "The knit",
-      "p2": "The motif is not printed: it is knitted in, tone on tone, for a subtle relief. A wide ribbed cuff brings comfort and hold, and the SAINT metal medallion signs the piece.",
-      "p3": "SAINT is a Parisian house that would rather create little, but create right. After the cap, the Éventail beanie is the house's second piece."
-    }
-  },
-  "collection": {
-    "eyebrow": "Collection",
-    "title": "All the silhouettes",
-    "subtitle": "Few pieces are crafted each season."
-  },
-  "contact": {
-    "eyebrow": "Contact",
-    "title": "Get in touch",
-    "intro": "A question, a special request, or help with an order? Write to us — we answer every message personally.",
-    "first_name_label": "First name",
-    "last_name_label": "Last name",
-    "email_label": "Email",
-    "subject_label": "Subject",
-    "message_label": "Message",
-    "submit": "Send",
-    "form_success": "Thank you, your message has been sent. We'll get back to you shortly.",
-    "form_error": "Something went wrong, please try again.",
-    "instagram_label": "Instagram"
-  },
-  "cart": {
-    "eyebrow": "Cart",
-    "title": "Your selection",
-    "empty_text": "Your cart is empty.",
-    "view_collection": "View the collection",
-    "remove": "Remove",
-    "close_aria": "Close cart",
-    "subtotal": "Subtotal",
-    "shipping": "Shipping",
-    "shipping_value": "Free in France",
-    "shipping_paid": "Calculated at checkout",
-    "total": "Total",
-    "checkout": "Checkout"
-  },
-  "faq": {
-    "eyebrow": "FAQ",
-    "title": "Frequently asked questions",
-    "q1": "How are SAINT pieces made?",
-    "a1": "Each piece is crafted with particular care, in small series, from materials chosen for how they hold up over time.",
-    "q2": "Are the editions really limited?",
-    "a2": "Yes. Each series is produced in a deliberately restricted quantity, to preserve its exceptional character.",
-    "q3": "What are the delivery times?",
-    "a3": "Our pieces are in stock. Once your order has shipped, allow 3 to 5 days for delivery.",
-    "q4": "Can I return an item?",
-    "a4": "You have 14 days from receipt to return an intact item, tags attached, in its original packaging. Contact our customer service to start the process.",
-    "q5": "How do I care for my cap?",
-    "a5": "Hand wash only, gently, in lukewarm or cold water, with a mild soap. Never machine wash or tumble dry. Dry flat or over a rounded form, away from direct sunlight."
   }
 }

@@ -1,0 +1,5 @@
+<article class="house">
+  <header class="house-head"><h1>{{ 'house.title' | t }}</h1><p>{{ 'house.p1' | t }}</p></header>
+  <div class="house-row"><div class="house-img">{% render 'se-img', name: 'canne', eager: true %}</div><div class="house-txt"><h2>{{ 'house.t2' | t }}</h2><p>{{ 'house.p2' | t }}</p></div></div>
+  <div class="house-row flip"><div class="house-img">{% render 'se-img', name: 'bonnet-mains' %}</div><div class="house-txt"><h2>{{ 'house.t3' | t }}</h2><p>{{ 'house.p3' | t }}</p><p><a class="link" href="{{ base }}/collections/all">{{ 'cart.view' | t }}</a></p></div></div>
+</article>

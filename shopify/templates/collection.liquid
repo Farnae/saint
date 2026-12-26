@@ -1,26 +1,7 @@
-<div class="wrap subhead">
-  <p class="eyebrow">{{ 'collection.eyebrow' | t }}</p>
-  <h1>{{ 'collection.title' | t }}</h1>
+<div class="page-head"><h1>{% if collection.handle == 'all' %}{{ 'collection.title' | t }}{% else %}{{ collection.title }}{% endif %}</h1></div>
+{%- comment -%} Le bonnet d'abord, puis le reste. {%- endcomment -%}
+<div class="tiles">
+  {%- for product in collection.products -%}{%- if product.handle == 'bonnet-saint-eventail' -%}{% render 'se-tile', product: product %}{%- endif -%}{%- endfor -%}
+  {%- for product in collection.products -%}{%- unless product.handle == 'bonnet-saint-eventail' -%}{% render 'se-tile', product: product %}{%- endunless -%}{%- endfor -%}
 </div>
-<section class="collection wrap">
-  <div class="coll-head">
-    <h2>{{ collection.title }}</h2>
-    <p>{{ 'collection.subtitle' | t }}</p>
-  </div>
-  <div class="grid">
-    {% for product in collection.products %}
-      <a class="card" href="{{ product.url }}">
-        <div class="card-visual">
-          {%- unless product.available -%}<span class="card-soldout">{{ 'product.sold_out_btn' | t }}</span>{%- endunless -%}
-          {%- if product.handle == 'casquette-saint-eventail' -%}<img src="{{ 'saint-p-profil.webp' | asset_url }}" alt="{{ product.title | escape }}" loading="lazy">{%- elsif product.handle == 'bonnet-saint-eventail' -%}<img src="{{ 'saint-b-packshot.webp' | asset_url }}" alt="{{ product.title | escape }}" loading="lazy">{%- else -%}<img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">{%- endif -%}
-        </div>
-        <h3>{{ product.title }}</h3>
-        <p class="card-sub">{{ product.type }}</p>
-        <div class="card-price-row">
-          <span class="card-price-val">{{ product.price | money }}</span>
-          <button class="add" type="button" data-quick-add="{{ product.selected_or_first_available_variant.id }}" onclick="event.preventDefault();">+</button>
-        </div>
-      </a>
-    {% endfor %}
-  </div>
-</section>
+{%- if collection.products.size == 0 -%}<p class="center">{{ 'collection.empty' | t }}</p>{%- endif -%}
