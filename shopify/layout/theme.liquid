@@ -6,14 +6,17 @@
 <meta name="theme-color" content="#FAF8F4">
 <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
 <title>{{ page_title }}{% if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif %}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
-{% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+<meta name="description" content="{{ page_description | default: 'SAINT ORIGINE, maison parisienne. Le bonnet et la casquette Éventail, au motif éventail en maille et en jacquard.' | escape }}">
 <link rel="canonical" href="{{ canonical_url }}">
 <meta property="og:site_name" content="SAINT Origine">
 <meta property="og:title" content="{{ page_title | default: shop.name | escape }}">
-<meta property="og:description" content="{{ page_description | default: shop.description | default: 'Maison parisienne. Casquette SAINT Éventail en jacquard Uroko.' | escape }}">
+<meta property="og:description" content="{{ page_description | default: shop.description | default: 'SAINT ORIGINE, maison parisienne. Le bonnet et la casquette Éventail.' | escape }}">
 <meta property="og:type" content="{% if template.name == 'product' %}product{% else %}website{% endif %}">
 <meta property="og:url" content="{{ canonical_url }}">
-<meta property="og:image" content="https:{% if template.name == 'product' and product.handle == 'casquette-saint-eventail' %}{{ 'saint-p-profil.webp' | asset_url }}{% elsif template.name == 'product' and product.handle == 'bonnet-saint-eventail' %}{{ 'saint-b-packshot.webp' | asset_url }}{% else %}{{ 'saint-banner-duo-2.webp' | asset_url }}{% endif %}">
+<meta property="og:image" content="https:{% if template.name == 'product' and product.handle == 'casquette-saint-eventail' %}{{ 'saint-p-profil.webp' | asset_url }}{% elsif template.name == 'product' and product.handle == 'bonnet-saint-eventail' %}{{ 'saint-b-packshot.webp' | asset_url }}{% else %}{{ 'saint-shoot-duo.webp' | asset_url }}{% endif %}">
+{%- if template.name == 'index' -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SAINT ORIGINE","url":{{ shop.url | json }},"logo":{{ 'saint-logo.svg' | asset_url | prepend: 'https:' | json }},"sameAs":["https://instagram.com/saint.origine"]}</script>
+{%- endif -%}
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +30,6 @@
 </head>
 <body>
 
-<div class="scroll-progress" aria-hidden="true"></div>
 {% if template.name == 'index' %}
 <div id="curtain">{% render 'saint-logo' %}<div class="cline"></div></div>
 {% endif %}
@@ -36,10 +38,10 @@
   <a href="{{ routes.root_url }}" class="logo-link" aria-label="SAINT Origine">{% render 'saint-logo' %}</a>
   <div class="navmenu">
     <nav><ul>
-      <li><a href="{{ routes.root_url }}" {% if template.name == 'index' %}class="current"{% endif %}>{{ 'general.nav.home' | t }}</a></li>
-      <li><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" {% if template.name == 'collection' or template.name == 'list-collections' %}class="current"{% endif %}>{{ 'general.nav.collection' | t }}</a></li>
-      <li><a href="/pages/faq" {% if template.name == 'page.faq' %}class="current"{% endif %}>{{ 'general.nav.faq' | t }}</a></li>
-      <li><a href="/pages/contact" {% if template.name == 'page.contact' %}class="current"{% endif %}>{{ 'general.nav.contact' | t }}</a></li>
+      <li><a href="/products/bonnet-saint-eventail" {% if product.handle == 'bonnet-saint-eventail' %}class="current"{% endif %}>{{ 'general.nav.beanie' | t }}</a></li>
+      <li><a href="/products/casquette-saint-eventail" {% if product.handle == 'casquette-saint-eventail' %}class="current"{% endif %}>{{ 'general.nav.cap' | t }}</a></li>
+      <li><a href="/pages/maison" {% if template.suffix == 'maison' %}class="current"{% endif %}>{{ 'general.nav.maison' | t }}</a></li>
+      <li><a href="/pages/contact" {% if template.name == 'page' and template.suffix == 'contact' %}class="current"{% endif %}>{{ 'general.nav.contact' | t }}</a></li>
     </ul></nav>
     {% if shop.customer_accounts_enabled %}
       {% if customer %}
@@ -71,10 +73,11 @@
 <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
   {%- assign nav_product = all_products['bonnet-saint-eventail'] -%}{%- if nav_product == blank or nav_product.id == blank -%}{%- assign nav_product = collections.all.products.first -%}{%- endif -%}
   <nav class="mnav-main"><ul>
-    <li><a href="{{ routes.root_url }}" {% if template.name == 'index' %}class="current"{% endif %}><span>{{ 'general.nav.home' | t }}</span></a></li>
-    <li><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" {% if template.name == 'collection' or template.name == 'list-collections' %}class="current"{% endif %}><span>{{ 'general.nav.collection' | t }}</span></a></li>
-    <li><a href="/pages/faq" {% if template.name == 'page.faq' %}class="current"{% endif %}><span>{{ 'general.nav.faq' | t }}</span></a></li>
-    <li><a href="/pages/contact" {% if template.name == 'page.contact' %}class="current"{% endif %}><span>{{ 'general.nav.contact' | t }}</span></a></li>
+    <li><a href="/products/bonnet-saint-eventail" {% if product.handle == 'bonnet-saint-eventail' %}class="current"{% endif %}><span>{{ 'general.nav.beanie' | t }}</span></a></li>
+    <li><a href="/products/casquette-saint-eventail" {% if product.handle == 'casquette-saint-eventail' %}class="current"{% endif %}><span>{{ 'general.nav.cap' | t }}</span></a></li>
+    <li><a href="/pages/maison" {% if template.suffix == 'maison' %}class="current"{% endif %}><span>{{ 'general.nav.maison' | t }}</span></a></li>
+    <li><a href="/pages/contact" {% if template.name == 'page' and template.suffix == 'contact' %}class="current"{% endif %}><span>{{ 'general.nav.contact' | t }}</span></a></li>
+    <li><a href="/pages/faq"><span>{{ 'general.nav.faq' | t }}</span></a></li>
   </ul></nav>
   {%- if nav_product -%}
     <a class="mnav-product" href="{{ nav_product.url }}">
@@ -121,13 +124,15 @@
       <div class="foot-col">
         <h5>{{ 'general.footer.shop_heading' | t }}</h5>
         <ul>
+          <li><a href="/products/bonnet-saint-eventail">{{ 'general.nav.beanie' | t }}</a></li>
+          <li><a href="/products/casquette-saint-eventail">{{ 'general.nav.cap' | t }}</a></li>
           <li><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}">{{ 'general.nav.collection' | t }}</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h5>{{ 'general.footer.house_heading' | t }}</h5>
         <ul>
-          <li><a href="{{ routes.root_url }}#maison">{{ 'general.footer.our_story' | t }}</a></li>
+          <li><a href="/pages/maison">{{ 'general.nav.maison' | t }}</a></li>
           <li><a href="/pages/faq">{{ 'general.nav.faq' | t }}</a></li>
         </ul>
       </div>

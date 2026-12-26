@@ -4,13 +4,13 @@
     <div class="produit-visual">
       {%- comment -%} Casquette Éventail : photos réelles du thème (studio + portées). Autres produits : photos Shopify. {%- endcomment -%}
       {%- if product.handle == 'casquette-saint-eventail' -%}
-        {%- assign gallery = "saint-p-profil.webp|Profil,saint-studio-portrait.webp|Portée,saint-p-dos.webp|Dos et sangle réglable,saint-p-interieur.webp|Intérieur doublé,saint-p-detail.webp|Détail du jacquard,saint-p-sac.webp|Le sac SAINT Origine" | split: "," -%}
+        {%- assign gallery = "saint-p-profil.webp|De profil,saint-shoot-pipe.webp|Portée,saint-p-dos.webp|Dos et sangle réglable,saint-studio-portrait.webp|Portée en studio,saint-p-interieur.webp|Intérieur,saint-p-detail.webp|Détail du jacquard,saint-shoot-duo.webp|Collection Éventail,saint-p-sac.webp|Le sac SAINT ORIGINE" | split: "," -%}
         {%- for g in gallery -%}
           {%- assign gp = g | split: "|" -%}
           <div class="produit-photo"><img src="{{ gp[0] | asset_url }}" alt="{{ product.title | escape }} &ndash; {{ gp[1] }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></div>
         {%- endfor -%}
       {%- elsif product.handle == 'bonnet-saint-eventail' -%}
-        {%- assign gallery = "saint-b-packshot.webp|Le bonnet,saint-b-face.webp|Porté,saint-b-detail.webp|Le médaillon SAINT,saint-b-profil.webp|De profil,saint-b-trois-quarts.webp|Le motif Uroko en maille,saint-b-sac.webp|Avec son sac SAINT Origine" | split: "," -%}
+        {%- assign gallery = "saint-b-packshot.webp|Le bonnet,saint-shoot-bonnet-face.webp|Porté,saint-b-face.webp|Porté en studio,saint-shoot-colonne.webp|Posé,saint-b-profil.webp|De profil,saint-shoot-plat.webp|La maille et le médaillon,saint-b-trois-quarts.webp|De trois quarts,saint-b-sac.webp|Avec son sac SAINT ORIGINE" | split: "," -%}
         {%- for g in gallery -%}
           {%- assign gp = g | split: "|" -%}
           <div class="produit-photo"><img src="{{ gp[0] | asset_url }}" alt="{{ product.title | escape }} &ndash; {{ gp[1] }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></div>
@@ -25,13 +25,9 @@
       <div class="p-head">
         <div>
           <h1 class="p-name">{{ product.title }}</h1>
-          <p class="p-sub">{% if product.type != blank %}{{ product.type }}{% elsif product.handle == 'bonnet-saint-eventail' %}{{ 'product.sub_beanie' | t }}{% else %}{{ 'product.sub_default' | t }}{% endif %}</p>
+          <p class="p-sub">{% if product.handle == 'bonnet-saint-eventail' %}{{ 'product.sub_beanie' | t }}{% elsif product.handle == 'casquette-saint-eventail' %}{{ 'product.sub_default' | t }}{% else %}{{ product.type }}{% endif %}</p>
         </div>
-        <button class="p-wish" type="button" aria-label="{{ 'product.wishlist_aria' | t }}" onclick="this.classList.toggle('active')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7.5-4.6-10-9.3C.5 8 2 4.5 5.5 4c2-.3 3.8.6 5 2.2C11.7 4.6 13.5 3.7 15.5 4c3.5.5 5 4 3.5 7.7-2.5 4.7-10 9.3-10 9.3z"/></svg>
-        </button>
       </div>
-      <p class="p-ref">{{ 'product.reference_label' | t }}&nbsp;: {{ product.selected_or_first_available_variant.sku | default: product.handle | upcase }}</p>
 
       {% form 'product', product %}
         {% unless product.has_only_default_variant %}
@@ -50,7 +46,7 @@
             <span class="p-price">{{ product.price | money }}</span>
           </button>
           {%- if product.available -%}
-            <p class="p-buy-status">{{ 'index.feature.preorder' | t }}</p>
+            <p class="p-buy-status">{{ 'product.size_line' | t }}</p>
           {%- else -%}
             <div class="p-soldout">
               <p class="p-soldout-title">{{ 'product.sold_out_title' | t }}</p>
@@ -81,62 +77,24 @@
       <div class="p-tabs">
         <div class="p-tabs-nav">
           <button class="p-tab-btn active" data-tab="desc">{{ 'product.tabs.description' | t }}</button>
-          <button class="p-tab-btn" data-tab="story">{{ 'product.tabs.story' | t }}</button>
-          {%- unless product.handle == 'bonnet-saint-eventail' -%}
-          <button class="p-tab-btn" data-tab="fit">{{ 'product.tabs.fit' | t }}</button>
-          <button class="p-tab-btn" data-tab="care">{{ 'product.tabs.care' | t }}</button>
-          {%- endunless -%}
+          <button class="p-tab-btn" data-tab="care">{{ 'product.tabs.size_care' | t }}</button>
           <button class="p-tab-btn" data-tab="ship">{{ 'product.tabs.shipping' | t }}</button>
           <button class="p-tab-btn" data-tab="contact">{{ 'product.tabs.contact' | t }}</button>
         </div>
         <div class="p-tab-panel active" data-panel="desc">
           <div class="p-desc">{{ product.description }}</div>
         </div>
-        <div class="p-tab-panel" data-panel="story">
-          <div class="p-story">
-            <p class="p-story-kicker">{{ 'product.story_panel.k1' | t }}</p>
-            <p>{{ 'product.story_panel.p1' | t }}</p>
-            {%- if product.handle == 'bonnet-saint-eventail' -%}
-            <p class="p-story-kicker">{{ 'product.story_beanie.k2' | t }}</p>
-            <p>{{ 'product.story_beanie.p2' | t }}</p>
-            <p class="p-story-kicker">{{ 'product.story_panel.k3' | t }}</p>
-            <p>{{ 'product.story_beanie.p3' | t }}</p>
-            {%- else -%}
-            <p class="p-story-kicker">{{ 'product.story_panel.k2' | t }}</p>
-            <p>{{ 'product.story_panel.p2' | t }}</p>
-            <p class="p-story-kicker">{{ 'product.story_panel.k3' | t }}</p>
-            <p>{{ 'product.story_panel.p3' | t }}</p>
-            {%- endif -%}
-            <p><a class="p-return-link" href="/pages/maison">{{ 'product.story_panel.link' | t }} &rarr;</a></p>
-          </div>
-        </div>
-        <div class="p-tab-panel" data-panel="fit">
-          <div class="spec-tiles">
-            <div class="spec-tile"><span class="spec-tile-val" style="font-size:16px;line-height:1.3;">{{ 'product.spec_tiles.tile1_l1' | t }}<br>{{ 'product.spec_tiles.tile1_l2' | t }}</span><span class="spec-tile-lbl">{{ 'product.spec_tiles.tile1_label' | t }}</span></div>
-            <div class="spec-tile"><span class="spec-tile-val" style="font-size:16px;line-height:1.3;">{{ 'product.spec_tiles.tile2_l1' | t }}<br>{{ 'product.spec_tiles.tile2_l2' | t }}</span><span class="spec-tile-lbl">{{ 'product.spec_tiles.tile2_label' | t }}</span></div>
-            <div class="spec-tile"><span class="spec-tile-val" style="font-size:16px;line-height:1.3;">{{ 'product.spec_tiles.tile3_l1' | t }}<br>{{ 'product.spec_tiles.tile3_l2' | t }}</span><span class="spec-tile-lbl">{{ 'product.spec_tiles.tile3_label' | t }}</span></div>
-          </div>
-          <div class="spec-rows">
-            {% for pt in product.metafields.specs %}
-              <div class="spec-row"><span class="spec-key">{{ pt.key }}</span><span class="spec-val">{{ pt.value }}</span></div>
-            {% else %}
-              <div class="spec-row"><span class="spec-key">{{ 'product.spec_rows.pattern_label' | t }}</span><span class="spec-val">{{ 'product.spec_rows.pattern_val' | t }}</span></div>
-              <div class="spec-row"><span class="spec-key">{{ 'product.spec_rows.size_label' | t }}</span><span class="spec-val">{{ 'product.spec_rows.size_val' | t }}</span></div>
-              <div class="spec-row"><span class="spec-key">{{ 'product.spec_rows.closure_label' | t }}</span><span class="spec-val">{{ 'product.spec_rows.closure_val' | t }}</span></div>
-              <div class="spec-row"><span class="spec-key">{{ 'product.spec_rows.packaging_label' | t }}</span><span class="spec-val">{{ 'product.spec_rows.packaging_val' | t }}</span></div>
-            {% endfor %}
-          </div>
-          <p class="p-fit-copy">{{ 'product.fit_panel.p1' | t }}</p>
-          <p class="p-fit-copy">{{ 'product.fit_panel.p2' | t }}</p>
-        </div>
         <div class="p-tab-panel" data-panel="care">
-          <p class="p-care-intro">{{ 'product.care_panel.intro' | t }}</p>
-          <ul class="p-care-list">
-            <li>{{ 'product.care_panel.item1' | t }}</li>
-            <li>{{ 'product.care_panel.item2' | t }}</li>
-            <li>{{ 'product.care_panel.item3' | t }}</li>
-            <li>{{ 'product.care_panel.item4' | t }}</li>
-          </ul>
+          <div class="spec-rows">
+            {%- if product.handle == 'casquette-saint-eventail' -%}
+              <div class="spec-row"><span class="spec-key">{{ 'product.care.size' | t }}</span><span class="spec-val">{{ 'product.care.cap_size' | t }}</span></div>
+              <div class="spec-row"><span class="spec-key">{{ 'product.care.care' | t }}</span><span class="spec-val">{{ 'product.care.cap_care' | t }}</span></div>
+            {%- else -%}
+              <div class="spec-row"><span class="spec-key">{{ 'product.care.size' | t }}</span><span class="spec-val">{{ 'product.care.beanie_size' | t }}</span></div>
+              <div class="spec-row"><span class="spec-key">{{ 'product.care.care' | t }}</span><span class="spec-val">{{ 'product.care.beanie_care' | t }}</span></div>
+            {%- endif -%}
+            <div class="spec-row"><span class="spec-key">{{ 'product.care.packaging' | t }}</span><span class="spec-val">{{ 'product.care.packaging_val' | t }}</span></div>
+          </div>
         </div>
         <div class="p-tab-panel" data-panel="ship">
           <p>{{ 'product.shipping_panel.p1' | t }}</p>
@@ -154,3 +112,39 @@
     </div>
   </div>
 </div>
+
+{%- if product.handle == 'bonnet-saint-eventail' -%}{%- assign other = all_products['casquette-saint-eventail'] -%}{%- assign other_img = 'saint-p-profil.webp' -%}
+{%- else -%}{%- assign other = all_products['bonnet-saint-eventail'] -%}{%- assign other_img = 'saint-b-packshot.webp' -%}{%- endif -%}
+{%- if other and other.id and other.handle != product.handle -%}
+<section class="p-related wrap">
+  <h2 class="h-section-title">{{ 'product.related_title' | t }}</h2>
+  <a class="h-card p-related-card" href="{{ other.url }}">
+    <div class="h-card-img"><img src="{{ other_img | asset_url }}" alt="{{ other.title | escape }}" loading="lazy">{%- unless other.available -%}<span class="card-soldout">{{ 'product.sold_out_btn' | t }}</span>{%- endunless -%}</div>
+    <p class="h-card-name">{{ other.title }}</p>
+    <p class="h-card-price">{{ other.price | money }}</p>
+  </a>
+</section>
+{%- endif -%}
+
+{%- if product.handle == 'casquette-saint-eventail' -%}{%- assign schema_img = 'saint-p-profil.webp' | asset_url -%}
+{%- elsif product.handle == 'bonnet-saint-eventail' -%}{%- assign schema_img = 'saint-b-packshot.webp' | asset_url -%}
+{%- else -%}{%- assign schema_img = product.featured_image | image_url: width: 1200 -%}{%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | strip | truncate: 300 | json }},
+  "image": {{ schema_img | prepend: 'https:' | json }},
+  "brand": { "@type": "Brand", "name": "SAINT ORIGINE" },
+  "sku": {{ product.selected_or_first_available_variant.sku | default: product.handle | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  "offers": {
+    "@type": "Offer",
+    "price": {{ product.price | divided_by: 100.0 | json }},
+    "priceCurrency": {{ cart.currency.iso_code | default: 'EUR' | json }},
+    "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
+    "url": {{ shop.url | append: product.url | json }}
+  }
+}
+</script>

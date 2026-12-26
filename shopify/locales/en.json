@@ -8,7 +8,10 @@
       "cart": "Cart",
       "account": "My account",
       "login": "Log in",
-      "open_menu": "Open menu"
+      "open_menu": "Open menu",
+      "beanie": "Beanie",
+      "cap": "Cap",
+      "maison": "The House"
     },
     "mobile_nav": {
       "footer": "Parisian house. Edition No.001.",
@@ -16,12 +19,12 @@
       "shop_cta": "Shop"
     },
     "footer": {
-      "brand_desc": "A Parisian accessories house, crafted in small batches from materials selected with rigour.",
+      "brand_desc": "Parisian accessories house.",
       "shop_heading": "Shop",
       "house_heading": "House",
       "our_story": "Our story",
       "contact_heading": "Contact",
-      "copyright": "© {{ year }} SAINT. All rights reserved.",
+      "copyright": "© {{ year }} SAINT ORIGINE. All rights reserved.",
       "location": "Paris, France",
       "legal_heading": "Legal"
     },
@@ -166,21 +169,22 @@
   },
   "product": {
     "back_to_collection": "Collection",
-    "sub_default": "Jacquard canvas, Uroko pattern",
+    "sub_default": "Jacquard canvas, fan motif",
     "wishlist_aria": "Add to wishlist",
     "add_to_cart": "Add to cart",
     "reference_label": "Reference",
     "express": {
       "secure_payment": "Secure payment"
     },
-    "delivery_estimate": "In stock — delivered within 3 to 5 days of shipping",
+    "delivery_estimate": "Delivered in 3 to 5 days after shipping",
     "tabs": {
       "description": "Description",
       "fit": "Fit & sizing",
       "care": "Care",
       "shipping": "Shipping & returns",
       "contact": "Contact",
-      "story": "Story"
+      "story": "Story",
+      "size_care": "Size and care"
     },
     "spec_tiles": {
       "tile1_l1": "Jacquard",
@@ -240,16 +244,28 @@
     "sold_out_title": "First edition sold out",
     "sold_out_text": "Thank you to everyone who was part of this first chapter.",
     "sold_out_link": "Be notified of the next piece",
-    "sub_beanie": "Knit, Uroko motif",
+    "sub_beanie": "Jacquard knit, fan motif",
     "story_beanie": {
       "k2": "The knit",
       "p2": "The motif is not printed: it is knitted in, tone on tone, for a subtle relief. A wide ribbed cuff brings comfort and hold, and the SAINT metal medallion signs the piece.",
       "p3": "SAINT is a Parisian house that would rather create little, but create right. After the cap, the Éventail beanie is the house's second piece."
+    },
+    "size_line": "One size",
+    "related_title": "You may also like",
+    "care": {
+      "size": "Size",
+      "care": "Care",
+      "packaging": "Packaging",
+      "beanie_size": "One size",
+      "beanie_care": "Hand wash in cold water. Dry flat.",
+      "cap_size": "One size, adjustable with the back strap",
+      "cap_care": "Gentle hand wash. Air dry on a rounded form.",
+      "packaging_val": "SAINT ORIGINE cotton bag"
     }
   },
   "collection": {
     "eyebrow": "Collection",
-    "title": "All the silhouettes",
+    "title": "The pieces",
     "subtitle": "Few pieces are crafted each season."
   },
   "contact": {
@@ -283,15 +299,41 @@
   "faq": {
     "eyebrow": "FAQ",
     "title": "Frequently asked questions",
-    "q1": "How are SAINT pieces made?",
-    "a1": "Each piece is crafted with particular care, in small series, from materials chosen for how they hold up over time.",
-    "q2": "Are the editions really limited?",
-    "a2": "Yes. Each series is produced in a deliberately restricted quantity, to preserve its exceptional character.",
-    "q3": "What are the delivery times?",
-    "a3": "Our pieces are in stock. Once your order has shipped, allow 3 to 5 days for delivery.",
+    "q1": "Where are SAINT pieces designed?",
+    "a1": "The pieces are designed in Paris and made by specialised workshops, in small runs.",
+    "q2": "Which size should I choose?",
+    "a2": "The beanie and the cap are one size. The cap adjusts with its back strap.",
+    "q3": "How long does delivery take?",
+    "a3": "The pieces are in stock. Once your order has shipped, allow 3 to 5 days. Shipping is free in France.",
     "q4": "Can I return an item?",
-    "a4": "You have 14 days from receipt to return an intact item, tags attached, in its original packaging. Contact our customer service to start the process.",
-    "q5": "How do I care for my cap?",
-    "a5": "Hand wash only, gently, in lukewarm or cold water, with a mild soap. Never machine wash or tumble dry. Dry flat or over a rounded form, away from direct sunlight."
+    "a4": "You have 14 days after delivery to return an item unworn, in its original packaging. Write to us via the Contact page to start a return.",
+    "q5": "How do I care for my beanie?",
+    "a5": "Hand wash in cold water with a mild soap. Dry flat. No washing machine or tumble dryer.",
+    "q6": "How do I care for my cap?",
+    "a6": "Gentle hand wash in cold water. Air dry on a rounded form, away from direct sun. No washing machine or tumble dryer."
+  },
+  "home": {
+    "hero_kicker": "Éventail collection",
+    "hero_title": "The Éventail beanie and cap",
+    "hero_sub": "The house’s signature motif, in knit and in jacquard.",
+    "hero_cta": "Discover the beanie",
+    "hero_cta2": "See the cap",
+    "new_label": "New",
+    "beanie_text": "The fan motif knitted in grey and black jacquard, a wide ribbed cuff and the SAINT metal medallion.",
+    "beanie_points": "One size · Delivered in its cotton bag",
+    "pieces_title": "The pieces",
+    "gallery_aria": "The Éventail collection in pictures",
+    "maison_label": "The House",
+    "maison_text": "SAINT ORIGINE is a Parisian house. It designs its pieces around a single motif, the fan, and makes them in small runs.",
+    "maison_cta": "Discover the house",
+    "news_title": "The next pieces",
+    "news_sub": "One email per release, nothing else.",
+    "alt_hero": "Man wearing the SAINT Éventail cap in front of a wooden wall",
+    "alt_beanie_face": "The SAINT Éventail beanie, worn, front view",
+    "alt_beanie_column": "The SAINT Éventail beanie on a marble column",
+    "alt_duo": "Two men wearing the SAINT Éventail cap",
+    "alt_plate": "Two SAINT Éventail beanies on a plate",
+    "alt_beanie_look": "The SAINT Éventail beanie, worn, looking down",
+    "alt_cane": "Hands resting on a wooden cane"
   }
 }

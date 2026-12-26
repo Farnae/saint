@@ -474,7 +474,7 @@ document.querySelectorAll('.p-tabs-nav').forEach(nav=>{
 /* ===== HOME: sticky buy bar on mobile, once the banner has scrolled away ===== */
 (function(){
   const bar=document.getElementById('buy-sticky');
-  const banner=document.querySelector('.home-banner');
+  const banner=document.querySelector('.h-hero,.home-banner');
   const footer=document.querySelector('footer');
   if(!bar || !banner || !('IntersectionObserver' in window)) return;
   bar.hidden=false;

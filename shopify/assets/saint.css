@@ -927,3 +927,88 @@ body .signature-head{padding-left:var(--gutter);padding-right:var(--gutter);}
 .first-piece-status{font-family:'EB Garamond',serif;font-size:22px;margin-bottom:26px;}
 .first-piece-copy .btn-ghost{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px;}
 @media(max-width:960px){.first-piece{grid-template-columns:1fr;gap:32px;padding-bottom:96px;}}
+
+/* =================== ACCUEIL 2027 — collection Éventail (bonnet en avant) =================== */
+.h-kicker{font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone);margin-bottom:18px;}
+.h-title{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1.05;color:var(--ink);letter-spacing:0;}
+.h-title--md{font-size:clamp(30px,3.2vw,44px);}
+.h-sub{font-size:15px;line-height:1.75;color:var(--ink-dim);max-width:420px;margin-top:20px;}
+.h-actions{display:flex;align-items:center;gap:28px;margin-top:36px;flex-wrap:wrap;}
+.h-btn{display:inline-block;background:var(--green);color:var(--green-text);border:0;padding:16px 34px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .3s;}
+.h-btn:hover{background:var(--green-h);}
+.h-link{display:inline-block;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px;}
+.h-link:hover{color:var(--green);border-color:var(--green);}
+.h-section-title{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(26px,2.6vw,34px);margin-bottom:36px;text-align:center;}
+
+/* hero : texte à gauche, photo verticale pleine hauteur à droite (sous l'en-tête) */
+.h-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:100svh;padding-top:96px;background:var(--bg);}
+.h-hero-copy{order:-1;display:flex;flex-direction:column;justify-content:center;padding:60px var(--gutter);}
+.h-hero-media{position:relative;overflow:hidden;background:#2a1e15;}
+.h-hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;}
+
+/* bonnet en avant */
+.h-feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:center;padding-top:140px;padding-bottom:140px;}
+.h-feature-media{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.h-feature-media img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;}
+.h-feature-copy{max-width:420px;}
+.h-price{font-family:'Jost',sans-serif;font-size:18px;margin-top:14px;}
+.h-points{font-size:12px;letter-spacing:.06em;color:var(--stone);margin:22px 0 30px;}
+.h-feature-copy .buy-form{margin-bottom:22px;}
+.h-feature-copy .h-btn{width:100%;text-align:center;padding:18px;}
+.h-out{font-family:'EB Garamond',serif;font-size:22px;margin-bottom:22px;}
+.h-reassure{font-size:11px;letter-spacing:.04em;color:var(--stone);margin-top:26px;}
+
+/* éditorial plein écran */
+.h-edito{margin:0;}
+.h-edito img{width:100%;height:auto;max-height:92vh;object-fit:cover;object-position:center 40%;display:block;}
+
+/* les pièces */
+.h-pieces{padding-top:130px;padding-bottom:110px;}
+.h-pieces-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);max-width:1100px;margin:0 auto;}
+.h-card{display:block;}
+.h-card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--vitrine);margin-bottom:18px;}
+.h-card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease;}
+.h-card-img .h-card-alt{opacity:0;}
+.h-card:hover .h-card-alt,.card:hover .h-card-alt{opacity:1;}
+.card-visual .h-card-alt{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;}
+.h-card-name{font-family:'EB Garamond',serif;font-size:20px;}
+.h-card-price{font-size:13px;color:var(--stone);margin-top:4px;}
+
+/* galerie éditoriale */
+.h-gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding-bottom:130px;}
+.h-gallery img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;}
+
+/* la maison */
+.h-maison{text-align:center;max-width:720px;margin:0 auto;padding-top:20px;padding-bottom:140px;}
+.h-maison-text{font-family:'EB Garamond',serif;font-size:clamp(22px,2.3vw,30px);line-height:1.4;margin-bottom:30px;}
+
+/* newsletter */
+.h-news{background:var(--surface);border-top:1px solid var(--line);}
+.h-news-inner{text-align:center;max-width:560px;margin:0 auto;padding-top:110px;padding-bottom:110px;}
+.h-news .h-sub{margin:14px auto 34px;}
+.h-news .newsletter{text-align:left;}
+
+/* fiche produit : suggestion */
+.p-related{padding-top:40px;padding-bottom:140px;}
+.p-related-card{max-width:360px;margin:0 auto;text-align:center;}
+
+@media(max-width:960px){
+  .h-hero{grid-template-columns:1fr;min-height:0;padding-top:72px;}
+  .h-hero-media{aspect-ratio:4/5;}
+  .h-hero-copy{order:0;padding:44px var(--gutter) 64px;}
+  .h-feature{grid-template-columns:1fr;padding-top:80px;padding-bottom:80px;gap:36px;}
+  .h-edito img{max-height:none;aspect-ratio:4/3;}
+  .h-pieces{padding-top:80px;padding-bottom:70px;}
+  .h-pieces-grid{gap:12px;}
+  .h-card-name{font-size:17px;}
+  .h-gallery{grid-template-columns:1fr 1fr;padding-bottom:80px;}
+  .h-gallery img:last-child{grid-column:1 / -1;aspect-ratio:4/5;}
+  .h-maison{padding-bottom:90px;}
+  .h-news-inner{padding-top:80px;padding-bottom:80px;}
+}
+.h-feature-media img{aspect-ratio:4/5;object-position:center 25%;}
+.h-feature-copy .buy-form + .h-link,.h-feature-copy .h-out + .h-link{margin-top:4px;}
+.h-feature-copy .buy-form{display:block;}
+.h-feature-media img{height:auto;}
+@media(max-width:960px){.h-feature-media{grid-template-columns:1fr;}.h-feature-media img:nth-child(2){display:none;}}
+.produit-photo img[src*="packshot"]{object-fit:contain;background:#fff;}

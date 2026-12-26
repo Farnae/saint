@@ -1,157 +1,98 @@
 {%- comment -%}
-  Accueil : le bonnet (nouveauté) en avant, la casquette (première pièce) en second.
-  Les produits sont pris par handle ; si le bonnet n'est pas encore publié, on retombe sur la casquette.
+  Accueil : collection Éventail. Le bonnet en avant, la casquette à côté.
+  Produits pris par handle (survit à un changement d'ordre dans l'admin).
 {%- endcomment -%}
 {%- assign beanie = all_products['bonnet-saint-eventail'] -%}
 {%- assign cap = all_products['casquette-saint-eventail'] -%}
 {%- assign product = beanie -%}
 {%- if product == blank or product.id == blank -%}{%- assign product = cap -%}{%- endif -%}
-{%- if product == blank or product.id == blank -%}{%- assign product = collections.all.products.first -%}{%- endif -%}
-{%- assign is_beanie = false -%}{%- if product.handle == 'bonnet-saint-eventail' -%}{%- assign is_beanie = true -%}{%- endif -%}
 {% assign buy_variant = product.selected_or_first_available_variant %}
-{% assign product_link = product.url | default: routes.all_products_collection_url | default: '/collections/all' %}
-{% assign cap_images = "saint-b-face.webp,saint-b-sac-visage.webp,saint-b-profil.webp,saint-b-trois-quarts.webp,saint-b-sac.webp" | split: "," %}
-{%- if is_beanie -%}
-  {% assign product_shots = "saint-b-packshot.webp,saint-b-detail.webp,saint-b-profil.webp,saint-b-face.webp" | split: "," %}
-{%- else -%}
-  {% assign product_shots = "saint-p-profil.webp,saint-p-dessus.webp,saint-p-dos.webp,saint-p-interieur.webp" | split: "," %}
-{%- endif -%}
+{%- assign beanie_url = beanie.url | default: '/products/bonnet-saint-eventail' -%}
+{%- assign cap_url = cap.url | default: '/products/casquette-saint-eventail' -%}
 
-<section class="home-banner" aria-label="SAINT Origine">
-  <img class="home-banner-img" src="{{ 'saint-banner-duo-2.webp' | asset_url }}" alt="La casquette et le bonnet SAINT Éventail, portés" width="1672" height="941" fetchpriority="high">
-  <div class="home-banner-overlay">
-    <img class="home-banner-logo" src="{{ 'saint-logo.svg' | asset_url }}" alt="SAINT Origine" width="3293" height="925">
-    <a class="home-banner-cta" href="{{ product_link }}">{% if is_beanie %}{{ 'index.beanie.banner_cta' | t }}{% else %}{{ 'index.buy.banner_cta' | t }}{% endif %}</a>
+<section class="h-hero" aria-label="{{ 'home.hero_title' | t | escape }}">
+  <div class="h-hero-media">
+    <img src="{{ 'saint-shoot-pipe.webp' | asset_url }}" alt="{{ 'home.alt_hero' | t | escape }}" width="1333" height="2000" fetchpriority="high">
   </div>
-</section>
-
-<section class="hero hero--after-banner" id="piece">
-  <div class="hero-copy">
-    {%- if is_beanie -%}
-      <p class="hero-kicker">{{ 'index.beanie.kicker' | t }}</p>
-      <h1>{{ 'index.beanie.title_l1' | t }}<br><em>{{ 'index.beanie.title_em' | t }}</em></h1>
-      <p class="hero-sub">{{ 'index.beanie.sub' | t }}</p>
-    {%- else -%}
-      <p class="hero-kicker">{{ 'index.hero.kicker' | t }}</p>
-      <h1>{{ 'index.hero.title_l1' | t }}<br><em>{{ 'index.hero.title_em' | t }}</em></h1>
-      <p class="hero-sub">{{ 'index.hero.sub' | t }}</p>
-    {%- endif -%}
-    <div class="buy-box">
-      <div class="buy-line">
-        <span class="buy-name">{{ product.title }}</span>
-        <span class="buy-price">{{ product.price | money }}</span>
-      </div>
-      {%- if product.available -%}<p class="buy-stock"><span class="buy-dot" aria-hidden="true"></span>{{ 'index.buy.in_stock' | t }}</p>{%- elsif product -%}<p class="buy-stock buy-stock--out">{{ 'product.sold_out_title' | t }}</p>{%- endif -%}
-      <div class="hero-actions">
-      {%- if product and product.available -%}
-        {% form 'product', product, class: 'buy-form' %}
-          <input type="hidden" name="id" value="{{ buy_variant.id }}">
-          <button type="submit" class="btn-primary btn-add-cart"><div class="btn-fill"></div><span>{{ 'index.buy.add_to_cart' | t }}</span></button>
-        {% endform %}
-      {%- else -%}
-        <a class="btn-primary" href="{{ product_link }}"><div class="btn-fill"></div><span>{{ 'index.hero.cta_discover' | t }}</span></a>
-      {%- endif -%}
-        <a href="{{ product_link }}" class="btn-ghost">{{ 'index.buy.details' | t }}</a>
-      </div>
-      <ul class="buy-reassure">
-        <li>{{ 'index.buy.reassure_ship' | t }}</li>
-        <li>{{ 'index.buy.reassure_returns' | t }}</li>
-        <li>{{ 'index.buy.reassure_pay' | t }}</li>
-      </ul>
+  <div class="h-hero-copy">
+    <p class="h-kicker">{{ 'home.hero_kicker' | t }}</p>
+    <h1 class="h-title">{{ 'home.hero_title' | t }}</h1>
+    <p class="h-sub">{{ 'home.hero_sub' | t }}</p>
+    <div class="h-actions">
+      <a class="h-btn" href="{{ beanie_url }}">{{ 'home.hero_cta' | t }}</a>
+      <a class="h-link" href="{{ cap_url }}">{{ 'home.hero_cta2' | t }}</a>
     </div>
   </div>
-  <div class="hero-visual">
-    <div class="hpf">{% if is_beanie %}<img id="hero-cap" class="cap-hero" src="{{ 'saint-b-sac.webp' | asset_url }}" alt="Le bonnet SAINT Éventail et son sac" loading="lazy" style="object-position:center 30%">{% else %}<img id="hero-cap" class="cap-hero" src="{{ 'saint-photo-eventail.webp' | asset_url }}" alt="Casquette SAINT Éventail et son éventail" loading="lazy">{% endif %}</div>
+</section>
+
+<section class="h-feature wrap" id="piece">
+  <div class="h-feature-media">
+    <img src="{{ 'saint-shoot-bonnet-face.webp' | asset_url }}" alt="{{ 'home.alt_beanie_face' | t | escape }}" width="1333" height="2000" loading="lazy">
+    <img src="{{ 'saint-shoot-colonne.webp' | asset_url }}" alt="{{ 'home.alt_beanie_column' | t | escape }}" width="1333" height="2000" loading="lazy">
+  </div>
+  <div class="h-feature-copy">
+    <p class="h-kicker">{{ 'home.new_label' | t }}</p>
+    <h2 class="h-title h-title--md">{{ product.title }}</h2>
+    <p class="h-price">{{ product.price | money }}</p>
+    <p class="h-sub">{{ 'home.beanie_text' | t }}</p>
+    <p class="h-points">{{ 'home.beanie_points' | t }}</p>
+    {%- if product.available -%}
+      {% form 'product', product, class: 'buy-form' %}
+        <input type="hidden" name="id" value="{{ buy_variant.id }}">
+        <button type="submit" class="h-btn btn-add-cart"><span>{{ 'index.buy.add_to_cart' | t }}</span></button>
+      {% endform %}
+    {%- else -%}
+      <p class="h-out">{{ 'product.sold_out_title' | t }}</p>
+    {%- endif -%}
+    <a class="h-link" href="{{ product.url }}">{{ 'index.buy.details' | t }}</a>
+    <p class="h-reassure">{{ 'index.buy.reassure_ship' | t }} · {{ 'index.buy.reassure_returns' | t }}</p>
   </div>
 </section>
 
-<section class="feature feature--grid wrap reveal">
-  <div class="feature-grid">
-    {%- for image in product_shots -%}
-      <figure class="feature-shot"><img src="{{ image | asset_url }}" alt="{{ product.title | escape }}, vue {{ forloop.index }}" loading="lazy"></figure>
+<figure class="h-edito">
+  <img src="{{ 'saint-shoot-duo.webp' | asset_url }}" alt="{{ 'home.alt_duo' | t | escape }}" width="2000" height="1333" loading="lazy">
+</figure>
+
+<section class="h-pieces wrap">
+  <h2 class="h-section-title">{{ 'home.pieces_title' | t }}</h2>
+  <div class="h-pieces-grid">
+    {%- for item in collections.all.products -%}
+      {%- if item.handle == 'bonnet-saint-eventail' or item.handle == 'casquette-saint-eventail' -%}
+      <a class="h-card" href="{{ item.url }}">
+        <div class="h-card-img">
+          {%- if item.handle == 'bonnet-saint-eventail' -%}
+            <img src="{{ 'saint-b-packshot.webp' | asset_url }}" alt="{{ item.title | escape }}" loading="lazy">
+            <img class="h-card-alt" src="{{ 'saint-b-face.webp' | asset_url }}" alt="" loading="lazy">
+          {%- else -%}
+            <img src="{{ 'saint-p-profil.webp' | asset_url }}" alt="{{ item.title | escape }}" loading="lazy">
+            <img class="h-card-alt" src="{{ 'saint-studio-portrait.webp' | asset_url }}" alt="" loading="lazy">
+          {%- endif -%}
+          {%- unless item.available -%}<span class="card-soldout">{{ 'product.sold_out_btn' | t }}</span>{%- endunless -%}
+        </div>
+        <p class="h-card-name">{{ item.title }}</p>
+        <p class="h-card-price">{{ item.price | money }}</p>
+      </a>
+      {%- endif -%}
     {%- endfor -%}
   </div>
-  <div class="feature-copy">
-    <p class="slabel">{% if is_beanie %}{{ 'index.beanie.label' | t }}{% else %}{{ 'index.feature.label' | t }}{% endif %}</p>
-    <h2 data-split>{{ product.title }}</h2>
-    {%- assign feature_desc = product.description | split: '</h3>' | last | strip_html | strip | truncate: 220 -%}
-    <p class="feature-desc">{{ feature_desc }}</p>
-    <p class="feature-price">{{ product.price | money }}</p>
-    <a class="btn-ghost" href="{{ product_link }}">{{ 'index.feature.cta' | t }}</a>
-  </div>
 </section>
 
-
-
-<div class="lookbook-wrap reveal" aria-label="{{ 'index.lookbook.aria' | t }}">
-  <div class="lookbook-track">
-    {% for image in cap_images %}
-      <div class="lookbook-slide"><img src="{{ image | asset_url }}" alt="Casquette SAINT &Eacute;ventail port&eacute;e" loading="lazy"></div>
-    {% endfor %}
-    {% comment %} duplicat pour boucle infinie du marquee {% endcomment %}
-    {% for image in cap_images %}
-      <div class="lookbook-slide" aria-hidden="true"><img src="{{ image | asset_url }}" alt="" loading="lazy"></div>
-    {% endfor %}
-  </div>
-</div>
-
-<section class="story wrap reveal" id="maison">
-  <div>
-    <h2 data-split>{{ 'index.story.title_l1' | t }}<br>{{ 'index.story.title_l2' | t }}</h2>
-  </div>
-  <div class="story-right">
-    <p>{{ 'index.story.p1' | t }}</p>
-    <div class="srule"></div>
-    <p>{{ 'index.story.p2' | t }}</p>
-    <div class="srule"></div>
-    <p>{{ 'index.story.p3' | t }}</p>
-  </div>
+<section class="h-gallery wrap" aria-label="{{ 'home.gallery_aria' | t | escape }}">
+  <img src="{{ 'saint-shoot-plat.webp' | asset_url }}" alt="{{ 'home.alt_plate' | t | escape }}" loading="lazy">
+  <img src="{{ 'saint-shoot-bonnet-regard.webp' | asset_url }}" alt="{{ 'home.alt_beanie_look' | t | escape }}" loading="lazy">
+  <img src="{{ 'saint-shoot-canne.webp' | asset_url }}" alt="{{ 'home.alt_cane' | t | escape }}" loading="lazy">
 </section>
 
-<section class="signature-sect" id="matieres">
-  <div class="signature-head wrap reveal">
-    <h2 data-split>{{ 'index.materials.title_l1' | t }}<br>{{ 'index.materials.title_l2' | t }}</h2>
-    <p class="mat-intro">{{ 'index.materials.intro' | t }}</p>
-  </div>
-  <div class="signature-visual">
-    <img src="{{ 'saint-b-detail.webp' | asset_url }}" alt="{{ 'index.materials.mat1_alt' | t }}" width="1136" height="1384" loading="lazy" style="object-position:center 72%">
-  </div>
+<section class="h-maison wrap" id="maison">
+  <p class="h-kicker">{{ 'home.maison_label' | t }}</p>
+  <p class="h-maison-text">{{ 'home.maison_text' | t }}</p>
+  <a class="h-link" href="/pages/maison">{{ 'home.maison_cta' | t }}</a>
 </section>
 
-<section class="uroko-sect">
-  <div class="wrap uroko-grid">
-    <div class="uroko-motif reveal">
-      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="uroko-tile" width="50" height="43.3" patternUnits="userSpaceOnUse">
-            <path d="M0,43.3 A25,25 0 0,1 50,43.3"/>
-            <path d="M-25,21.65 A25,25 0 0,1 25,21.65"/>
-            <path d="M25,21.65 A25,25 0 0,1 75,21.65"/>
-          </pattern>
-        </defs>
-        <rect width="200" height="200" fill="url(#uroko-tile)"/>
-      </svg>
-    </div>
-    <div class="uroko-copy reveal reveal-delay-1">
-      <p class="slabel">{{ 'index.uroko.label' | t }}</p>
-      <h2 data-split>{{ 'index.uroko.title' | t }}</h2>
-      <p>{{ 'index.uroko.p1' | t }}</p>
-      <p>{{ 'index.uroko.p2' | t }}</p>
-    </div>
-  </div>
-</section>
-
-<section class="manifesto">
-  <div class="manifesto-line reveal"><h3>{{ 'index.manifesto.l1' | t }}</h3></div>
-  <div class="manifesto-line reveal"><h3>{{ 'index.manifesto.l2' | t }}</h3></div>
-  <div class="manifesto-line reveal"><h3>{{ 'index.manifesto.l3' | t }}</h3></div>
-</section>
-
-<section class="cta reveal">
-  <div class="wrap cta-grid">
-    <h2 data-split>{{ 'index.cta.title_l1' | t }}<br><em>{{ 'index.cta.title_em_l1' | t }}<br>{{ 'index.cta.title_em_l2' | t }}</em></h2>
-    <div class="cta-right">
-      <p class="cta-sub">{{ 'index.cta.sub' | t }}</p>
+<section class="h-news cta">
+  <div class="wrap h-news-inner">
+    <h2 class="h-title h-title--md">{{ 'home.news_title' | t }}</h2>
+    <p class="h-sub">{{ 'home.news_sub' | t }}</p>
       {%- capture nl_msgs -%}{"empty":{{ 'general.newsletter.empty_email' | t | json }},"invalid":{{ 'general.newsletter.invalid_email' | t | json }},"success":{{ 'general.newsletter.success' | t | json }},"already":{{ 'general.newsletter.already' | t | json }},"error":{{ 'general.newsletter.error' | t | json }}}{%- endcapture -%}
       <div class="newsletter" data-newsletter="{{ nl_msgs | escape }}">
         {% form 'customer', id: 'newsletter-home' %}
@@ -181,8 +122,7 @@
           {% endif %}
         {% endform %}
       </div>
-      <p class="cta-note">{{ 'index.cta.note' | t }}</p>
-    </div>
+    <p class="cta-note">{{ 'index.cta.note' | t }}</p>
   </div>
 </section>
 
