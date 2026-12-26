@@ -314,7 +314,7 @@
   },
   "home": {
     "hero_kicker": "Collection Éventail",
-    "hero_title": "Le bonnet et la casquette Éventail",
+    "hero_title": "Le bonnet Éventail",
     "hero_sub": "Le motif signature de la maison, en maille et en jacquard.",
     "hero_cta": "Découvrir le bonnet",
     "hero_cta2": "Voir la casquette",
@@ -328,12 +328,23 @@
     "maison_cta": "Découvrir la maison",
     "news_title": "Les prochaines pièces",
     "news_sub": "Un email à chaque sortie, rien d’autre.",
-    "alt_hero": "Homme portant la casquette SAINT Éventail, devant un mur en bois",
+    "alt_hero": "Deux hommes, l’un avec le bonnet SAINT Éventail, l’autre avec la casquette",
     "alt_beanie_face": "Le bonnet SAINT Éventail porté, de face",
     "alt_beanie_column": "Le bonnet SAINT Éventail posé sur une colonne en marbre",
     "alt_duo": "Deux hommes portant la casquette SAINT Éventail",
     "alt_plate": "Deux bonnets SAINT Éventail présentés sur un plat",
-    "alt_beanie_look": "Le bonnet SAINT Éventail porté, regard baissé",
-    "alt_cane": "Mains posées sur une canne en bois"
+    "alt_beanie_look": "Le bonnet SAINT Éventail porté, de profil",
+    "alt_cane": "Mains posées sur une canne en bois",
+    "alt_vase": "Homme assis portant le bonnet SAINT Éventail",
+    "alt_painting": "Le bonnet SAINT Éventail porté devant un tableau",
+    "alt_cap_pipe": "Homme portant la casquette SAINT Éventail",
+    "alt_cap_plate": "La casquette SAINT Éventail posée sur un plat",
+    "alt_medallion": "Le médaillon SAINT en métal sur le revers du bonnet",
+    "alt_bag": "Le sac en coton SAINT ORIGINE",
+    "cap_label": "La casquette",
+    "cap_text": "Le motif éventail tissé en jacquard beige et brun, une visière structurée et une sangle réglable.",
+    "cap_cta": "Découvrir la casquette",
+    "hero_buy": "Acheter",
+    "discover": "Découvrir"
   }
 }

@@ -1,16 +1,19 @@
 <div class="wrap produit-wrap">
   <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" class="back-link">&larr; {{ 'product.back_to_collection' | t }}</a>
   <div class="produit-layout">
+    <div class="produit-gallery">
+    <button class="p-arrow p-arrow--prev" type="button" aria-label="Photo précédente">&#8249;</button>
+    <button class="p-arrow p-arrow--next" type="button" aria-label="Photo suivante">&#8250;</button>
     <div class="produit-visual">
       {%- comment -%} Casquette Éventail : photos réelles du thème (studio + portées). Autres produits : photos Shopify. {%- endcomment -%}
       {%- if product.handle == 'casquette-saint-eventail' -%}
-        {%- assign gallery = "saint-p-profil.webp|De profil,saint-shoot-pipe.webp|Portée,saint-p-dos.webp|Dos et sangle réglable,saint-studio-portrait.webp|Portée en studio,saint-p-interieur.webp|Intérieur,saint-p-detail.webp|Détail du jacquard,saint-shoot-duo.webp|Collection Éventail,saint-p-sac.webp|Le sac SAINT ORIGINE" | split: "," -%}
+        {%- assign gallery = "saint-p-profil.webp|De profil,saint-shoot-pipe.webp|Portée,saint-p-dos.webp|Dos et sangle réglable,saint-shoot-casquette-plat.webp|Posée,saint-p-interieur.webp|Intérieur,saint-p-detail.webp|Détail du jacquard,saint-shoot-sac.webp|Le sac SAINT ORIGINE" | split: "," -%}
         {%- for g in gallery -%}
           {%- assign gp = g | split: "|" -%}
           <div class="produit-photo"><img src="{{ gp[0] | asset_url }}" alt="{{ product.title | escape }} &ndash; {{ gp[1] }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></div>
         {%- endfor -%}
       {%- elsif product.handle == 'bonnet-saint-eventail' -%}
-        {%- assign gallery = "saint-b-packshot.webp|Le bonnet,saint-shoot-bonnet-face.webp|Porté,saint-b-face.webp|Porté en studio,saint-shoot-colonne.webp|Posé,saint-b-profil.webp|De profil,saint-shoot-plat.webp|La maille et le médaillon,saint-b-trois-quarts.webp|De trois quarts,saint-b-sac.webp|Avec son sac SAINT ORIGINE" | split: "," -%}
+        {%- assign gallery = "saint-b-packshot.webp|Le bonnet,saint-shoot-bonnet-portrait.webp|Porté,saint-shoot-bonnet-profil.webp|De profil,saint-b-medaillon.webp|Le médaillon SAINT en métal,saint-shoot-medaillon.webp|La maille de près,saint-shoot-vase.webp|Porté,saint-shoot-plat.webp|Deux bonnets,saint-shoot-sac.webp|Le sac SAINT ORIGINE" | split: "," -%}
         {%- for g in gallery -%}
           {%- assign gp = g | split: "|" -%}
           <div class="produit-photo"><img src="{{ gp[0] | asset_url }}" alt="{{ product.title | escape }} &ndash; {{ gp[1] }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></div>
@@ -21,11 +24,13 @@
         {% endfor %}
       {%- endif -%}
     </div>
+    </div>
     <div class="produit-info">
       <div class="p-head">
         <div>
           <h1 class="p-name">{{ product.title }}</h1>
           <p class="p-sub">{% if product.handle == 'bonnet-saint-eventail' %}{{ 'product.sub_beanie' | t }}{% elsif product.handle == 'casquette-saint-eventail' %}{{ 'product.sub_default' | t }}{% else %}{{ product.type }}{% endif %}</p>
+          <p class="p-price-line">{{ product.price | money }}</p>
         </div>
       </div>
 

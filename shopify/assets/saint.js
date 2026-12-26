@@ -499,3 +499,13 @@ document.querySelectorAll('.p-tabs-nav').forEach(nav=>{
     dots.querySelectorAll('span').forEach((d,j)=>d.classList.toggle('active',j===i));
   },{passive:true});
 })();
+
+/* ===== PRODUCT: arrows on the photo slider ===== */
+(function(){
+  const rail=document.querySelector('.produit-visual');
+  if(!rail) return;
+  const go=d=>rail.scrollBy({left:d*rail.clientWidth,behavior:'smooth'});
+  const p=document.querySelector('.p-arrow--prev'), n=document.querySelector('.p-arrow--next');
+  if(p) p.addEventListener('click',()=>go(-1));
+  if(n) n.addEventListener('click',()=>go(1));
+})();

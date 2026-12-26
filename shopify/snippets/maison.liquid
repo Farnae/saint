@@ -13,9 +13,10 @@
     <p class="ms-lead">Une maison parisienne d’accessoires. Elle dessine ses pièces autour d’un seul motif, l’éventail, et les produit en petites séries.</p>
   </section>
 
-  <figure class="ms-wide">
-    <img src="{{ 'saint-shoot-duo.webp' | asset_url }}" alt="La casquette SAINT Éventail portée par deux hommes, Paris" width="2000" height="1333" loading="lazy">
-  </figure>
+  <div class="ms-pair">
+    <figure><img src="{{ 'saint-shoot-vase.webp' | asset_url }}" alt="Le bonnet SAINT Éventail porté" width="1333" height="2000" loading="lazy"></figure>
+    <figure><img src="{{ 'saint-shoot-casquette-plat.webp' | asset_url }}" alt="La casquette SAINT Éventail posée sur un plat" width="1333" height="2000" loading="lazy"></figure>
+  </div>
 
   <section class="ms-sec">
     <p class="ms-kicker">Le motif</p>
@@ -24,8 +25,8 @@
   </section>
 
   <div class="ms-pair">
-    <figure><img src="{{ 'saint-shoot-colonne.webp' | asset_url }}" alt="Le bonnet SAINT Éventail posé sur une colonne" width="1333" height="2000" loading="lazy"><figcaption>Le bonnet Éventail</figcaption></figure>
-    <figure><img src="{{ 'saint-p-profil.webp' | asset_url }}" alt="La casquette SAINT Éventail de profil" width="1086" height="1448" loading="lazy"><figcaption>La casquette Éventail</figcaption></figure>
+    <figure><img src="{{ 'saint-shoot-tableau.webp' | asset_url }}" alt="Le bonnet SAINT Éventail porté devant un tableau" width="1333" height="2000" loading="lazy"><figcaption>Le bonnet Éventail</figcaption></figure>
+    <figure><img src="{{ 'saint-shoot-medaillon.webp' | asset_url }}" alt="Le médaillon SAINT en métal" width="1333" height="2000" loading="lazy"><figcaption>Le médaillon SAINT</figcaption></figure>
   </div>
 
   <section class="ms-sec">
@@ -37,15 +38,18 @@
     </dl>
   </section>
 
-  <figure class="ms-mid">
-    <img src="{{ 'saint-shoot-plat.webp' | asset_url }}" alt="Deux bonnets SAINT Éventail présentés sur un plat" width="1333" height="2000" loading="lazy">
-  </figure>
+  <div class="ms-pair">
+    <figure><img src="{{ 'saint-shoot-plat.webp' | asset_url }}" alt="Deux bonnets SAINT Éventail sur un plat" width="1333" height="2000" loading="lazy"></figure>
+    <figure><img src="{{ 'saint-shoot-sac.webp' | asset_url }}" alt="Le sac en coton SAINT ORIGINE" width="1333" height="2000" loading="lazy"></figure>
+  </div>
 
+  {%- unless hide_cta -%}
   <section class="ms-sec ms-cta">
     <p class="ms-kicker">Les prochaines pièces</p>
     <h2 class="ms-title">Être informé</h2>
     <p class="ms-lead">Les pièces sont produites en petites quantités. Inscrivez-vous pour être prévenu à chaque sortie.</p>
     <a class="ms-btn" href="{{ signup_url }}">Rejoindre la liste</a>
   </section>
+  {%- endunless -%}
 
 </div>

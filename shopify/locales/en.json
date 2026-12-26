@@ -314,7 +314,7 @@
   },
   "home": {
     "hero_kicker": "Éventail collection",
-    "hero_title": "The Éventail beanie and cap",
+    "hero_title": "The Éventail beanie",
     "hero_sub": "The house’s signature motif, in knit and in jacquard.",
     "hero_cta": "Discover the beanie",
     "hero_cta2": "See the cap",
@@ -328,12 +328,23 @@
     "maison_cta": "Discover the house",
     "news_title": "The next pieces",
     "news_sub": "One email per release, nothing else.",
-    "alt_hero": "Man wearing the SAINT Éventail cap in front of a wooden wall",
+    "alt_hero": "Two men, one wearing the SAINT Éventail beanie, the other the cap",
     "alt_beanie_face": "The SAINT Éventail beanie, worn, front view",
     "alt_beanie_column": "The SAINT Éventail beanie on a marble column",
     "alt_duo": "Two men wearing the SAINT Éventail cap",
     "alt_plate": "Two SAINT Éventail beanies on a plate",
-    "alt_beanie_look": "The SAINT Éventail beanie, worn, looking down",
-    "alt_cane": "Hands resting on a wooden cane"
+    "alt_beanie_look": "The SAINT Éventail beanie, worn, side view",
+    "alt_cane": "Hands resting on a wooden cane",
+    "alt_vase": "Seated man wearing the SAINT Éventail beanie",
+    "alt_painting": "The SAINT Éventail beanie worn in front of a painting",
+    "alt_cap_pipe": "Man wearing the SAINT Éventail cap",
+    "alt_cap_plate": "The SAINT Éventail cap on a plate",
+    "alt_medallion": "The SAINT metal medallion on the beanie cuff",
+    "alt_bag": "The SAINT ORIGINE cotton bag",
+    "cap_label": "The cap",
+    "cap_text": "The fan motif woven in beige and brown jacquard, a structured peak and an adjustable strap.",
+    "cap_cta": "Discover the cap",
+    "hero_buy": "Shop now",
+    "discover": "Discover"
   }
 }
