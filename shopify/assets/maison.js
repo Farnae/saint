@@ -69,6 +69,14 @@ function gallery() {
 }
 gallery();
 
+/* Barre d'achat mobile de l'accueil : visible entre la bannière et le pied de page */
+const bar = () => {
+  const s = $('.stick'), b = $('.banner');
+  if (!s || !b) return;
+  s.hidden = b.getBoundingClientRect().bottom > 0 || $('footer').getBoundingClientRect().top < innerHeight;
+};
+addEventListener('scroll', bar, {passive: true}); bar();
+
 /* Contact : objet prérempli depuis « Demander un retour » */
 const sub = $('#ContactFormSubject'), pre = new URLSearchParams(location.search).get('objet');
 if (sub && pre) sub.value = pre.slice(0, 80);

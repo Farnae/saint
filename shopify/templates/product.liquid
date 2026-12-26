@@ -3,14 +3,15 @@
 {%- if product.handle == 'bonnet-saint-eventail' -%}{%- assign k = 'bonnet' -%}{%- assign other = all_products['casquette-saint-eventail'] -%}
   {%- assign shots = 'bonnet-face,bonnet-regard,bonnet-colonne,bonnet-mains,bonnet-profil,bonnet-sac' | split: ',' -%}
 {%- elsif product.handle == 'casquette-saint-eventail' -%}{%- assign k = 'casquette' -%}{%- assign other = all_products['bonnet-saint-eventail'] -%}
-  {%- assign shots = 'casquette-portrait,casquette-profil,casquette-duo,casquette-dos,casquette-interieur' | split: ',' -%}
+  {%- assign shots = 'casquette-portrait,casquette-duo,casquette-profil,casquette-dessus,casquette-dos,casquette-interieur,casquette-detail,casquette-sac' | split: ',' -%}
 {%- endif -%}
 {%- assign pk = 'product.' | append: k -%}
 {%- assign tname = pk | append: '.name' -%}{%- assign tsub = pk | append: '.sub' -%}{%- assign tp1 = pk | append: '.p1' -%}{%- assign tp2 = pk | append: '.p2' -%}
 {%- assign tsize = pk | append: '.size' -%}{%- assign tcare = pk | append: '.care' -%}{%- assign tdesc = pk | append: '.seo_desc' -%}
 {%- if k != '' -%}{%- assign pname = tname | t -%}{%- assign pdesc = tdesc | t -%}{%- else -%}{%- assign pname = product.title -%}{%- assign pdesc = product.description | strip_html | truncate: 300 -%}{%- endif -%}
 {%- assign v = product.selected_or_first_available_variant -%}
-<div class="prod">
+<p class="back wrap"><a href="{{ base }}/collections/all">← {{ 'collection.title' | t }}</a></p>
+<div class="prod wrap">
   <div class="gal" tabindex="0" role="region" aria-label="{{ 'product.gallery' | t }}">
     {%- if k != '' -%}
       {%- for s in shots -%}
@@ -28,19 +29,18 @@
   <div class="buy">
     <h1>{{ pname }}</h1>
     {% if k != '' %}<p class="sub">{{ tsub | t }}</p>{% endif %}
-    <p class="price">{{ v.price | money_without_trailing_zeros }}</p>
     {% form 'product', product, class: 'buy-form' %}
       {%- if product.has_only_default_variant -%}<input type="hidden" name="id" value="{{ v.id }}">
       {%- else -%}<label for="variant">{{ 'product.variant' | t }}</label><select id="variant" name="id">{%- for variant in product.variants -%}<option value="{{ variant.id }}"{% if variant.id == v.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title }}</option>{%- endfor -%}</select>{%- endif -%}
       <input type="hidden" name="quantity" value="1">
-      {%- if product.available -%}<button class="btn" type="submit"><span>{{ 'product.add' | t }}</span></button>
-      {%- else -%}<button class="btn" type="button" disabled>{{ 'product.sold_out' | t }}</button><a class="link" href="#newsletter">{{ 'product.notify' | t }}</a>{%- endif -%}
+      {%- if product.available -%}<button class="btn bar" type="submit"><span>{{ 'product.add' | t }}</span><span>{{ v.price | money_without_trailing_zeros }}</span></button>
+      {%- else -%}<button class="btn bar" type="button" disabled><span>{{ 'product.sold_out' | t }}</span><span>{{ v.price | money_without_trailing_zeros }}</span></button><a class="link" href="#newsletter">{{ 'product.notify' | t }}</a>{%- endif -%}
     {% endform %}
     {%- if product.available and shop.enabled_payment_types.size > 0 -%}
       {%- comment -%} Moyens de paiement principaux + Klarna (toujours affiché), dans cet ordre. {%- endcomment -%}
       <div class="pays">{%- assign pay_main = 'visa,master,american_express,apple_pay,google_pay,paypal,klarna' | split: ',' -%}{%- for type in pay_main -%}{%- if shop.enabled_payment_types contains type or type == 'klarna' -%}{{ type | payment_type_svg_tag: class: 'pay' }}{%- endif -%}{%- endfor -%}</div>
     {%- endif -%}
-    <p class="ship">{{ 'services.ship' | t }}<br>{{ 'services.returns' | t }}</p>
+    <ul class="ticks"><li>{{ 'services.ship' | t }}</li><li>{{ 'services.returns' | t }}</li></ul>
     {%- if k != '' -%}
       <div class="desc"><p>{{ tp1 | t }}</p><p>{{ tp2 | t }}</p></div>
       <details open><summary>{{ 'product.details' | t }}</summary><ul>{%- assign ds = '1,2,3,4' | split: ',' -%}{%- for n in ds -%}{%- assign dk = pk | append: '.d' | append: n -%}<li>{{ dk | t }}</li>{%- endfor -%}</ul></details>
@@ -51,7 +51,7 @@
   </div>
 </div>
 {%- if other.id -%}
-<section class="also"><h2>{{ 'product.also' | t }}</h2>{% render 'se-tile', product: other %}</section>
+<section class="also wrap"><h2>{{ 'product.also' | t }}</h2>{% render 'se-tile', product: other %}</section>
 {%- endif -%}
 {%- if k == 'bonnet' -%}{%- assign img1 = 'se-bonnet-face-2x.webp' | asset_url -%}{%- assign img2 = 'se-bonnet-colonne-2x.webp' | asset_url -%}{%- elsif k == 'casquette' -%}{%- assign img1 = 'se-casquette-portrait-2x.webp' | asset_url -%}{%- assign img2 = 'saint-p-profil.webp' | asset_url -%}{%- else -%}{%- assign img1 = product.featured_image | image_url: width: 1400 -%}{%- assign img2 = img1 -%}{%- endif -%}
 <script type="application/ld+json">

@@ -1,5 +1,5 @@
 <div class="page-head"><h1>{{ 'search.title' | t }}</h1><form class="search" action="{{ routes.search_url }}"><input type="search" id="q" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'search.title' | t }}"><button class="btn">{{ 'search.title' | t }}</button></form></div>
 {%- if search.performed -%}
   {%- if search.results_count == 0 -%}<p class="center">{{ 'search.none' | t }}</p>{%- endif -%}
-  <div class="tiles">{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{% render 'se-tile', product: item %}{%- else -%}<a class="link" href="{{ item.url }}">{{ item.title }}</a>{%- endif -%}{%- endfor -%}</div>
+  <div class="tiles wrap">{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{% render 'se-tile', product: item %}{%- else -%}<a class="link" href="{{ item.url }}">{{ item.title }}</a>{%- endif -%}{%- endfor -%}</div>
 {%- endif -%}

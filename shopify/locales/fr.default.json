@@ -48,6 +48,14 @@
     "house_desc": "D'où vient le motif Éventail de SAINT Origine : l'uroko, l'écaille des étoffes japonaises, et la forme d'un éventail ouvert."
   },
   "home": {
+    "cta_beanie": "Découvrir le bonnet",
+    "details": "Voir les détails",
+    "secure": "Paiement sécurisé",
+    "beanie_close": "La maille, de près",
+    "lookbook": "Photos SAINT Origine",
+    "story_title": "L'histoire de SAINT",
+    "woven_title": "Tissé, tricoté, jamais imprimé",
+    "woven_text": "Le dessin est fait par le fil lui-même. Il ne craquelle pas et ne se décolle pas.",
     "banner_title": "Le bonnet Éventail",
     "banner_cta": "Découvrir",
     "banner_soon": "Être prévenu de la sortie",
@@ -82,6 +90,13 @@
     "casquette-profil": "Casquette Éventail vue de profil",
     "casquette-dos": "Dos de la casquette Éventail, sangle réglable et boucle dorée",
     "casquette-interieur": "Intérieur de la casquette et motif Éventail sous la visière",
+    "casquette-dessus": "Casquette Éventail vue de dessus",
+    "casquette-detail": "Détail du jacquard Éventail beige et brun",
+    "eventail": "La casquette SAINT Origine à côté d'un éventail noir ouvert",
+    "look-cafe": "Casquette Éventail portée en terrasse, éventail à la main",
+    "look-duo": "Deux casquettes Éventail portées devant un mur en pierre",
+    "look-studio": "Casquette Éventail portée de face",
+    "look-profil": "Casquette Éventail portée de profil",
     "casquette-sac": "Sac de rangement en coton SAINT Origine"
   },
   "product": {

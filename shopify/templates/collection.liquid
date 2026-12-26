@@ -1,6 +1,6 @@
 <div class="page-head"><h1>{% if collection.handle == 'all' %}{{ 'collection.title' | t }}{% else %}{{ collection.title }}{% endif %}</h1></div>
 {%- comment -%} Le bonnet d'abord, puis le reste. {%- endcomment -%}
-<div class="tiles">
+<div class="tiles wrap">
   {%- for product in collection.products -%}{%- if product.handle == 'bonnet-saint-eventail' -%}{% render 'se-tile', product: product %}{%- endif -%}{%- endfor -%}
   {%- for product in collection.products -%}{%- unless product.handle == 'bonnet-saint-eventail' -%}{% render 'se-tile', product: product %}{%- endunless -%}{%- endfor -%}
 </div>

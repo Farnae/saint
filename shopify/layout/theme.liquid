@@ -14,7 +14,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#FAF8F4">
 <title>{{ seo_title }}{% if current_page > 1 %} – {{ current_page }}{% endif %}</title>
 {% if seo_desc != blank %}<meta name="description" content="{{ seo_desc | escape }}">{% endif %}
 <link rel="canonical" href="{{ canonical_url }}">
@@ -26,8 +26,9 @@
 <meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:image" content="https:{{ og | asset_url }}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="{{ 'jost.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:Jost;src:url("{{ 'jost.woff2' | asset_url }}") format("woff2");font-weight:100 900;font-display:swap}</style>
+<link rel="preload" href="{{ 'eb-garamond.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ 'dm-sans.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"EB Garamond";src:url("{{ 'eb-garamond.woff2' | asset_url }}") format("woff2");font-weight:400 800;font-display:swap}@font-face{font-family:"DM Sans";src:url("{{ 'dm-sans.woff2' | asset_url }}") format("woff2");font-weight:100 1000;font-display:swap}</style>
 {{ 'maison.css' | asset_url | stylesheet_tag }}
 {%- if template.name == 'index' %}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"SAINT Origine","url":{{ shop.url | json }},"logo":{{ 'saint-email-logo.png' | asset_url | prepend: 'https:' | json }},"sameAs":["https://instagram.com/saint.origine"]},{"@type":"WebSite","name":"SAINT Origine","url":{{ shop.url | json }}}]}</script>
@@ -37,18 +38,16 @@
 <body class="t-{{ template.name }}">
 <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
 <header id="hdr"{% if template.name == 'index' %} class="over"{% endif %}>
-  <button class="burger" type="button" data-open="menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 1h20M0 11h20" stroke="currentColor"/></svg><span>{{ 'general.nav.menu' | t }}</span></button>
+  <a class="logo" href="{{ routes.root_url }}" aria-label="SAINT Origine">{% render 'saint-logo' %}</a>
   <nav aria-label="{{ 'general.nav.menu' | t }}">
     {%- if beanie.id %}<a href="{{ beanie.url }}"{% if product.id == beanie.id %} aria-current="page"{% endif %}>{{ 'general.nav.beanie' | t }}</a>{% endif -%}
     {%- if cap.id %}<a href="{{ cap.url }}"{% if product.id == cap.id %} aria-current="page"{% endif %}>{{ 'general.nav.cap' | t }}</a>{% endif -%}
     <a href="{{ base }}/pages/lhistoire-de-saint"{% if page.handle == 'lhistoire-de-saint' %} aria-current="page"{% endif %}>{{ 'general.nav.house' | t }}</a>
+    <a href="{{ base }}/pages/contact"{% if page.handle == 'contact' %} aria-current="page"{% endif %}>{{ 'general.nav.contact' | t }}</a>
   </nav>
-  <a class="logo" href="{{ routes.root_url }}" aria-label="SAINT Origine">{% render 'saint-logo' %}</a>
-  <div class="right">
-    {% render 'se-langs', localization: localization, form_id: 'lang-top' %}
-    <a href="{{ base }}/pages/contact" class="hide-s">{{ 'general.nav.contact' | t }}</a>
-    <a class="bag" href="{{ routes.cart_url }}" data-open="bag">{{ 'general.nav.cart' | t }} (<span data-count>{{ cart.item_count }}</span>)</a>
-  </div>
+  {% render 'se-langs', localization: localization, form_id: 'lang-top' %}
+  <a class="bag" href="{{ routes.cart_url }}" data-open="bag">{{ 'general.nav.cart' | t }} <span data-count>{{ cart.item_count }}</span></a>
+  <button class="burger" type="button" data-open="menu" aria-expanded="false" aria-controls="menu" aria-label="{{ 'general.nav.menu' | t }}"><svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 1h22M0 9h22" stroke="currentColor"/></svg></button>
 </header>
 
 <dialog id="menu" class="side left" aria-label="{{ 'general.nav.menu' | t }}">

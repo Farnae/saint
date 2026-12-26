@@ -1,46 +1,82 @@
 {%- assign base = routes.root_url -%}{%- if base == '/' -%}{%- assign base = '' -%}{%- endif -%}
 {%- assign beanie = all_products['bonnet-saint-eventail'] -%}
 {%- assign cap = all_products['casquette-saint-eventail'] -%}
-<section class="banner">
+<section class="banner" aria-label="SAINT Origine">
   <picture>
     <source media="(max-width:799px)" srcset="{{ 'se-banniere-pipe-mobile.webp' | asset_url }}" width="820" height="1333">
     <img src="{{ 'se-banniere-pipe-2x.webp' | asset_url }}" srcset="{{ 'se-banniere-pipe-1x.webp' | asset_url }} 1200w, {{ 'se-banniere-pipe-2x.webp' | asset_url }} 2000w" sizes="100vw" alt="{{ 'home.banner_alt' | t }}" width="2000" height="1333" fetchpriority="high">
   </picture>
   <div class="banner-txt">
+    {% render 'saint-logo' %}
+    {%- if beanie.id -%}<a class="btn-line" href="{{ beanie.url }}">{{ 'home.cta_beanie' | t }}</a>
+    {%- else -%}<a class="btn-line" href="#newsletter">{{ 'home.banner_soon' | t }}</a>{%- endif -%}
+  </div>
+</section>
+
+<section class="hero">
+  <div class="hero-copy">
     <h1>{{ 'home.banner_title' | t }}</h1>
-    {%- if beanie.id -%}<a class="btn light" href="{{ beanie.url }}">{{ 'home.banner_cta' | t }}</a>
-    {%- else -%}<a class="btn light" href="#newsletter">{{ 'home.banner_soon' | t }}</a>{%- endif -%}
+    <p class="lead">{{ 'product.bonnet.p1' | t }}</p>
+    <div class="buy-box">
+      <p class="buy-line"><span>{{ 'product.bonnet.sub' | t }}</span><span>{% if beanie.id %}{{ beanie.price | money_without_trailing_zeros }}{% else %}{{ 'product.soon' | t }}{% endif %}</span></p>
+      <div class="actions">
+        {%- if beanie.id and beanie.available -%}
+          {% form 'product', beanie, class: 'buy-form' %}<input type="hidden" name="id" value="{{ beanie.selected_or_first_available_variant.id }}"><button class="btn" type="submit">{{ 'product.add' | t }}</button>{% endform %}
+        {%- else -%}<a class="btn" href="#newsletter">{{ 'home.banner_soon' | t }}</a>{%- endif -%}
+        {%- if beanie.id -%}<a class="link" href="{{ beanie.url }}">{{ 'home.details' | t }}</a>{%- endif -%}
+      </div>
+      <ul class="ticks"><li>{{ 'services.ship' | t }}</li><li>{{ 'services.returns' | t }}</li><li>{{ 'home.secure' | t }}</li></ul>
+    </div>
+  </div>
+  <div class="hero-img">{% render 'se-img', name: 'bonnet-face' %}</div>
+</section>
+
+<section class="feature wrap">
+  <div class="shots">
+    {%- assign shots = 'bonnet-regard,bonnet-colonne,bonnet-mains,bonnet-profil' | split: ',' -%}
+    {%- for s in shots -%}{% render 'se-img', name: s, sizes: '(min-width:800px) 25vw, 50vw' %}{%- endfor -%}
+  </div>
+  <div class="feature-copy">
+    <h2>{{ 'home.beanie_close' | t }}</h2>
+    <p>{{ 'product.bonnet.p2' | t }}</p>
+    {%- if beanie.id -%}<a class="link" href="{{ beanie.url }}">{{ 'home.see_beanie' | t }}</a>{%- endif -%}
   </div>
 </section>
 
-<section>
-  <div class="pair">
-    <div>{% render 'se-img', name: 'bonnet-face' %}</div>
-    <div>{% render 'se-img', name: 'bonnet-regard' %}</div>
-  </div>
-  <div class="caption">
-    <h2>{{ 'product.bonnet.name' | t }}</h2>
-    <p>{{ 'home.beanie_text' | t }}</p>
-    {%- if beanie.id -%}<p class="price">{{ beanie.price | money_without_trailing_zeros }}</p><a class="link" href="{{ beanie.url }}">{{ 'home.see_beanie' | t }}</a>
-    {%- else -%}<p class="price">{{ 'product.soon' | t }}</p>{%- endif -%}
-  </div>
+<section class="book" tabindex="0" aria-label="{{ 'home.lookbook' | t }}">
+  {%- assign looks = 'casquette-portrait,look-cafe,look-studio,look-duo,bonnet-sac,look-profil' | split: ',' -%}
+  {%- for s in looks -%}{% render 'se-img', name: s, sizes: '(min-width:800px) 40vw, 80vw' %}{%- endfor -%}
 </section>
 
-<section>
-  <div class="wide">{% render 'se-img', name: 'casquette-duo', wide: true, sizes: '100vw' %}</div>
-  <div class="caption">
+<section class="feature flip wrap">
+  <div class="shots">
+    {%- assign shots = 'casquette-profil,casquette-dessus,casquette-dos,casquette-interieur' | split: ',' -%}
+    {%- for s in shots -%}{% render 'se-img', name: s, sizes: '(min-width:800px) 25vw, 50vw' %}{%- endfor -%}
+  </div>
+  <div class="feature-copy">
     <h2>{{ 'home.cap_title' | t }}</h2>
-    <p>{{ 'home.cap_text' | t }}</p>
-    {%- if cap.id -%}<p class="price">{{ cap.price | money_without_trailing_zeros }}{% unless cap.available %} · {{ 'product.sold_out' | t }}{% endunless %}</p><a class="link" href="{{ cap.url }}">{{ 'home.see_cap' | t }}</a>{%- endif -%}
+    <p>{{ 'product.casquette.p1' | t }}</p>
+    {%- if cap.id -%}<p class="price">{{ cap.price | money_without_trailing_zeros }}{% unless cap.available %}<span> · {{ 'product.sold_out' | t }}</span>{% endunless %}</p><a class="link" href="{{ cap.url }}">{{ 'home.see_cap' | t }}</a>{%- endif -%}
   </div>
 </section>
 
-<section class="pattern">
-  <div class="pattern-img">{% render 'se-img', name: 'bonnet-mains' %}</div>
-  <div class="pattern-txt">
-    <h2>{{ 'home.pattern_title' | t }}</h2>
-    <p>{{ 'home.pattern_text' | t }}</p>
-    <a class="link" href="{{ base }}/pages/lhistoire-de-saint">{{ 'home.pattern_cta' | t }}</a>
+<section class="story wrap">
+  <div><h2>{{ 'home.story_title' | t }}</h2>{% render 'se-img', name: 'eventail', sizes: '(min-width:800px) 40vw, 100vw' %}</div>
+  <div class="story-txt"><p>{{ 'house.p1' | t }}</p><hr><p>{{ 'house.p3' | t }}</p><a class="link" href="{{ base }}/pages/lhistoire-de-saint">{{ 'home.pattern_cta' | t }}</a></div>
+</section>
+
+<section class="signature">
+  <div class="signature-head"><h2>{{ 'home.woven_title' | t }}</h2><p>{{ 'home.woven_text' | t }}</p></div>
+  {% render 'se-img', name: 'casquette-duo', wide: true, sizes: '100vw' %}
+  <div class="pattern wrap">
+    {% render 'se-motif' %}
+    <div><h2>{{ 'home.pattern_title' | t }}</h2><p>{{ 'house.p2' | t }}</p></div>
   </div>
 </section>
-{% render 'se-services', base: base %}
+
+{%- if beanie.id and beanie.available -%}
+<div class="stick" hidden>
+  <span>{{ 'product.bonnet.name' | t }}<br><b>{{ beanie.price | money_without_trailing_zeros }}</b></span>
+  {% form 'product', beanie, class: 'buy-form' %}<input type="hidden" name="id" value="{{ beanie.selected_or_first_available_variant.id }}"><button class="btn" type="submit">{{ 'product.add' | t }}</button>{% endform %}
+</div>
+{%- endif -%}

@@ -48,6 +48,14 @@
     "house_desc": "Where the SAINT Origine Éventail pattern comes from: uroko, the scale of Japanese textiles, and the shape of an open fan."
   },
   "home": {
+    "cta_beanie": "Discover the beanie",
+    "details": "View details",
+    "secure": "Secure payment",
+    "beanie_close": "The knit, up close",
+    "lookbook": "SAINT Origine photos",
+    "story_title": "The story of SAINT",
+    "woven_title": "Woven, knitted, never printed",
+    "woven_text": "The drawing is made by the thread itself. It does not crack or peel.",
     "banner_title": "The Éventail beanie",
     "banner_cta": "Discover",
     "banner_soon": "Notify me",
@@ -82,6 +90,13 @@
     "casquette-profil": "Éventail cap, side view",
     "casquette-dos": "Back of the Éventail cap, adjustable strap and gold-tone buckle",
     "casquette-interieur": "Inside of the cap, with the Éventail pattern under the visor",
+    "casquette-dessus": "Éventail cap from above",
+    "casquette-detail": "Close-up of the beige and brown Éventail jacquard",
+    "eventail": "The SAINT Origine cap beside an open black fan",
+    "look-cafe": "Éventail cap worn on a café terrace, fan in hand",
+    "look-duo": "Two Éventail caps worn in front of a stone wall",
+    "look-studio": "Éventail cap worn, front view",
+    "look-profil": "Éventail cap worn, side view",
     "casquette-sac": "SAINT Origine cotton dust bag"
   },
   "product": {
