@@ -1240,3 +1240,12 @@ header{z-index:1000!important;}
 /* pas de zoom au survol */
 .card:hover .card-visual img,.lookbook-wrap:hover .lookbook-slide img,.lv-tile:hover img,.gallery-slide:hover img,.mat-row:hover .mat-visual img{transform:none!important;animation:none!important;}
 .nf{text-align:center;padding:200px 24px 160px;}.nf-text{color:var(--stone);margin:6px 0 30px;}
+/* rideau vert au-dessus de tout (on ne voit plus la barre du menu), logo net */
+#curtain{z-index:5000!important;}
+#curtain .site-logo{shape-rendering:geometricPrecision;backface-visibility:hidden;transform:translateZ(0);}
+/* bannière d'accueil : la photo entière, plus haute */
+@media(min-width:961px){.lv-hero{height:min(66.7vw,130svh)!important;}.lv-hero-media img{object-position:center 30%;}}
+/* collection : photos un peu moins zoomées, prix + « bientôt disponible » */
+.card-visual img{object-fit:cover!important;}
+.card-soon{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--saint-green);margin-left:12px;}
+.card--soon .card-price-val{font-size:inherit;letter-spacing:0;text-transform:none;color:inherit;}

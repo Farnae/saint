@@ -4,20 +4,20 @@
 </div>
 <section class="collection wrap">
   <div class="grid">
-    {%- assign beanie_live = false -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign beanie_live = true -%}{%- endif -%}{%- endfor -%}
+    {%- assign beanie_live = false -%}{%- assign bn = all_products['bonnet-saint-eventail'] -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign beanie_live = true -%}{%- endif -%}{%- endfor -%}
     {%- unless beanie_live -%}
       <a class="card card--soon" href="/#bonnet">
-        <div class="card-visual"><span class="card-soldout">{{ 'home.soon' | t }}</span><img src="{{ 'saint-b-packshot.webp' | asset_url }}" alt="{{ 'home.beanie_name' | t | escape }}" loading="lazy"><img class="h-card-alt" src="{{ 'saint-shoot-bonnet-portrait.webp' | asset_url }}" alt="" loading="lazy"></div>
+        <div class="card-visual"><span class="card-soldout">{{ 'home.soon' | t }}</span><img src="{{ 'saint-card-bonnet.webp' | asset_url }}" alt="{{ 'home.beanie_name' | t | escape }}" loading="lazy"><img class="h-card-alt" src="{{ 'saint-shoot-bonnet-portrait.webp' | asset_url }}" alt="" loading="lazy"></div>
         <h3>{{ 'home.beanie_name' | t }}</h3>
         <p class="card-sub">{{ 'product.sub_beanie' | t }}</p>
-        <div class="card-price-row"><span class="card-price-val">{{ 'home.soon' | t }}</span></div>
+        <div class="card-price-row"><span class="card-price-val">{{ bn.price | default: 9000 | money }}</span><span class="card-soon">{{ 'home.soon' | t }}</span></div>
       </a>
     {%- endunless -%}
     {% for product in collection.products %}
       <a class="card" href="{{ product.url }}">
         <div class="card-visual">
           {%- unless product.available -%}<span class="card-soldout">{{ 'product.sold_out_btn' | t }}</span>{%- endunless -%}
-          {%- if product.handle == 'casquette-saint-eventail' -%}<img src="{{ 'saint-p-profil.webp' | asset_url }}" alt="{{ product.title | escape }}" loading="lazy"><img class="h-card-alt" src="{{ 'saint-shoot-pipe.webp' | asset_url }}" alt="" loading="lazy">{%- elsif product.handle == 'bonnet-saint-eventail' -%}<img src="{{ 'saint-b-packshot.webp' | asset_url }}" alt="{{ product.title | escape }}" loading="lazy"><img class="h-card-alt" src="{{ 'saint-shoot-bonnet-portrait.webp' | asset_url }}" alt="" loading="lazy">{%- else -%}<img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">{%- endif -%}
+          {%- if product.handle == 'casquette-saint-eventail' -%}<img src="{{ 'saint-card-casquette.webp' | asset_url }}" alt="{{ product.title | escape }}" loading="lazy"><img class="h-card-alt" src="{{ 'saint-shoot-pipe.webp' | asset_url }}" alt="" loading="lazy">{%- elsif product.handle == 'bonnet-saint-eventail' -%}<img src="{{ 'saint-card-bonnet.webp' | asset_url }}" alt="{{ product.title | escape }}" loading="lazy"><img class="h-card-alt" src="{{ 'saint-shoot-bonnet-portrait.webp' | asset_url }}" alt="" loading="lazy">{%- else -%}<img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">{%- endif -%}
         </div>
         <h3>{{ product.title }}</h3>
         <p class="card-sub">{% if product.handle == 'bonnet-saint-eventail' %}{{ 'product.sub_beanie' | t }}{% elsif product.handle == 'casquette-saint-eventail' %}{{ 'product.sub_default' | t }}{% else %}{{ product.type }}{% endif %}</p>

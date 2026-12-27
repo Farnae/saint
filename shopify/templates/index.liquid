@@ -45,7 +45,7 @@
     </div>
     <div class="lv-push-info">
       <p class="lv-push-name">{% if teaser %}{{ 'home.beanie_name' | t }}{% else %}{{ item.title }}{% endif %}</p>
-      <p class="lv-push-price">{% if teaser %}{{ 'home.soon' | t }}{% else %}{{ item.price | money }}{% endif %}</p>
+      <p class="lv-push-price">{% if teaser %}{{ beanie.price | default: 9000 | money }} · {{ 'home.soon' | t }}{% else %}{{ item.price | money }}{% endif %}</p>
       <p class="lv-push-text">{{ text }}</p>
       <div class="lv-push-actions">
         {%- if teaser -%}
@@ -84,7 +84,7 @@
   </div>
 </section>
 
-{%- assign look = 'saint-shoot-portrait-bois.webp,saint-look-cafe.webp,saint-shoot-tableau.webp,saint-shoot-pipe.webp,saint-shoot-portrait-blanc.webp,saint-shoot-casquette-plat.webp,saint-shoot-profil-bois.webp,saint-shoot-vase.webp' | split: ',' -%}
+{%- assign look = 'saint-shoot-pipe.webp,saint-shoot-portrait-bois.webp,saint-shoot-casquette-plat.webp,saint-shoot-tableau.webp,saint-shoot-lecture.webp,saint-shoot-portrait-blanc.webp,saint-shoot-vase.webp' | split: ',' -%}
 <div class="lookbook-wrap lv-look" aria-label="{{ 'index.lookbook.aria' | t }}">
   <div class="lookbook-track">
     {%- for image in look -%}<div class="lookbook-slide"><img src="{{ image | asset_url }}" alt="Collection SAINT Éventail" loading="lazy"></div>{%- endfor -%}
