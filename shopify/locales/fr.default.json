@@ -40,6 +40,11 @@
       "already": "Vous êtes déjà inscrit·e.",
       "error": "Une erreur est survenue, merci de réessayer.",
       "rejected_email": "Cette adresse email n'a pas été acceptée. Vérifiez-la et réessayez."
+    },
+    "not_found": {
+      "title": "Page introuvable",
+      "text": "Cette page n'existe pas ou n'est plus disponible.",
+      "cta": "Retour à l'accueil"
     }
   },
   "password": {

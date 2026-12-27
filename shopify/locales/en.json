@@ -40,6 +40,11 @@
       "already": "You're already subscribed.",
       "error": "Something went wrong, please try again.",
       "rejected_email": "This email address was not accepted. Please check it and try again."
+    },
+    "not_found": {
+      "title": "Page not found",
+      "text": "This page does not exist or is no longer available.",
+      "cta": "Back to home"
     }
   },
   "password": {

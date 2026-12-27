@@ -1239,3 +1239,4 @@ header{z-index:1000!important;}
 .lv-tile img{object-fit:cover!important;}
 /* pas de zoom au survol */
 .card:hover .card-visual img,.lookbook-wrap:hover .lookbook-slide img,.lv-tile:hover img,.gallery-slide:hover img,.mat-row:hover .mat-visual img{transform:none!important;animation:none!important;}
+.nf{text-align:center;padding:200px 24px 160px;}.nf-text{color:var(--stone);margin:6px 0 30px;}

@@ -1,0 +1,14 @@
+{%- comment -%} Page introuvable, aux couleurs de SAINT. Un lien vers le bonnet en brouillon mène ici : on renvoie vers son aperçu. {%- endcomment -%}
+<section class="wrap nf">
+  {%- if request.path contains 'bonnet' -%}
+    <p class="lv-eyebrow">{{ 'home.new_label' | t }}</p>
+    <h1 class="lv-section-title">{{ 'home.beanie_name' | t }}</h1>
+    <p class="nf-text">{{ 'home.soon' | t }}</p>
+    <a class="lv-pill" href="/#bonnet">{{ 'home.discover' | t }}</a>
+  {%- else -%}
+    <p class="lv-eyebrow">404</p>
+    <h1 class="lv-section-title">{{ 'general.not_found.title' | t }}</h1>
+    <p class="nf-text">{{ 'general.not_found.text' | t }}</p>
+    <a class="lv-pill" href="/">{{ 'general.not_found.cta' | t }}</a>
+  {%- endif -%}
+</section>
