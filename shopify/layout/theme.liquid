@@ -42,6 +42,8 @@
     <li><a href="/products/bonnet-saint-eventail" {% if product.handle == 'bonnet-saint-eventail' %}class="current"{% endif %}>{{ 'general.nav.beanie' | t }}</a></li>
       <li><a href="/products/casquette-saint-eventail" {% if product.handle == 'casquette-saint-eventail' %}class="current"{% endif %}>{{ 'general.nav.cap' | t }}</a></li>
       <li><a href="/pages/maison" {% if template.suffix == 'maison' %}class="current"{% endif %}>{{ 'general.nav.maison' | t }}</a></li>
+      <li><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" {% if template.name == 'collection' %}class="current"{% endif %}>{{ 'general.nav.collection' | t }}</a></li>
+      <li><a href="/pages/faq" {% if template.suffix == 'faq' %}class="current"{% endif %}>{{ 'general.nav.faq' | t }}</a></li>
       <li><a href="/pages/contact" {% if template.name == 'page' and template.suffix == 'contact' %}class="current"{% endif %}>{{ 'general.nav.contact' | t }}</a></li>
     </ul></nav>
     {% if shop.customer_accounts_enabled %}
@@ -79,6 +81,7 @@
     <li><a href="/products/casquette-saint-eventail" {% if product.handle == 'casquette-saint-eventail' %}class="current"{% endif %}><span>{{ 'general.nav.cap' | t }}</span></a></li>
     <li><a href="/pages/maison" {% if template.suffix == 'maison' %}class="current"{% endif %}><span>{{ 'general.nav.maison' | t }}</span></a></li>
     <li><a href="/pages/contact" {% if template.name == 'page' and template.suffix == 'contact' %}class="current"{% endif %}><span>{{ 'general.nav.contact' | t }}</span></a></li>
+    <li><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}"><span>{{ 'general.nav.collection' | t }}</span></a></li>
     <li><a href="/pages/faq"><span>{{ 'general.nav.faq' | t }}</span></a></li>
   </ul></nav>
   {%- if nav_product -%}

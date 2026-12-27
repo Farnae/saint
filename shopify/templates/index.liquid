@@ -12,7 +12,7 @@
 
 <section class="lv-hero">
   <a class="lv-hero-media" href="{{ beanie_url }}" aria-label="{{ 'home.hero_cta' | t | escape }}">
-    <img src="{{ 'saint-banner-duo.webp' | asset_url }}" alt="{{ 'home.alt_hero' | t | escape }}" width="1926" height="1440" fetchpriority="high">
+    <img src="{{ 'saint-banner-duo.webp' | asset_url }}" alt="{{ 'home.alt_hero' | t | escape }}" width="2400" height="1600" fetchpriority="high">
   </a>
   <div class="lv-hero-copy">
     <p class="lv-eyebrow">{{ 'home.hero_kicker' | t }}</p>
@@ -60,9 +60,63 @@
   {%- endif -%}
 {%- endfor -%}
 
-<section class="lv-maison" id="maison">
-  {% render 'maison', signup_url: '#newsletter-home', hide_cta: true %}
+<figure class="lv-banner">
+  <img src="{{ 'saint-banner-bague-2.webp' | asset_url }}" alt="{{ 'home.alt_ring' | t | escape }}" width="2400" height="1600" loading="lazy">
+</figure>
+
+<section class="lv-story wrap" id="histoire">
+  <div class="lv-story-media">
+    <img src="{{ 'saint-shoot-lecture.webp' | asset_url }}" alt="{{ 'home.alt_reading' | t | escape }}" width="1333" height="2000" loading="lazy">
+  </div>
+  <div class="lv-story-copy">
+    <p class="lv-eyebrow lv-eyebrow--left">{{ 'general.nav.maison' | t }}</p>
+    <h2 class="lv-story-title">{{ 'index.story.title_l1' | t }} {{ 'index.story.title_l2' | t }}</h2>
+    <p>{{ 'index.story.p1' | t }}</p>
+    <p>{{ 'index.story.p2' | t }}</p>
+    <p>{{ 'index.story.p3' | t }}</p>
+    <a class="lv-link" href="/pages/maison">{{ 'home.maison_cta' | t }}</a>
+  </div>
 </section>
+
+{%- assign look = 'saint-shoot-portrait-bois.webp,saint-look-cafe.webp,saint-shoot-tableau.webp,saint-shoot-pipe.webp,saint-shoot-portrait-blanc.webp,saint-shoot-casquette-plat.webp,saint-shoot-profil-bois.webp,saint-shoot-vase.webp' | split: ',' -%}
+<div class="lookbook-wrap lv-look" aria-label="{{ 'index.lookbook.aria' | t }}">
+  <div class="lookbook-track">
+    {%- for image in look -%}<div class="lookbook-slide"><img src="{{ image | asset_url }}" alt="Collection SAINT Éventail" loading="lazy"></div>{%- endfor -%}
+    {%- for image in look -%}<div class="lookbook-slide" aria-hidden="true"><img src="{{ image | asset_url }}" alt="" loading="lazy"></div>{%- endfor -%}
+  </div>
+</div>
+
+<section class="lv-split">
+  <img src="{{ 'saint-shoot-medaillon.webp' | asset_url }}" alt="{{ 'home.alt_medallion' | t | escape }}" width="1333" height="2000" loading="lazy">
+  <img src="{{ 'saint-shoot-colonne.webp' | asset_url }}" alt="{{ 'home.alt_column' | t | escape }}" width="1333" height="2000" loading="lazy">
+</section>
+
+<section class="uroko-sect lv-uroko">
+  <div class="wrap uroko-grid">
+    <div class="uroko-motif">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="uroko-tile" width="50" height="43.3" patternUnits="userSpaceOnUse">
+            <path d="M0,43.3 A25,25 0 0,1 50,43.3"/>
+            <path d="M-25,21.65 A25,25 0 0,1 25,21.65"/>
+            <path d="M25,21.65 A25,25 0 0,1 75,21.65"/>
+          </pattern>
+        </defs>
+        <rect width="200" height="200" fill="url(#uroko-tile)"/>
+      </svg>
+    </div>
+    <div class="uroko-copy">
+      <p class="lv-eyebrow lv-eyebrow--left">{{ 'index.uroko.label' | t }}</p>
+      <h2 class="lv-story-title">{{ 'index.uroko.title' | t }}</h2>
+      <p>{{ 'index.uroko.p1' | t }}</p>
+      <p>{{ 'index.uroko.p2' | t }}</p>
+    </div>
+  </div>
+</section>
+
+<figure class="lv-banner">
+  <img src="{{ 'saint-banner-bague.webp' | asset_url }}" alt="{{ 'home.alt_ring' | t | escape }}" width="2400" height="1600" loading="lazy">
+</figure>
 
 <section class="h-news cta" id="newsletter">
   <div class="wrap h-news-inner">

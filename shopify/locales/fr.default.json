@@ -4,7 +4,7 @@
       "home": "Accueil",
       "collection": "Collection",
       "faq": "FAQ",
-      "contact": "Nous contacter",
+      "contact": "Contact",
       "cart": "Panier",
       "account": "Mon compte",
       "login": "Connexion",
@@ -326,8 +326,8 @@
     "maison_label": "La Maison",
     "maison_text": "SAINT ORIGINE est une maison parisienne. Elle dessine ses pièces autour d’un seul motif, l’éventail, et les produit en petites séries.",
     "maison_cta": "Découvrir la maison",
-    "news_title": "Les prochaines pièces",
-    "news_sub": "Un email à chaque sortie, rien d’autre.",
+    "news_title": "Rejoindre la Maison",
+    "news_sub": "Soyez prévenu en premier de chaque nouvelle pièce. Un email par sortie, rien d’autre.",
     "alt_hero": "Deux hommes, l’un avec le bonnet SAINT Éventail, l’autre avec la casquette",
     "alt_beanie_face": "Le bonnet SAINT Éventail porté, de face",
     "alt_beanie_column": "Le bonnet SAINT Éventail posé sur une colonne en marbre",
@@ -345,6 +345,9 @@
     "cap_text": "Le motif éventail tissé en jacquard beige et brun, une visière structurée et une sangle réglable.",
     "cap_cta": "Découvrir la casquette",
     "hero_buy": "Acheter",
-    "discover": "Découvrir"
+    "discover": "Découvrir",
+    "alt_ring": "Homme portant le bonnet SAINT Éventail, regardant sa bague",
+    "alt_reading": "Homme lisant, coiffé du bonnet SAINT Éventail, la casquette posée sur une colonne",
+    "alt_column": "Le bonnet SAINT Éventail posé sur une colonne"
   }
 }

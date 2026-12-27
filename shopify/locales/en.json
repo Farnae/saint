@@ -326,8 +326,8 @@
     "maison_label": "The House",
     "maison_text": "SAINT ORIGINE is a Parisian house. It designs its pieces around a single motif, the fan, and makes them in small runs.",
     "maison_cta": "Discover the house",
-    "news_title": "The next pieces",
-    "news_sub": "One email per release, nothing else.",
+    "news_title": "Join the House",
+    "news_sub": "Be the first to know about each new piece. One email per release, nothing else.",
     "alt_hero": "Two men, one wearing the SAINT Éventail beanie, the other the cap",
     "alt_beanie_face": "The SAINT Éventail beanie, worn, front view",
     "alt_beanie_column": "The SAINT Éventail beanie on a marble column",
@@ -345,6 +345,9 @@
     "cap_text": "The fan motif woven in beige and brown jacquard, a structured peak and an adjustable strap.",
     "cap_cta": "Discover the cap",
     "hero_buy": "Shop now",
-    "discover": "Discover"
+    "discover": "Discover",
+    "alt_ring": "Man wearing the SAINT Éventail beanie, looking at his ring",
+    "alt_reading": "Man reading in the SAINT Éventail beanie, the cap on a column",
+    "alt_column": "The SAINT Éventail beanie on a column"
   }
 }

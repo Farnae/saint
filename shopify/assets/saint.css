@@ -1143,3 +1143,69 @@ header nav a,header .account-link,header .lang-btn,.bag{font-size:12px;letter-sp
 }
 .buy-sticky{border-radius:999px;border:1px solid var(--line-m);box-shadow:0 6px 24px rgba(0,0,0,.08);padding-left:22px;}.buy-sticky-btn{background:#111!important;}
 .p-price-line{font-size:17px;margin-top:10px;}.btn-buy-bar .p-price{display:none;}.btn-buy-bar{justify-content:center!important;}
+
+/* =====================================================================
+   NOIR, BLANC + TOUCHE DE VERT (~5 %) ET DE BEIGE — accueil plus vivant
+   ===================================================================== */
+:root{--saint-green:#064829;--saint-beige:#EFE8DC;}
+/* rideau d'ouverture : vert SAINT */
+#curtain{background:var(--saint-green)!important;}
+#curtain .site-logo{color:#fff!important;}
+#curtain .cline{background:var(--saint-beige)!important;opacity:.7;}
+/* accents verts discrets */
+.lv-eyebrow{color:var(--saint-green);}
+.lv-hero-copy .lv-eyebrow{color:rgba(255,255,255,.88);}
+header nav a.current{color:var(--saint-green);border-bottom-color:var(--saint-green)!important;}
+header nav a:hover{color:var(--saint-green);}
+.lv-link{display:inline-block;margin-top:14px;font-size:13px;letter-spacing:.06em;color:var(--saint-green);border-bottom:1px solid var(--saint-green);padding-bottom:3px;}
+.lv-link:hover{color:#111;border-color:#111;}
+.uroko-motif svg path{stroke:var(--saint-green)!important;}
+.p-dots span.active{background:var(--saint-green);}
+.cart-count{background:var(--saint-green)!important;color:#fff!important;}
+/* beige en touches : fonds de vignettes produit, Uroko */
+.lv-tile,.produit-photo,.h-card-img,.card-visual{background:var(--saint-beige);}
+
+/* bannières plein écran, sans texte */
+.lv-banner{margin:clamp(80px,9vw,130px) 0 0;}
+.lv-banner img{display:block;width:100%;height:min(100svh,62vw);object-fit:cover;object-position:center 35%;}
+
+/* l'histoire : grande photo + texte */
+.lv-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center;padding-top:clamp(80px,9vw,130px);}
+.lv-story-media img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 40%;display:block;}
+.lv-story-copy{max-width:470px;}
+.lv-story-copy p{font-size:15px;line-height:1.85;color:var(--ink-dim);margin-top:18px;}
+.lv-story-title{font-size:clamp(26px,2.6vw,36px);line-height:1.2;margin-bottom:8px;}
+.lv-eyebrow--left{text-align:left;}
+
+/* carrousel */
+.lv-look{margin-top:clamp(80px,9vw,130px);border:0;}
+.lv-look .lookbook-slide{height:min(72vh,680px);aspect-ratio:2/3;background:var(--saint-beige);}
+
+/* deux grandes images bord à bord */
+.lv-split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(80px,9vw,130px);}
+.lv-split img{display:block;width:100%;height:min(100svh,75vw);object-fit:cover;object-position:center 40%;}
+
+/* Uroko */
+.lv-uroko{background:var(--saint-beige)!important;border:0;padding:clamp(90px,10vw,160px) 0;margin-top:0;}
+.lv-uroko::before{display:none;}
+.lv-uroko .uroko-motif svg{opacity:.8;transform:none;}
+.lv-uroko .uroko-copy p{font-size:15px;line-height:1.85;color:var(--ink-dim);margin-top:16px;max-width:480px;}
+
+/* newsletter : bandeau sobre, filet vert */
+.h-news{border-top:0!important;}
+.h-news-inner{padding-top:clamp(90px,10vw,140px)!important;padding-bottom:clamp(90px,10vw,140px)!important;}
+.h-news .h-title::after{content:"";display:block;width:40px;height:1px;background:var(--saint-green);margin:22px auto 0;}
+.h-news .cta-form button{background:var(--saint-green)!important;border-color:var(--saint-green)!important;}
+.h-news .cta-form button:hover{background:#0a5c36!important;}
+
+@media(max-width:960px){
+  .lv-banner img{height:auto;aspect-ratio:4/3;}
+  .lv-story{grid-template-columns:1fr;gap:36px;}
+  .lv-story-copy{max-width:none;}
+  .lv-look .lookbook-slide{height:440px;}
+  .lv-split{grid-template-columns:1fr;}
+  .lv-split img{height:auto;aspect-ratio:4/5;}
+  .uroko-grid{grid-template-columns:1fr!important;gap:30px!important;}
+  .uroko-motif{height:180px;}
+}
+.lv-story-media img{height:auto;object-position:center 62%;}
