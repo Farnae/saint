@@ -7,7 +7,8 @@
 {%- assign product = beanie -%}
 {%- if product == blank or product.id == blank -%}{%- assign product = cap -%}{%- endif -%}
 {% assign buy_variant = product.selected_or_first_available_variant %}
-{%- assign beanie_url = beanie.url | default: '/products/bonnet-saint-eventail' -%}
+{%- assign beanie_live = false -%}{%- if beanie and beanie.id -%}{%- assign beanie_live = true -%}{%- endif -%}
+{%- assign beanie_url = '#bonnet' -%}{%- if beanie_live -%}{%- assign beanie_url = beanie.url -%}{%- endif -%}
 {%- assign cap_url = cap.url | default: '/products/casquette-saint-eventail' -%}
 
 <section class="lv-hero">
@@ -32,20 +33,23 @@
     {%- assign img_a = 'saint-p-profil.webp' -%}{%- assign img_b = 'saint-shoot-pipe.webp' -%}
     {%- assign label = 'home.cap_label' | t -%}{%- assign text = 'home.cap_text' | t -%}
   {%- endif -%}
-  {%- if item and item.id -%}
+  {%- assign teaser = false -%}{%- if kind == 'bonnet' and beanie_live == false -%}{%- assign teaser = true -%}{%- assign item_url = '#newsletter' -%}{%- endif -%}
+  {%- if teaser or item and item.id -%}
   <section class="lv-push wrap" id="{{ kind }}">
     <p class="lv-eyebrow">{{ label }}</p>
-    <h2 class="lv-section-title">{{ item.title }}</h2>
+    <h2 class="lv-section-title">{% if teaser %}{{ 'home.beanie_name' | t }}{% else %}{{ item.title }}{% endif %}</h2>
     <div class="lv-push-grid">
       <a class="lv-tile" href="{{ item_url }}"><img src="{{ img_a | asset_url }}" alt="{{ item.title | escape }}" loading="lazy"></a>
       <a class="lv-tile lv-tile--photo" href="{{ item_url }}"><img src="{{ img_b | asset_url }}" alt="{{ item.title | escape }}, porté" loading="lazy"></a>
     </div>
     <div class="lv-push-info">
-      <p class="lv-push-name">{{ item.title }}</p>
-      <p class="lv-push-price">{{ item.price | money }}</p>
+      <p class="lv-push-name">{% if teaser %}{{ 'home.beanie_name' | t }}{% else %}{{ item.title }}{% endif %}</p>
+      <p class="lv-push-price">{% if teaser %}{{ 'home.soon' | t }}{% else %}{{ item.price | money }}{% endif %}</p>
       <p class="lv-push-text">{{ text }}</p>
       <div class="lv-push-actions">
-        {%- if item.available -%}
+        {%- if teaser -%}
+          <a class="lv-pill" href="#newsletter">{{ 'home.notify' | t }}</a>
+        {%- elsif item.available -%}
           {% form 'product', item, class: 'buy-form' %}
             <input type="hidden" name="id" value="{{ item.selected_or_first_available_variant.id }}">
             <button type="submit" class="lv-pill btn-add-cart"><span>{{ 'index.buy.add_to_cart' | t }}</span></button>
@@ -53,7 +57,7 @@
         {%- else -%}
           <span class="lv-pill lv-pill--off">{{ 'product.sold_out_btn' | t }}</span>
         {%- endif -%}
-        <a class="lv-pill lv-pill--ghost" href="{{ item_url }}">{{ 'home.discover' | t }}</a>
+        {%- unless teaser -%}<a class="lv-pill lv-pill--ghost" href="{{ item_url }}">{{ 'home.discover' | t }}</a>{%- endunless -%}
       </div>
     </div>
   </section>

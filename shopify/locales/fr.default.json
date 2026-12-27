@@ -260,7 +260,13 @@
       "beanie_care": "Lavage à la main, à l’eau froide. Séchage à plat.",
       "cap_size": "Taille unique, ajustable grâce à la sangle arrière",
       "cap_care": "Lavage délicat à la main. Séchage à l’air libre, sur une forme arrondie.",
-      "packaging_val": "Sac en coton SAINT ORIGINE"
+      "packaging_val": "Sac en coton SAINT ORIGINE",
+      "material": "Matière",
+      "beanie_material": "Laine mérinos et acrylique",
+      "dims": "Dimensions",
+      "beanie_dims": "Hauteur 20 cm · Largeur à plat 22 cm · Revers 5 cm",
+      "detail": "Détail",
+      "beanie_detail": "Logo SAINT en métal"
     }
   },
   "collection": {
@@ -348,6 +354,9 @@
     "discover": "Découvrir",
     "alt_ring": "Homme portant le bonnet SAINT Éventail, regardant sa bague",
     "alt_reading": "Homme lisant, coiffé du bonnet SAINT Éventail, la casquette posée sur une colonne",
-    "alt_column": "Le bonnet SAINT Éventail posé sur une colonne"
+    "alt_column": "Le bonnet SAINT Éventail posé sur une colonne",
+    "beanie_name": "Bonnet SAINT Éventail",
+    "soon": "Bientôt disponible",
+    "notify": "Être prévenu"
   }
 }

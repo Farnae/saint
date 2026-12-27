@@ -260,7 +260,13 @@
       "beanie_care": "Hand wash in cold water. Dry flat.",
       "cap_size": "One size, adjustable with the back strap",
       "cap_care": "Gentle hand wash. Air dry on a rounded form.",
-      "packaging_val": "SAINT ORIGINE cotton bag"
+      "packaging_val": "SAINT ORIGINE cotton bag",
+      "material": "Material",
+      "beanie_material": "Merino wool and acrylic",
+      "dims": "Dimensions",
+      "beanie_dims": "Height 20 cm · Flat width 22 cm · Cuff 5 cm",
+      "detail": "Detail",
+      "beanie_detail": "Metal SAINT logo"
     }
   },
   "collection": {
@@ -348,6 +354,9 @@
     "discover": "Discover",
     "alt_ring": "Man wearing the SAINT Éventail beanie, looking at his ring",
     "alt_reading": "Man reading in the SAINT Éventail beanie, the cap on a column",
-    "alt_column": "The SAINT Éventail beanie on a column"
+    "alt_column": "The SAINT Éventail beanie on a column",
+    "beanie_name": "SAINT Éventail Beanie",
+    "soon": "Coming soon",
+    "notify": "Get notified"
   }
 }

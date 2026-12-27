@@ -1209,3 +1209,27 @@ header nav a:hover{color:var(--saint-green);}
   .uroko-motif{height:180px;}
 }
 .lv-story-media img{height:auto;object-position:center 62%;}
+
+/* ===== Corrections retour client ===== */
+header{z-index:1000!important;}
+/* photos produit : remplissent tout le cadre, plus de bandes vides */
+.produit-photo img,.produit-photo img[src*="packshot"],.produit-photo img[src*="b-medaillon"],.produit-photo img[src*="saint-p-"]{object-fit:cover!important;object-position:center 40%;background:none;}
+/* bouton épuisé lisible */
+.btn-buy-bar.is-soldout,.btn-buy-bar.is-soldout:hover{background:transparent!important;color:#111!important;border:1px solid #111!important;}
+.btn-buy-bar.is-soldout span{color:#111!important;}
+/* liens texte : soulignement droit, pas en pilule */
+.p-soldout-link,.lang-btn{border-radius:0!important;}
+.lang-btn.active{border-bottom:1px solid #111;}
+/* bouton « Rejoindre la liste » : contour net */
+.ms-btn,.ms-btn:hover{border:1px solid #111!important;box-shadow:none!important;background-image:none!important;}
+.ms-btn{background:transparent!important;color:#111!important;}
+.ms-btn:hover{background:#111!important;color:#fff!important;}
+/* La Maison : moins de blanc en haut */
+.ms-page{padding-top:0!important;}
+.ms-page .ms-intro{padding-top:150px!important;}
+@media(max-width:960px){.ms-page .ms-intro{padding-top:120px!important;}}
+.card--soon .card-price-val{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);}
+.maison{z-index:auto!important;}
+.ms-page .maison{border-top:0!important;padding-top:0!important;}
+.ms-page .ms-intro{padding-top:30px!important;}
+@media(max-width:960px){.ms-page .ms-intro{padding-top:20px!important;}}

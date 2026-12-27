@@ -4,6 +4,15 @@
 </div>
 <section class="collection wrap">
   <div class="grid">
+    {%- assign bn = all_products['bonnet-saint-eventail'] -%}
+    {%- unless bn and bn.id -%}
+      <a class="card card--soon" href="/#bonnet">
+        <div class="card-visual"><span class="card-soldout">{{ 'home.soon' | t }}</span><img src="{{ 'saint-b-packshot.webp' | asset_url }}" alt="{{ 'home.beanie_name' | t | escape }}" loading="lazy"><img class="h-card-alt" src="{{ 'saint-shoot-bonnet-portrait.webp' | asset_url }}" alt="" loading="lazy"></div>
+        <h3>{{ 'home.beanie_name' | t }}</h3>
+        <p class="card-sub">{{ 'product.sub_beanie' | t }}</p>
+        <div class="card-price-row"><span class="card-price-val">{{ 'home.soon' | t }}</span></div>
+      </a>
+    {%- endunless -%}
     {% for product in collection.products %}
       <a class="card" href="{{ product.url }}">
         <div class="card-visual">
