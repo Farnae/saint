@@ -4,8 +4,8 @@
 </div>
 <section class="collection wrap">
   <div class="grid">
-    {%- assign bn = all_products['bonnet-saint-eventail'] -%}
-    {%- unless bn and bn.id -%}
+    {%- assign beanie_live = false -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign beanie_live = true -%}{%- endif -%}{%- endfor -%}
+    {%- unless beanie_live -%}
       <a class="card card--soon" href="/#bonnet">
         <div class="card-visual"><span class="card-soldout">{{ 'home.soon' | t }}</span><img src="{{ 'saint-b-packshot.webp' | asset_url }}" alt="{{ 'home.beanie_name' | t | escape }}" loading="lazy"><img class="h-card-alt" src="{{ 'saint-shoot-bonnet-portrait.webp' | asset_url }}" alt="" loading="lazy"></div>
         <h3>{{ 'home.beanie_name' | t }}</h3>

@@ -1233,3 +1233,9 @@ header{z-index:1000!important;}
 .ms-page .maison{border-top:0!important;padding-top:0!important;}
 .ms-page .ms-intro{padding-top:30px!important;}
 @media(max-width:960px){.ms-page .ms-intro{padding-top:20px!important;}}
+/* photos produit : l'image remplit toujours tout le cadre */
+.produit-photo{display:block!important;overflow:hidden;}
+.produit-photo img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;}
+.lv-tile img{object-fit:cover!important;}
+/* pas de zoom au survol */
+.card:hover .card-visual img,.lookbook-wrap:hover .lookbook-slide img,.lv-tile:hover img,.gallery-slide:hover img,.mat-row:hover .mat-visual img{transform:none!important;animation:none!important;}

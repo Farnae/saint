@@ -121,8 +121,9 @@
   </div>
 </div>
 
-{%- if product.handle == 'bonnet-saint-eventail' -%}{%- assign other = all_products['casquette-saint-eventail'] -%}{%- assign other_img = 'saint-p-profil.webp' -%}
-{%- else -%}{%- assign other = all_products['bonnet-saint-eventail'] -%}{%- assign other_img = 'saint-b-packshot.webp' -%}{%- endif -%}
+{%- assign other = nil -%}{%- assign want = 'bonnet-saint-eventail' -%}{%- assign other_img = 'saint-b-packshot.webp' -%}
+{%- if product.handle == 'bonnet-saint-eventail' -%}{%- assign want = 'casquette-saint-eventail' -%}{%- assign other_img = 'saint-p-profil.webp' -%}{%- endif -%}
+{%- for p_ in collections.all.products -%}{%- if p_.handle == want -%}{%- assign other = p_ -%}{%- endif -%}{%- endfor -%}
 {%- if other and other.id and other.handle != product.handle -%}
 <section class="p-related wrap">
   <h2 class="h-section-title">{{ 'product.related_title' | t }}</h2>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{%- assign bn = all_products['bonnet-saint-eventail'] -%}{%- assign bonnet_href = '/#bonnet' -%}{%- if bn and bn.id -%}{%- assign bonnet_href = bn.url -%}{%- endif -%}
+{%- assign beanie_live = false -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign beanie_live = true -%}{%- endif -%}{%- endfor -%}{%- assign bonnet_href = '/#bonnet' -%}{%- if beanie_live -%}{%- assign bonnet_href = '/products/bonnet-saint-eventail' -%}{%- endif -%}
 <html lang="{{ request.locale.iso_code }}">
 <head>
 <meta charset="UTF-8">
@@ -75,7 +75,7 @@
 </header>
 
 <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
-  {%- assign nav_product = all_products['bonnet-saint-eventail'] -%}{%- if nav_product == blank or nav_product.id == blank -%}{%- assign nav_product = collections.all.products.first -%}{%- endif -%}
+  {%- assign nav_product = collections.all.products.first -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign nav_product = p_ -%}{%- endif -%}{%- endfor -%}
   <nav class="mnav-main"><ul>
     <li><a href="{{ routes.root_url }}" {% if template.name == 'index' %}class="current"{% endif %}><span>{{ 'general.nav.home' | t }}</span></a></li>
     <li><a href="{{ bonnet_href }}" {% if product.handle == 'bonnet-saint-eventail' %}class="current"{% endif %}><span>{{ 'general.nav.beanie' | t }}</span></a></li>

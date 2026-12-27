@@ -6,8 +6,9 @@
 {%- assign cap = all_products['casquette-saint-eventail'] -%}
 {%- assign product = beanie -%}
 {%- if product == blank or product.id == blank -%}{%- assign product = cap -%}{%- endif -%}
+{%- unless beanie_live -%}{%- assign product = cap -%}{%- endunless -%}
 {% assign buy_variant = product.selected_or_first_available_variant %}
-{%- assign beanie_live = false -%}{%- if beanie and beanie.id -%}{%- assign beanie_live = true -%}{%- endif -%}
+{%- assign beanie_live = false -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign beanie_live = true -%}{%- endif -%}{%- endfor -%}
 {%- assign beanie_url = '#bonnet' -%}{%- if beanie_live -%}{%- assign beanie_url = beanie.url -%}{%- endif -%}
 {%- assign cap_url = cap.url | default: '/products/casquette-saint-eventail' -%}
 
@@ -50,10 +51,11 @@
         {%- if teaser -%}
           <a class="lv-pill" href="#newsletter">{{ 'home.notify' | t }}</a>
         {%- elsif item.available -%}
-          {% form 'product', item, class: 'buy-form' %}
+          <form method="post" action="/cart/add" class="buy-form" accept-charset="UTF-8">
+            <input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8" value="✓">
             <input type="hidden" name="id" value="{{ item.selected_or_first_available_variant.id }}">
             <button type="submit" class="lv-pill btn-add-cart"><span>{{ 'index.buy.add_to_cart' | t }}</span></button>
-          {% endform %}
+          </form>
         {%- else -%}
           <span class="lv-pill lv-pill--off">{{ 'product.sold_out_btn' | t }}</span>
         {%- endif -%}
@@ -165,9 +167,10 @@
     <span class="buy-sticky-name">{{ product.title }}</span>
     <span class="buy-sticky-price">{{ product.price | money }}</span>
   </div>
-  {% form 'product', product, class: 'buy-form' %}
+  <form method="post" action="/cart/add" class="buy-form" accept-charset="UTF-8">
+    <input type="hidden" name="form_type" value="product"><input type="hidden" name="utf8" value="✓">
     <input type="hidden" name="id" value="{{ buy_variant.id }}">
     <button type="submit" class="btn-add-cart buy-sticky-btn"><span>{{ 'index.buy.add_to_cart' | t }}</span></button>
-  {% endform %}
+  </form>
 </div>
 {%- endif -%}
