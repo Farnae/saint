@@ -1260,3 +1260,4 @@ header{z-index:1000!important;}
   .lv-hero-media img{object-position:center 25%!important;}
   .lv-banner img{aspect-ratio:4/5!important;height:auto!important;object-position:center 40%!important;}
 }
+.pw-countdown[hidden]{display:none!important;}

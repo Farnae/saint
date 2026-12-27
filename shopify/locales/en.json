@@ -48,13 +48,13 @@
     }
   },
   "password": {
-    "kicker": "SAINT Éventail cap",
+    "kicker": "SAINT Éventail Beanie",
     "title": "Be the first to know.",
-    "sub": "The house's first piece arrives on Sunday 29 November at 6pm (Paris). Leave your email to be notified at opening.",
+    "sub": "The house's new piece is coming soon. Leave your email to be notified when it opens.",
     "email_placeholder": "Your email address",
     "subscribe": "Join the list",
-    "subscribed": "Thank you, you're on the list. We'll let you know on release day.",
-    "already_subscribed": "You're already on the list. We'll let you know on release day.",
+    "subscribed": "Thank you, you're on the list. We'll let you know as soon as it's out.",
+    "already_subscribed": "You're already on the list. We'll let you know as soon as it's out.",
     "subscribe_error": "Something went wrong, please try again.",
     "note": "No spam. Unsubscribe in one click.",
     "access_toggle": "Enter with password",

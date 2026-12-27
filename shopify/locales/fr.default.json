@@ -48,13 +48,13 @@
     }
   },
   "password": {
-    "kicker": "Casquette SAINT Éventail",
-    "title": "Soyez prévenu·e de la sortie.",
-    "sub": "La première pièce de la maison arrive dimanche 29 novembre, à 18h. Laissez votre email pour être prévenu·e à l'ouverture.",
+    "kicker": "Bonnet SAINT Éventail",
+    "title": "Soyez prévenu de la sortie.",
+    "sub": "La nouvelle pièce de la maison arrive bientôt. Laissez votre email pour être prévenu à l'ouverture.",
     "email_placeholder": "Votre adresse email",
     "subscribe": "Rejoindre la liste",
-    "subscribed": "Merci, vous êtes bien inscrit·e. Vous serez prévenu·e dès la sortie.",
-    "already_subscribed": "Vous êtes déjà inscrit·e. Vous serez prévenu·e dès la sortie.",
+    "subscribed": "Merci, vous êtes bien inscrit. Vous serez prévenu dès la sortie.",
+    "already_subscribed": "Vous êtes déjà inscrit. Vous serez prévenu dès la sortie.",
     "subscribe_error": "Une erreur est survenue, merci de réessayer.",
     "note": "Sans spam. Désabonnement en un clic.",
     "access_toggle": "Accès avec mot de passe",
