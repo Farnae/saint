@@ -325,7 +325,7 @@
   },
   "home": {
     "hero_kicker": "Collection Éventail",
-    "hero_title": "Le bonnet Éventail",
+    "hero_title": "La collection Éventail",
     "hero_sub": "Le motif signature de la maison, en maille et en jacquard.",
     "hero_cta": "Découvrir le bonnet",
     "hero_cta2": "Voir la casquette",
@@ -362,6 +362,7 @@
     "alt_column": "Le bonnet SAINT Éventail posé sur une colonne",
     "beanie_name": "Bonnet SAINT Éventail",
     "soon": "Bientôt disponible",
-    "notify": "Être prévenu"
+    "notify": "Être prévenu",
+    "hero_btn": "Découvrir"
   }
 }

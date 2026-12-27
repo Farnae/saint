@@ -325,7 +325,7 @@
   },
   "home": {
     "hero_kicker": "Éventail collection",
-    "hero_title": "The Éventail beanie",
+    "hero_title": "The Éventail collection",
     "hero_sub": "The house’s signature motif, in knit and in jacquard.",
     "hero_cta": "Discover the beanie",
     "hero_cta2": "See the cap",
@@ -362,6 +362,7 @@
     "alt_column": "The SAINT Éventail beanie on a column",
     "beanie_name": "SAINT Éventail Beanie",
     "soon": "Coming soon",
-    "notify": "Get notified"
+    "notify": "Get notified",
+    "hero_btn": "Discover"
   }
 }

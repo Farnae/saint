@@ -204,5 +204,12 @@ window.SAINT_I18N = {
 </script>
 {{ 'saint.js' | asset_url | script_tag }}
 {{ 'newsletter.js' | asset_url | script_tag }}
+<script>
+/* garde la langue choisie : en anglais, tous les liens internes restent sous /en */
+(function(){var r={{ routes.root_url | json }};if(!r||r==='/')return;
+function fix(a){var h=a.getAttribute('href');if(!h||h.charAt(0)!=='/'||h.charAt(1)==='/')return;if(h===r||h.indexOf(r+'/')===0||h.indexOf(r+'#')===0||h.indexOf(r+'?')===0)return;if(/^\/(cdn|checkout|cart\/add|account\/logout|services)/.test(h))return;a.setAttribute('href',r+(h==='/'?'':h));}
+function run(){document.querySelectorAll('a[href^="/"]').forEach(fix);}
+if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);})();
+</script>
 </body>
 </html>

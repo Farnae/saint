@@ -13,13 +13,17 @@
 {%- assign cap_url = cap.url | default: '/products/casquette-saint-eventail' -%}
 
 <section class="lv-hero">
-  <a class="lv-hero-media" href="{{ beanie_url }}" aria-label="{{ 'home.hero_cta' | t | escape }}">
-    <img src="{{ 'saint-banner-duo.webp' | asset_url }}" alt="{{ 'home.alt_hero' | t | escape }}" width="2400" height="1600" fetchpriority="high">
+  {%- assign coll_url = routes.all_products_collection_url | default: '/collections/all' -%}
+  <a class="lv-hero-media" href="{{ coll_url }}" aria-label="{{ 'home.hero_btn' | t | escape }}">
+    <picture>
+      <source media="(max-width: 960px)" srcset="{{ 'saint-shoot-portrait-bois.webp' | asset_url }}">
+      <img src="{{ 'saint-banner-duo.webp' | asset_url }}" alt="{{ 'home.alt_hero' | t | escape }}" width="2400" height="1600" fetchpriority="high">
+    </picture>
   </a>
   <div class="lv-hero-copy">
-    <p class="lv-eyebrow">{{ 'home.hero_kicker' | t }}</p>
+    <p class="lv-eyebrow">SAINT ORIGINE</p>
     <h1 class="lv-hero-title">{{ 'home.hero_title' | t }}</h1>
-    <a class="lv-pill lv-pill--light" href="{{ beanie_url }}">{{ 'home.hero_buy' | t }}</a>
+    <a class="lv-pill lv-pill--light" href="{{ coll_url }}">{{ 'home.hero_btn' | t }}</a>
   </div>
 </section>
 
@@ -67,7 +71,7 @@
 {%- endfor -%}
 
 <figure class="lv-banner">
-  <img src="{{ 'saint-banner-bague-2.webp' | asset_url }}" alt="{{ 'home.alt_ring' | t | escape }}" width="2400" height="1600" loading="lazy">
+  <picture><source media="(max-width: 960px)" srcset="{{ 'saint-shoot-profil-bois.webp' | asset_url }}"><img src="{{ 'saint-banner-bague-2.webp' | asset_url }}" alt="{{ 'home.alt_ring' | t | escape }}" width="2400" height="1600" loading="lazy"></picture>
 </figure>
 
 <section class="lv-story wrap" id="histoire">
@@ -84,7 +88,7 @@
   </div>
 </section>
 
-{%- assign look = 'saint-shoot-pipe.webp,saint-shoot-portrait-bois.webp,saint-shoot-casquette-plat.webp,saint-shoot-tableau.webp,saint-shoot-lecture.webp,saint-shoot-portrait-blanc.webp,saint-shoot-vase.webp' | split: ',' -%}
+{%- assign look = 'saint-shoot-pipe.webp,saint-shoot-tableau.webp,saint-shoot-casquette-plat.webp,saint-shoot-portrait-bois.webp,saint-shoot-portrait-blanc.webp,saint-shoot-vase.webp' | split: ',' -%}
 <div class="lookbook-wrap lv-look" aria-label="{{ 'index.lookbook.aria' | t }}">
   <div class="lookbook-track">
     {%- for image in look -%}<div class="lookbook-slide"><img src="{{ image | asset_url }}" alt="Collection SAINT Éventail" loading="lazy"></div>{%- endfor -%}
@@ -121,7 +125,7 @@
 </section>
 
 <figure class="lv-banner">
-  <img src="{{ 'saint-banner-bague.webp' | asset_url }}" alt="{{ 'home.alt_ring' | t | escape }}" width="2400" height="1600" loading="lazy">
+  <picture><source media="(max-width: 960px)" srcset="{{ 'saint-shoot-canne.webp' | asset_url }}"><img src="{{ 'saint-banner-bague.webp' | asset_url }}" alt="{{ 'home.alt_ring' | t | escape }}" width="2400" height="1600" loading="lazy"></picture>
 </figure>
 
 <section class="h-news cta" id="newsletter">

@@ -1249,3 +1249,14 @@ header{z-index:1000!important;}
 .card-visual img{object-fit:cover!important;}
 .card-soon{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--saint-green);margin-left:12px;}
 .card--soon .card-price-val{font-size:inherit;letter-spacing:0;text-transform:none;color:inherit;}
+/* Uroko sur fond blanc */
+.lv-uroko{background:#fff!important;}
+/* bannières plus hautes : on voit la main */
+.lv-banner picture,.lv-hero picture{display:contents;}
+@media(min-width:961px){.lv-banner img{height:min(66.7vw,125svh)!important;object-position:center 60%!important;}}
+/* téléphone : photos portrait, une seule personne */
+@media(max-width:960px){
+  .lv-hero{height:88svh!important;}
+  .lv-hero-media img{object-position:center 25%!important;}
+  .lv-banner img{aspect-ratio:4/5!important;height:auto!important;object-position:center 40%!important;}
+}
