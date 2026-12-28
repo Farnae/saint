@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{%- assign beanie_live = false -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign beanie_live = true -%}{%- endif -%}{%- endfor -%}{%- assign bonnet_href = '/products/bonnet-saint-eventail' -%}
+{%- assign beanie_live = false -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign beanie_live = true -%}{%- endif -%}{%- endfor -%}{%- assign bonnet_href = '/products/bonnet-saint-eventail' -%}{%- capture bonnet_attr -%}{% if beanie_live %}href="{{ bonnet_href }}"{% else %}role="link" aria-disabled="true" class="is-soon" title="Bientôt disponible"{% endif %}{%- endcapture -%}
 <html lang="{{ request.locale.iso_code }}">
 <head>
 <meta charset="UTF-8">
@@ -40,7 +40,7 @@
   <div class="navmenu">
     <nav><ul>
       <li><a href="{{ routes.root_url }}" {% if template.name == 'index' %}class="current"{% endif %}>{{ 'general.nav.home' | t }}</a></li>
-    <li><a href="{{ bonnet_href }}" {% if product.handle == 'bonnet-saint-eventail' %}class="current"{% endif %}>{{ 'general.nav.beanie' | t }}</a></li>
+    <li><a {{ bonnet_attr }} {% if product.handle == 'bonnet-saint-eventail' %}class="current"{% endif %}>{{ 'general.nav.beanie' | t }}</a></li>
       <li><a href="/products/casquette-saint-eventail" {% if product.handle == 'casquette-saint-eventail' %}class="current"{% endif %}>{{ 'general.nav.cap' | t }}</a></li>
       <li><a href="/pages/maison" {% if template.suffix == 'maison' %}class="current"{% endif %}>{{ 'general.nav.maison' | t }}</a></li>
       <li><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" {% if template.name == 'collection' %}class="current"{% endif %}>{{ 'general.nav.collection' | t }}</a></li>
@@ -78,7 +78,7 @@
   {%- assign nav_product = collections.all.products.first -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign nav_product = p_ -%}{%- endif -%}{%- endfor -%}
   <nav class="mnav-main"><ul>
     <li><a href="{{ routes.root_url }}" {% if template.name == 'index' %}class="current"{% endif %}><span>{{ 'general.nav.home' | t }}</span></a></li>
-    <li><a href="{{ bonnet_href }}" {% if product.handle == 'bonnet-saint-eventail' %}class="current"{% endif %}><span>{{ 'general.nav.beanie' | t }}</span></a></li>
+    <li><a {{ bonnet_attr }} {% if product.handle == 'bonnet-saint-eventail' %}class="current"{% endif %}><span>{{ 'general.nav.beanie' | t }}</span></a></li>
     <li><a href="/products/casquette-saint-eventail" {% if product.handle == 'casquette-saint-eventail' %}class="current"{% endif %}><span>{{ 'general.nav.cap' | t }}</span></a></li>
     <li><a href="/pages/maison" {% if template.suffix == 'maison' %}class="current"{% endif %}><span>{{ 'general.nav.maison' | t }}</span></a></li>
     <li><a href="/pages/contact" {% if template.name == 'page' and template.suffix == 'contact' %}class="current"{% endif %}><span>{{ 'general.nav.contact' | t }}</span></a></li>
@@ -130,7 +130,7 @@
       <div class="foot-col">
         <h5>{{ 'general.footer.shop_heading' | t }}</h5>
         <ul>
-          <li><a href="{{ bonnet_href }}">{{ 'general.nav.beanie' | t }}</a></li>
+          <li><a {{ bonnet_attr }}>{{ 'general.nav.beanie' | t }}</a></li>
           <li><a href="/products/casquette-saint-eventail">{{ 'general.nav.cap' | t }}</a></li>
           <li><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}">{{ 'general.nav.collection' | t }}</a></li>
         </ul>

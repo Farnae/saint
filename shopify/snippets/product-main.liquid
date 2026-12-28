@@ -7,7 +7,7 @@
     <div class="produit-visual">
       {%- comment -%} Casquette Éventail : photos réelles du thème (studio + portées). Autres produits : photos Shopify. {%- endcomment -%}
       {%- if product.handle == 'casquette-saint-eventail' -%}
-        {%- assign gallery = "saint-sq-c1.webp|De profil,saint-sq-c2.webp|Portée,saint-sq-c3.webp|Dos et sangle réglable,saint-sq-c4.webp|Intérieur,saint-sq-c5.webp|Détail du jacquard" | split: "," -%}
+        {%- assign gallery = "saint-sq-c1.webp|De profil,saint-sq-c2.webp|Portée,saint-sq-c3.webp|Dos et sangle réglable,saint-sq-c4-v2.webp|Intérieur,saint-sq-c5.webp|Détail du jacquard" | split: "," -%}
         {%- for g in gallery -%}
           {%- assign gp = g | split: "|" -%}
           <div class="produit-photo"><img src="{{ gp[0] | asset_url }}" alt="{{ product.title | escape }} &ndash; {{ gp[1] }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}></div>
@@ -140,7 +140,7 @@
 {%- if other and other.id and other.handle != product.handle -%}
 <section class="p-related wrap">
   <p class="p-related-label">{{ 'product.related_title' | t }}</p>
-  <a class="p-related-card" href="/products/{{ other.handle }}">
+  <a class="p-related-card{% if other_soon %} is-soon{% endif %}" {% if other_soon %}role="link" aria-disabled="true"{% else %}href="/products/{{ other.handle }}"{% endif %}>
     <img src="{{ other_img | asset_url }}" alt="{{ other.title | escape }}" loading="lazy" width="1400" height="1400">
     <span class="p-related-name">{{ other.title }}</span>
     <span class="p-related-price">{{ other.price | default: 9000 | money }}{% if other_soon %} · {{ 'home.soon' | t }}{% elsif other.available == false %} · {{ 'product.sold_out_btn' | t }}{% endif %}</span>
