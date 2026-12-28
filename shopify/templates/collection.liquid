@@ -6,7 +6,7 @@
   <div class="grid">
     {%- assign beanie_live = false -%}{%- assign bn = all_products['bonnet-saint-eventail'] -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign beanie_live = true -%}{%- endif -%}{%- endfor -%}
     {%- unless beanie_live -%}
-      <a class="card card--soon" href="/#bonnet">
+      <a class="card card--soon" href="/products/bonnet-saint-eventail">
         <div class="card-visual"><span class="card-soldout">{{ 'home.soon' | t }}</span><img src="{{ 'saint-card-bonnet.webp' | asset_url }}" alt="{{ 'home.beanie_name' | t | escape }}" loading="lazy"><img class="h-card-alt" src="{{ 'saint-shoot-bonnet-portrait.webp' | asset_url }}" alt="" loading="lazy"></div>
         <h3>{{ 'home.beanie_name' | t }}</h3>
         <p class="card-sub">{{ 'product.sub_beanie' | t }}</p>

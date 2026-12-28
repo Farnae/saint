@@ -9,7 +9,7 @@
 {%- unless beanie_live -%}{%- assign product = cap -%}{%- endunless -%}
 {% assign buy_variant = product.selected_or_first_available_variant %}
 {%- assign beanie_live = false -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign beanie_live = true -%}{%- endif -%}{%- endfor -%}
-{%- assign beanie_url = '#bonnet' -%}{%- if beanie_live -%}{%- assign beanie_url = beanie.url -%}{%- endif -%}
+{%- assign beanie_url = '/products/bonnet-saint-eventail' -%}
 {%- assign cap_url = cap.url | default: '/products/casquette-saint-eventail' -%}
 
 <section class="lv-hero">

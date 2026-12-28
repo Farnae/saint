@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{%- assign beanie_live = false -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign beanie_live = true -%}{%- endif -%}{%- endfor -%}{%- assign bonnet_href = '/#bonnet' -%}{%- if beanie_live -%}{%- assign bonnet_href = '/products/bonnet-saint-eventail' -%}{%- endif -%}
+{%- assign beanie_live = false -%}{%- for p_ in collections.all.products -%}{%- if p_.handle == 'bonnet-saint-eventail' -%}{%- assign beanie_live = true -%}{%- endif -%}{%- endfor -%}{%- assign bonnet_href = '/products/bonnet-saint-eventail' -%}
 <html lang="{{ request.locale.iso_code }}">
 <head>
 <meta charset="UTF-8">
@@ -114,7 +114,7 @@
 </div>
 
 {%- assign themed_page = false -%}
-{%- if template.name == 'index' or template.name == 'password' or template.name == 'product' or template.name == 'collection' or template.name == 'cart' -%}{%- assign themed_page = true -%}{%- endif -%}
+{%- if template.name == 'index' or template.name == 'password' or template.name == 'product' or template.name == 'collection' or template.name == 'cart' or template.name == '404' -%}{%- assign themed_page = true -%}{%- endif -%}
 {%- if template.name == 'page' and template.suffix == 'contact' or template.name == 'page' and template.suffix == 'faq' -%}{%- assign themed_page = true -%}{%- endif -%}
 <main id="site-main"{% unless themed_page %} class="main--system"{% endunless %}>
   {{ content_for_layout }}

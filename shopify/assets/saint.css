@@ -1271,3 +1271,13 @@ html.nav-open .tpl-index header,.tpl-index.nav-open header{transform:none;opacit
 @media(max-width:960px){.lv-look .lookbook-slide{flex:0 0 auto!important;width:72vw!important;height:auto!important;aspect-ratio:2/3!important;}}
 /* bannières téléphone : recadrages fournis (4:5) */
 @media(max-width:960px){.lv-banner img{aspect-ratio:4/5!important;object-position:center center!important;}}
+/* fiches produit : photos carrées, même cadrage */
+.produit-photo{aspect-ratio:1/1!important;height:auto!important;max-height:none!important;}
+@media(min-width:961px){.produit-visual{max-width:min(620px,78vh);}}
+/* Vous aimerez aussi : discret */
+.p-related{border-top:1px solid var(--line);padding:56px 0 100px!important;text-align:center;}
+.p-related-label{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 22px;}
+.p-related-card{display:inline-flex;flex-direction:column;align-items:center;gap:6px;max-width:200px;margin:0 auto;}
+.p-related-card img{width:200px;height:200px;object-fit:cover;display:block;margin-bottom:10px;}
+.p-related-name{font-size:13px;color:var(--ink);}
+.p-related-price{font-size:12px;color:var(--ink-dim);}
