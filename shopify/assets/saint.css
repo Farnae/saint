@@ -1261,3 +1261,13 @@ header{z-index:1000!important;}
   .lv-banner img{aspect-ratio:4/5!important;height:auto!important;object-position:center 40%!important;}
 }
 .pw-countdown[hidden]{display:none!important;}
+/* accueil : la bannière prend tout l'écran, le menu apparaît quand on descend */
+.tpl-index header:not(.sc){transform:translateY(-100%);opacity:0;pointer-events:none;}
+.tpl-index header{transition:transform .45s ease,opacity .45s ease!important;}
+html.nav-open .tpl-index header,.tpl-index.nav-open header{transform:none;opacity:1;pointer-events:auto;}
+.tpl-index .lv-hero{margin-top:0!important;}
+@media(max-width:960px){.tpl-index .lv-hero{height:100svh!important;}}
+/* carrousel sur téléphone : photos entières, au bon format */
+@media(max-width:960px){.lv-look .lookbook-slide{flex:0 0 auto!important;width:72vw!important;height:auto!important;aspect-ratio:2/3!important;}}
+/* bannières téléphone : recadrages fournis (4:5) */
+@media(max-width:960px){.lv-banner img{aspect-ratio:4/5!important;object-position:center center!important;}}

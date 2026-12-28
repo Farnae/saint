@@ -71,7 +71,7 @@
 {%- endfor -%}
 
 <figure class="lv-banner">
-  <picture><source media="(max-width: 960px)" srcset="{{ 'saint-shoot-profil-bois.webp' | asset_url }}"><img src="{{ 'saint-banner-bague-2.webp' | asset_url }}" alt="{{ 'home.alt_ring' | t | escape }}" width="2400" height="1600" loading="lazy"></picture>
+  <picture><source media="(max-width: 960px)" srcset="{{ 'saint-banner-bague-2-m.webp' | asset_url }}"><img src="{{ 'saint-banner-bague-2.webp' | asset_url }}" alt="{{ 'home.alt_ring' | t | escape }}" width="2400" height="1600" loading="lazy"></picture>
 </figure>
 
 <section class="lv-story wrap" id="histoire">
@@ -88,7 +88,7 @@
   </div>
 </section>
 
-{%- assign look = 'saint-shoot-pipe.webp,saint-shoot-tableau.webp,saint-shoot-casquette-plat.webp,saint-shoot-portrait-bois.webp,saint-shoot-portrait-blanc.webp,saint-shoot-vase.webp' | split: ',' -%}
+{%- assign look = 'saint-shoot-pipe.webp,saint-shoot-tableau.webp,saint-shoot-casquette-plat.webp,saint-shoot-portrait-bois.webp,saint-shoot-portrait-blanc.webp,saint-shoot-motif.webp' | split: ',' -%}
 <div class="lookbook-wrap lv-look" aria-label="{{ 'index.lookbook.aria' | t }}">
   <div class="lookbook-track">
     {%- for image in look -%}<div class="lookbook-slide"><img src="{{ image | asset_url }}" alt="Collection SAINT Éventail" loading="lazy"></div>{%- endfor -%}
@@ -125,13 +125,12 @@
 </section>
 
 <figure class="lv-banner">
-  <picture><source media="(max-width: 960px)" srcset="{{ 'saint-shoot-canne.webp' | asset_url }}"><img src="{{ 'saint-banner-bague.webp' | asset_url }}" alt="{{ 'home.alt_ring' | t | escape }}" width="2400" height="1600" loading="lazy"></picture>
+  <picture><source media="(max-width: 960px)" srcset="{{ 'saint-banner-bague-m.webp' | asset_url }}"><img src="{{ 'saint-banner-bague.webp' | asset_url }}" alt="{{ 'home.alt_ring' | t | escape }}" width="2400" height="1600" loading="lazy"></picture>
 </figure>
 
 <section class="h-news cta" id="newsletter">
   <div class="wrap h-news-inner">
     <h2 class="h-title h-title--md">{{ 'home.news_title' | t }}</h2>
-    <p class="h-sub">{{ 'home.news_sub' | t }}</p>
       {%- capture nl_msgs -%}{"empty":{{ 'general.newsletter.empty_email' | t | json }},"invalid":{{ 'general.newsletter.invalid_email' | t | json }},"success":{{ 'general.newsletter.success' | t | json }},"already":{{ 'general.newsletter.already' | t | json }},"error":{{ 'general.newsletter.error' | t | json }}}{%- endcapture -%}
       <div class="newsletter" data-newsletter="{{ nl_msgs | escape }}">
         {% form 'customer', id: 'newsletter-home' %}
