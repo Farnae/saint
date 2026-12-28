@@ -29,7 +29,7 @@
 <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
 {{ content_for_header }}
 </head>
-<body class="tpl-{{ template.name }}">
+<body class="tpl-{{ template.name }}{% unless beanie_live %} beanie-soon{% endunless %}">
 
 {% if template.name == 'index' %}
 <div id="curtain">{% render 'saint-logo' %}<div class="cline"></div></div>
@@ -210,6 +210,13 @@ window.SAINT_I18N = {
 function fix(a){var h=a.getAttribute('href');if(!h||h.charAt(0)!=='/'||h.charAt(1)==='/')return;if(h===r||h.indexOf(r+'/')===0||h.indexOf(r+'#')===0||h.indexOf(r+'?')===0)return;if(/^\/(cdn|checkout|cart\/add|account\/logout|services)/.test(h))return;a.setAttribute('href',r+(h==='/'?'':h));}
 function run(){document.querySelectorAll('a[href^="/"]').forEach(fix);}
 if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);})();
+</script>
+<script>
+/* Bonnet pas encore en vente : ses liens ne mènent nulle part (pas de page introuvable). */
+(function(){if(!document.body.classList.contains('beanie-soon'))return;
+var soon=function(a){return a&&a.getAttribute('href')&&/\/products\/bonnet-saint-eventail\/?(\?|#|$)/.test(a.getAttribute('href'));};
+document.querySelectorAll('a').forEach(function(a){if(soon(a)){a.classList.add('is-soon');a.setAttribute('aria-disabled','true');a.title='Bientôt disponible';}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(soon(a)){e.preventDefault();}},true);})();
 </script>
 </body>
 </html>

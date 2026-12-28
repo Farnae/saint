@@ -1295,3 +1295,5 @@ html.nav-open .tpl-index header,.tpl-index.nav-open header{transform:none;opacit
 .h-news .h-title{margin:0 0 30px!important;text-align:center;}
 .h-news-inner{text-align:center;}
 .h-news .newsletter{max-width:520px;margin:0 auto;}
+/* liens du bonnet tant qu'il n'est pas en vente */
+a.is-soon{cursor:default;}
